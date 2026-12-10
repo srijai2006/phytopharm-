@@ -1,0 +1,20 @@
+2026-12-10 07:06:05,318 [INFO] SeleniumRunner: Executing 470 Selenium E2E test cases against LIVE URL: https://srijai2006.github.io/phytopharm-/
+2026-12-10 07:06:23,554 [INFO] SeleniumRunner: [Worker 1] TC_AUTHZ_009 (PASS): Route access & session state check #9 on dashboard/interaction-checker/
+2026-12-10 07:06:25,840 [INFO] SeleniumRunner: [Worker 2] TC_AUTHZ_010 (PASS): Route access & session state check #10 on dashboard/comparison/
+2026-12-10 07:06:28,618 [INFO] SeleniumRunner: [Worker 1] TC_NAV_019 (PASS): Navigate to route 'dashboard/consult/' (#19)
+2026-12-10 07:06:31,386 [INFO] SeleniumRunner: [Worker 2] TC_NAV_020 (PASS): Navigate to route 'dashboard/database/' (#20)
+2026-12-10 07:06:34,499 [INFO] SeleniumRunner: [Worker 1] TC_UI_039 (PASS): UI elements, branding & contrast check #39 on dashboard/saved-prescriptions/
+2026-12-10 07:06:37,900 [INFO] SeleniumRunner: [Worker 2] TC_UI_040 (PASS): UI elements, branding & contrast check #40 on dashboard/specialist/
+2026-12-10 07:06:45,418 [INFO] SeleniumRunner: [Worker 1] TC_FORM_039 (PASS): Interaction checker form 'Losartan' (#39)
+2026-12-10 07:06:47,370 [INFO] SeleniumRunner: [Worker 2] TC_FORM_040 (PASS): Converter form drug lookup 'Metformin' (#40)
+2026-12-10 07:06:50,183 [INFO] SeleniumRunner: [Worker 1] TC_CRUD_039 (PASS): Saved Prescriptions & Profile CRUD operation #39
+2026-12-10 07:06:53,679 [INFO] SeleniumRunner: [Worker 2] TC_CRUD_040 (PASS): Saved Prescriptions & Profile CRUD operation #40
+2026-12-10 07:06:57,770 [INFO] SeleniumRunner: [Worker 1] TC_INPV_039 (PASS): Input boundary & sanitization check #39 (special chars)
+2026-12-10 07:06:59,877 [INFO] SeleniumRunner: [Worker 2] TC_INPV_040 (PASS): Input boundary & sanitization check #40 (empty)
+2026-12-10 07:07:02,253 [INFO] SeleniumRunner: [Worker 1] TC_UPLD_009 (PASS): Prescription scanner file input presence & accept attribute #9
+2026-12-10 07:07:03,547 [INFO] SeleniumRunner: [Worker 2] TC_UPLD_010 (PASS): Prescription scanner file input presence & accept attribute #10
+2026-12-10 07:07:07,629 [INFO] SeleniumRunner: [Worker 1] TC_RESP_019 (PASS): Viewport responsiveness (Mobile 390x844) #19
+2026-12-10 07:07:08,040 [INFO] SeleniumRunner: [Worker 2] TC_RESP_020 (PASS): Viewport responsiveness (Desktop 1440x900) #20
+2026-12-10 07:07:12,384 [INFO] SeleniumRunner: [Worker 1] TC_REG_029 (PASS): End-to-end regression check #29 for Turmeric / dashboard/
+2026-12-10 07:07:12,558 [INFO] SeleniumRunner: [Worker 2] TC_REG_030 (PASS): End-to-end regression check #30 for Neem / dashboard/profile/
+2026-12-10 07:07:15,265 [INFO] SeleniumRunner: Execution complete: 470/470 passed (100.00%) in 69.80s. Critical fail rate: 0.00%
