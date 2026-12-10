@@ -16,7 +16,7 @@ permissions:
 
 jobs:
   android_appium_e2e:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
       - name: Stage 1 - Checkout Repository
@@ -57,14 +57,21 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon
 
+      - name: Enable KVM for Android Emulator
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          ls -la /dev/kvm || echo "KVM device not present"
+
       - name: Stage 6 to 17 - Start Emulator, Appium Server & Execute 510 Appium E2E Tests
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 33
+          api-level: 29
           target: default
-          arch: arm64-v8a
+          arch: x86_64
           profile: pixel_5
-          emulator-options: -no-snapshot-save -no-window -noaudio -no-boot-anim
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
           disable-animations: true
           script: |
             echo "Verifying emulator readiness..."
