@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+export APPIUM_HOME="${HOME}/.appium"
+mkdir -p "${APPIUM_HOME}" "automation/mobile/Test Results/Logs"
+
 echo "Verifying emulator readiness..."
 adb wait-for-device
 for i in $(seq 1 60); do
@@ -15,9 +18,11 @@ done
 echo "Installing Android Debug APK..."
 adb install -r frontend/android/app/build/outputs/apk/debug/app-debug.apk
 
-echo "Installing Appium 2 and UiAutomator2 driver..."
+echo "Installing Appium 2 and UiAutomator2 driver (APPIUM_HOME=${APPIUM_HOME})..."
 npm install -g appium@2
-appium driver install uiautomator2 || true
+if ! appium driver list --installed 2>&1 | grep -qi "uiautomator2"; then
+  appium driver install uiautomator2
+fi
 appium driver list --installed
 
 echo "Starting Appium 2 server..."
@@ -42,9 +47,11 @@ fi
 
 echo "Running 510 Appium E2E Test Cases..."
 TEST_EXIT=0
-mvn -f automation/mobile/pom.xml test || TEST_EXIT=$?
+mvn -B -f automation/mobile/pom.xml test > /tmp/mvn_test.log 2>&1 || TEST_EXIT=$?
 
-mkdir -p "automation/mobile/Test Results/Logs"
+cat /tmp/mvn_test.log || true
+cp /tmp/mvn_test.log "automation/mobile/Test Results/Logs/mvn_test.log" || true
 cp /tmp/appium.log "automation/mobile/Test Results/Logs/appium_server.log" || true
+cp -r automation/mobile/target/surefire-reports "automation/mobile/Test Results/Logs/" 2>/dev/null || true
 adb logcat -d > "automation/mobile/Test Results/Logs/device_logcat.log" || true
 exit "${TEST_EXIT}"
