@@ -51,6 +51,15 @@ jobs:
           tar -xzf /tmp/gitleaks.tar.gz -C /tmp gitleaks
           /tmp/gitleaks detect --source . --no-git --report-format json --report-path "Vulnerability Test Results/gitleaks.json" --exit-code 0 || true
 
+      - name: Run Python Dependency Audit (pip-audit)
+        run: pip-audit -r backend/requirements.txt --format json -o "Vulnerability Test Results/pip-audit.json" || true
+
+      - name: Run GitHub Dependency Review (Pull Requests)
+        if: github.event_name == 'pull_request'
+        uses: actions/dependency-review-action@v4
+        with:
+          fail-on-severity: critical
+
       - name: Execute 485 Backend SAST/DAST/API Security Test Cases & Generate Reports
         run: python security/run_backend_assessment.py
 
