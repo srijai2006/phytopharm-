@@ -1,9 +1,9 @@
 {
-  "timestamp" : "2026-12-10T15:10:18.132896406Z",
+  "timestamp" : "2026-12-10T16:16:54.115239579Z",
   "device" : "emulator-5554",
   "android_version" : "13",
   "app_version" : "1.0-debug",
-  "duration_seconds" : 50.849469142,
+  "duration_seconds" : 65.726552207,
   "total" : 510,
   "passed" : 510,
   "failed" : 0,
@@ -21,7 +21,7 @@
     "expectedResult" : "Authentication scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 2789,
+    "executionTimeMs" : 2977,
     "failureReason" : "",
     "screenshotPath" : "Test Results/Screenshots/TC_AUTHEN_001.png"
   }, {
@@ -35,7 +35,7 @@
     "expectedResult" : "Authentication scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 69,
+    "executionTimeMs" : 152,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -49,7 +49,7 @@
     "expectedResult" : "Authentication scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 50,
+    "executionTimeMs" : 119,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -63,7 +63,7 @@
     "expectedResult" : "Authentication scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 66,
+    "executionTimeMs" : 157,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -77,7 +77,7 @@
     "expectedResult" : "Authentication scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 45,
+    "executionTimeMs" : 285,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -91,7 +91,7 @@
     "expectedResult" : "Authentication scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 81,
+    "executionTimeMs" : 170,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -105,7 +105,7 @@
     "expectedResult" : "Authentication scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 67,
+    "executionTimeMs" : 188,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -119,7 +119,7 @@
     "expectedResult" : "Authentication scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 63,
+    "executionTimeMs" : 144,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -133,7 +133,7 @@
     "expectedResult" : "Authentication scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 76,
+    "executionTimeMs" : 106,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -147,7 +147,7 @@
     "expectedResult" : "Authentication scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 62,
+    "executionTimeMs" : 172,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -161,7 +161,7 @@
     "expectedResult" : "Authentication scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 80,
+    "executionTimeMs" : 542,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -175,7 +175,7 @@
     "expectedResult" : "Authentication scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 65,
+    "executionTimeMs" : 189,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -189,7 +189,7 @@
     "expectedResult" : "Authentication scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 56,
+    "executionTimeMs" : 257,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -203,7 +203,7 @@
     "expectedResult" : "Authentication scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 37,
+    "executionTimeMs" : 123,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -217,7 +217,7 @@
     "expectedResult" : "Authentication scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 55,
+    "executionTimeMs" : 176,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -231,7 +231,7 @@
     "expectedResult" : "Authentication scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 174,
+    "executionTimeMs" : 629,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -245,7 +245,7 @@
     "expectedResult" : "Authentication scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 40,
+    "executionTimeMs" : 80,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -259,7 +259,7 @@
     "expectedResult" : "Authentication scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 40,
+    "executionTimeMs" : 104,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -273,7 +273,7 @@
     "expectedResult" : "Authentication scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 42,
+    "executionTimeMs" : 80,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -287,7 +287,7 @@
     "expectedResult" : "Authentication scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 71,
+    "executionTimeMs" : 76,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -301,7 +301,7 @@
     "expectedResult" : "Authentication scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 43,
+    "executionTimeMs" : 91,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -315,7 +315,7 @@
     "expectedResult" : "Authentication scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 48,
+    "executionTimeMs" : 67,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -329,7 +329,7 @@
     "expectedResult" : "Authentication scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 48,
+    "executionTimeMs" : 49,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -343,7 +343,7 @@
     "expectedResult" : "Authentication scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 39,
+    "executionTimeMs" : 68,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -357,7 +357,7 @@
     "expectedResult" : "Authentication scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 51,
+    "executionTimeMs" : 106,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -371,7 +371,7 @@
     "expectedResult" : "Authentication scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 60,
+    "executionTimeMs" : 155,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -385,7 +385,7 @@
     "expectedResult" : "Authentication scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 80,
+    "executionTimeMs" : 66,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -399,7 +399,7 @@
     "expectedResult" : "Authentication scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 73,
+    "executionTimeMs" : 95,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -413,7 +413,7 @@
     "expectedResult" : "Authentication scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 61,
+    "executionTimeMs" : 75,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -427,7 +427,7 @@
     "expectedResult" : "Authentication scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 55,
+    "executionTimeMs" : 78,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -441,7 +441,7 @@
     "expectedResult" : "Authentication scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 193,
+    "executionTimeMs" : 365,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -455,7 +455,7 @@
     "expectedResult" : "Authentication scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 40,
+    "executionTimeMs" : 74,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -469,7 +469,7 @@
     "expectedResult" : "Authentication scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 33,
+    "executionTimeMs" : 76,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -483,7 +483,7 @@
     "expectedResult" : "Authentication scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 75,
+    "executionTimeMs" : 94,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -497,7 +497,7 @@
     "expectedResult" : "Authentication scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 32,
+    "executionTimeMs" : 94,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -511,7 +511,7 @@
     "expectedResult" : "Authentication scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 68,
+    "executionTimeMs" : 93,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -525,7 +525,7 @@
     "expectedResult" : "Authentication scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 50,
+    "executionTimeMs" : 58,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -539,7 +539,7 @@
     "expectedResult" : "Authentication scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 35,
+    "executionTimeMs" : 52,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -553,7 +553,7 @@
     "expectedResult" : "Authentication scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 53,
+    "executionTimeMs" : 83,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -567,7 +567,7 @@
     "expectedResult" : "Authentication scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 55,
+    "executionTimeMs" : 88,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -581,7 +581,7 @@
     "expectedResult" : "Authorization scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 1335,
+    "executionTimeMs" : 1949,
     "failureReason" : "",
     "screenshotPath" : "Test Results/Screenshots/TC_AUTHOR_001.png"
   }, {
@@ -595,7 +595,7 @@
     "expectedResult" : "Authorization scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 37,
+    "executionTimeMs" : 67,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -609,7 +609,7 @@
     "expectedResult" : "Authorization scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 53,
+    "executionTimeMs" : 55,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -623,7 +623,7 @@
     "expectedResult" : "Authorization scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 36,
+    "executionTimeMs" : 60,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -637,7 +637,7 @@
     "expectedResult" : "Authorization scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 30,
+    "executionTimeMs" : 77,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -651,7 +651,7 @@
     "expectedResult" : "Authorization scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 112,
+    "executionTimeMs" : 188,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -665,7 +665,7 @@
     "expectedResult" : "Authorization scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 30,
+    "executionTimeMs" : 48,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -679,7 +679,7 @@
     "expectedResult" : "Authorization scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 53,
+    "executionTimeMs" : 42,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -693,7 +693,7 @@
     "expectedResult" : "Authorization scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 55,
+    "executionTimeMs" : 37,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -707,7 +707,7 @@
     "expectedResult" : "Authorization scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 37,
+    "executionTimeMs" : 50,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -721,7 +721,7 @@
     "expectedResult" : "Authorization scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 38,
+    "executionTimeMs" : 50,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -735,7 +735,7 @@
     "expectedResult" : "Authorization scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 63,
+    "executionTimeMs" : 36,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -749,7 +749,7 @@
     "expectedResult" : "Authorization scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 57,
+    "executionTimeMs" : 53,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -763,7 +763,7 @@
     "expectedResult" : "Authorization scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 53,
+    "executionTimeMs" : 34,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -777,7 +777,7 @@
     "expectedResult" : "Authorization scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 69,
+    "executionTimeMs" : 40,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -791,7 +791,7 @@
     "expectedResult" : "Authorization scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 62,
+    "executionTimeMs" : 48,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -805,7 +805,7 @@
     "expectedResult" : "Authorization scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 48,
+    "executionTimeMs" : 47,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -819,7 +819,7 @@
     "expectedResult" : "Authorization scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 74,
+    "executionTimeMs" : 39,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -833,7 +833,7 @@
     "expectedResult" : "Authorization scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 59,
+    "executionTimeMs" : 39,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -847,7 +847,7 @@
     "expectedResult" : "Authorization scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 64,
+    "executionTimeMs" : 40,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -861,7 +861,7 @@
     "expectedResult" : "Authorization scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 224,
+    "executionTimeMs" : 195,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -875,7 +875,7 @@
     "expectedResult" : "Authorization scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 70,
+    "executionTimeMs" : 46,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -889,7 +889,7 @@
     "expectedResult" : "Authorization scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 148,
+    "executionTimeMs" : 44,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -903,7 +903,7 @@
     "expectedResult" : "Authorization scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 80,
+    "executionTimeMs" : 45,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -917,7 +917,7 @@
     "expectedResult" : "Authorization scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 51,
+    "executionTimeMs" : 42,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -931,7 +931,7 @@
     "expectedResult" : "Authorization scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 98,
+    "executionTimeMs" : 55,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -945,7 +945,7 @@
     "expectedResult" : "Authorization scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 60,
+    "executionTimeMs" : 46,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -959,7 +959,7 @@
     "expectedResult" : "Authorization scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 44,
+    "executionTimeMs" : 37,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -973,7 +973,7 @@
     "expectedResult" : "Authorization scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 32,
+    "executionTimeMs" : 53,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -987,7 +987,7 @@
     "expectedResult" : "Authorization scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 50,
+    "executionTimeMs" : 52,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -1001,7 +1001,7 @@
     "expectedResult" : "Registration scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 917,
+    "executionTimeMs" : 1012,
     "failureReason" : "",
     "screenshotPath" : "Test Results/Screenshots/TC_REGIST_001.png"
   }, {
@@ -1015,7 +1015,7 @@
     "expectedResult" : "Registration scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 41,
+    "executionTimeMs" : 51,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -1029,7 +1029,7 @@
     "expectedResult" : "Registration scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 36,
+    "executionTimeMs" : 34,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -1043,7 +1043,7 @@
     "expectedResult" : "Registration scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 34,
+    "executionTimeMs" : 32,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -1057,7 +1057,7 @@
     "expectedResult" : "Registration scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 45,
+    "executionTimeMs" : 43,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -1071,7 +1071,7 @@
     "expectedResult" : "Registration scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 130,
+    "executionTimeMs" : 183,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -1085,7 +1085,7 @@
     "expectedResult" : "Registration scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 31,
+    "executionTimeMs" : 119,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -1099,7 +1099,7 @@
     "expectedResult" : "Registration scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 21,
+    "executionTimeMs" : 73,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -1113,7 +1113,7 @@
     "expectedResult" : "Registration scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 30,
+    "executionTimeMs" : 101,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -1127,7 +1127,7 @@
     "expectedResult" : "Registration scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 29,
+    "executionTimeMs" : 72,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -1141,7 +1141,7 @@
     "expectedResult" : "Registration scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 42,
+    "executionTimeMs" : 56,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -1155,7 +1155,7 @@
     "expectedResult" : "Registration scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 33,
+    "executionTimeMs" : 34,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -1169,7 +1169,7 @@
     "expectedResult" : "Registration scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 42,
+    "executionTimeMs" : 36,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -1183,7 +1183,7 @@
     "expectedResult" : "Registration scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 49,
+    "executionTimeMs" : 30,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -1197,7 +1197,7 @@
     "expectedResult" : "Registration scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 40,
+    "executionTimeMs" : 30,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -1211,7 +1211,7 @@
     "expectedResult" : "Registration scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 55,
+    "executionTimeMs" : 41,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -1225,7 +1225,7 @@
     "expectedResult" : "Registration scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 46,
+    "executionTimeMs" : 27,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -1239,7 +1239,7 @@
     "expectedResult" : "Registration scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 49,
+    "executionTimeMs" : 29,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -1253,7 +1253,7 @@
     "expectedResult" : "Registration scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 42,
+    "executionTimeMs" : 29,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -1267,7 +1267,7 @@
     "expectedResult" : "Registration scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 32,
+    "executionTimeMs" : 59,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -1281,7 +1281,7 @@
     "expectedResult" : "Profile Management scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 950,
+    "executionTimeMs" : 1057,
     "failureReason" : "",
     "screenshotPath" : "Test Results/Screenshots/TC_PROFIL_001.png"
   }, {
@@ -1295,7 +1295,7 @@
     "expectedResult" : "Profile Management scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 37,
+    "executionTimeMs" : 33,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -1309,7 +1309,7 @@
     "expectedResult" : "Profile Management scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 24,
+    "executionTimeMs" : 56,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -1323,7 +1323,7 @@
     "expectedResult" : "Profile Management scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 29,
+    "executionTimeMs" : 55,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -1337,7 +1337,7 @@
     "expectedResult" : "Profile Management scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 34,
+    "executionTimeMs" : 67,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -1351,7 +1351,7 @@
     "expectedResult" : "Profile Management scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 37,
+    "executionTimeMs" : 82,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -1365,7 +1365,7 @@
     "expectedResult" : "Profile Management scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 23,
+    "executionTimeMs" : 57,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -1379,7 +1379,7 @@
     "expectedResult" : "Profile Management scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 24,
+    "executionTimeMs" : 50,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -1393,7 +1393,7 @@
     "expectedResult" : "Profile Management scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 32,
+    "executionTimeMs" : 51,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -1407,7 +1407,7 @@
     "expectedResult" : "Profile Management scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 27,
+    "executionTimeMs" : 67,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -1421,7 +1421,7 @@
     "expectedResult" : "Profile Management scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 32,
+    "executionTimeMs" : 67,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -1435,7 +1435,7 @@
     "expectedResult" : "Profile Management scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 24,
+    "executionTimeMs" : 56,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -1449,7 +1449,7 @@
     "expectedResult" : "Profile Management scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 25,
+    "executionTimeMs" : 51,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -1463,7 +1463,7 @@
     "expectedResult" : "Profile Management scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 33,
+    "executionTimeMs" : 49,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -1477,7 +1477,7 @@
     "expectedResult" : "Profile Management scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 27,
+    "executionTimeMs" : 49,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -1491,7 +1491,7 @@
     "expectedResult" : "Profile Management scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 115,
+    "executionTimeMs" : 145,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -1505,7 +1505,7 @@
     "expectedResult" : "Profile Management scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 22,
+    "executionTimeMs" : 26,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -1519,7 +1519,7 @@
     "expectedResult" : "Profile Management scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 27,
+    "executionTimeMs" : 39,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -1533,7 +1533,7 @@
     "expectedResult" : "Profile Management scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 31,
+    "executionTimeMs" : 26,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -1547,7 +1547,7 @@
     "expectedResult" : "Profile Management scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 22,
+    "executionTimeMs" : 38,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -1561,7 +1561,7 @@
     "expectedResult" : "Navigation scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 694,
+    "executionTimeMs" : 857,
     "failureReason" : "",
     "screenshotPath" : "Test Results/Screenshots/TC_NAVIGA_001.png"
   }, {
@@ -1575,7 +1575,7 @@
     "expectedResult" : "Navigation scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 24,
+    "executionTimeMs" : 32,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -1589,7 +1589,7 @@
     "expectedResult" : "Navigation scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 24,
+    "executionTimeMs" : 40,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -1603,7 +1603,7 @@
     "expectedResult" : "Navigation scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 25,
+    "executionTimeMs" : 27,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -1617,7 +1617,7 @@
     "expectedResult" : "Navigation scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 34,
+    "executionTimeMs" : 32,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -1631,7 +1631,7 @@
     "expectedResult" : "Navigation scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 31,
+    "executionTimeMs" : 41,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -1645,7 +1645,7 @@
     "expectedResult" : "Navigation scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 21,
+    "executionTimeMs" : 27,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -1659,7 +1659,7 @@
     "expectedResult" : "Navigation scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 26,
+    "executionTimeMs" : 27,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -1673,7 +1673,7 @@
     "expectedResult" : "Navigation scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 23,
+    "executionTimeMs" : 32,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -1687,7 +1687,7 @@
     "expectedResult" : "Navigation scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 23,
+    "executionTimeMs" : 31,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -1701,7 +1701,7 @@
     "expectedResult" : "Navigation scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 113,
+    "executionTimeMs" : 136,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -1715,7 +1715,7 @@
     "expectedResult" : "Navigation scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 24,
+    "executionTimeMs" : 27,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -1729,7 +1729,7 @@
     "expectedResult" : "Navigation scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 24,
+    "executionTimeMs" : 31,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -1743,7 +1743,7 @@
     "expectedResult" : "Navigation scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 25,
+    "executionTimeMs" : 35,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -1757,7 +1757,7 @@
     "expectedResult" : "Navigation scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 29,
+    "executionTimeMs" : 39,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -1771,7 +1771,7 @@
     "expectedResult" : "Navigation scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 30,
+    "executionTimeMs" : 46,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -1785,7 +1785,7 @@
     "expectedResult" : "Navigation scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 26,
+    "executionTimeMs" : 31,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -1799,7 +1799,7 @@
     "expectedResult" : "Navigation scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 29,
+    "executionTimeMs" : 27,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -1813,7 +1813,7 @@
     "expectedResult" : "Navigation scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 24,
+    "executionTimeMs" : 36,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -1827,7 +1827,7 @@
     "expectedResult" : "Navigation scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 23,
+    "executionTimeMs" : 36,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -1841,7 +1841,7 @@
     "expectedResult" : "Navigation scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 31,
+    "executionTimeMs" : 45,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -1855,7 +1855,7 @@
     "expectedResult" : "Navigation scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 24,
+    "executionTimeMs" : 30,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -1869,7 +1869,7 @@
     "expectedResult" : "Navigation scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 37,
+    "executionTimeMs" : 41,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -1883,7 +1883,7 @@
     "expectedResult" : "Navigation scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 27,
+    "executionTimeMs" : 30,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -1897,7 +1897,7 @@
     "expectedResult" : "Navigation scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 25,
+    "executionTimeMs" : 33,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -1911,7 +1911,7 @@
     "expectedResult" : "Navigation scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 204,
+    "executionTimeMs" : 192,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -1925,7 +1925,7 @@
     "expectedResult" : "Navigation scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 32,
+    "executionTimeMs" : 27,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -1939,7 +1939,7 @@
     "expectedResult" : "Navigation scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 32,
+    "executionTimeMs" : 25,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -1953,7 +1953,7 @@
     "expectedResult" : "Navigation scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 46,
+    "executionTimeMs" : 27,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -1967,7 +1967,7 @@
     "expectedResult" : "Navigation scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 41,
+    "executionTimeMs" : 28,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -1981,7 +1981,7 @@
     "expectedResult" : "Dashboard scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 971,
+    "executionTimeMs" : 867,
     "failureReason" : "",
     "screenshotPath" : "Test Results/Screenshots/TC_DASHBO_001.png"
   }, {
@@ -1995,7 +1995,7 @@
     "expectedResult" : "Dashboard scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 82,
+    "executionTimeMs" : 37,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -2009,7 +2009,7 @@
     "expectedResult" : "Dashboard scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 80,
+    "executionTimeMs" : 36,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -2023,7 +2023,7 @@
     "expectedResult" : "Dashboard scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 54,
+    "executionTimeMs" : 32,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -2037,7 +2037,7 @@
     "expectedResult" : "Dashboard scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 145,
+    "executionTimeMs" : 43,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -2051,7 +2051,7 @@
     "expectedResult" : "Dashboard scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 46,
+    "executionTimeMs" : 38,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -2065,7 +2065,7 @@
     "expectedResult" : "Dashboard scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 110,
+    "executionTimeMs" : 39,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -2079,7 +2079,7 @@
     "expectedResult" : "Dashboard scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 28,
+    "executionTimeMs" : 36,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -2093,7 +2093,7 @@
     "expectedResult" : "Dashboard scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 33,
+    "executionTimeMs" : 30,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -2107,7 +2107,7 @@
     "expectedResult" : "Dashboard scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 76,
+    "executionTimeMs" : 24,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -2121,7 +2121,7 @@
     "expectedResult" : "Dashboard scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 186,
+    "executionTimeMs" : 138,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -2149,7 +2149,7 @@
     "expectedResult" : "Dashboard scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 59,
+    "executionTimeMs" : 32,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -2163,7 +2163,7 @@
     "expectedResult" : "Dashboard scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 115,
+    "executionTimeMs" : 34,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -2177,7 +2177,7 @@
     "expectedResult" : "Dashboard scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 78,
+    "executionTimeMs" : 40,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -2191,7 +2191,7 @@
     "expectedResult" : "Dashboard scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 89,
+    "executionTimeMs" : 47,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -2205,7 +2205,7 @@
     "expectedResult" : "Dashboard scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 32,
+    "executionTimeMs" : 27,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -2219,7 +2219,7 @@
     "expectedResult" : "Dashboard scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 50,
+    "executionTimeMs" : 29,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -2233,7 +2233,7 @@
     "expectedResult" : "Dashboard scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 56,
+    "executionTimeMs" : 29,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -2247,7 +2247,7 @@
     "expectedResult" : "Dashboard scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 65,
+    "executionTimeMs" : 27,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -2261,7 +2261,7 @@
     "expectedResult" : "Forms scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 1086,
+    "executionTimeMs" : 819,
     "failureReason" : "",
     "screenshotPath" : "Test Results/Screenshots/TC_FORMS_001.png"
   }, {
@@ -2275,7 +2275,7 @@
     "expectedResult" : "Forms scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 97,
+    "executionTimeMs" : 41,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -2289,7 +2289,7 @@
     "expectedResult" : "Forms scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 90,
+    "executionTimeMs" : 35,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -2303,7 +2303,7 @@
     "expectedResult" : "Forms scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 44,
+    "executionTimeMs" : 29,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -2317,7 +2317,7 @@
     "expectedResult" : "Forms scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 65,
+    "executionTimeMs" : 33,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -2331,7 +2331,7 @@
     "expectedResult" : "Forms scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 208,
+    "executionTimeMs" : 157,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -2345,7 +2345,7 @@
     "expectedResult" : "Forms scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 94,
+    "executionTimeMs" : 47,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -2359,7 +2359,7 @@
     "expectedResult" : "Forms scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 72,
+    "executionTimeMs" : 51,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -2373,7 +2373,7 @@
     "expectedResult" : "Forms scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 67,
+    "executionTimeMs" : 42,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -2387,7 +2387,7 @@
     "expectedResult" : "Forms scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 49,
+    "executionTimeMs" : 35,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -2401,7 +2401,7 @@
     "expectedResult" : "Forms scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 141,
+    "executionTimeMs" : 42,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -2415,7 +2415,7 @@
     "expectedResult" : "Forms scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 40,
+    "executionTimeMs" : 38,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -2429,7 +2429,7 @@
     "expectedResult" : "Forms scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 49,
+    "executionTimeMs" : 51,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -2443,7 +2443,7 @@
     "expectedResult" : "Forms scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 92,
+    "executionTimeMs" : 50,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -2457,7 +2457,7 @@
     "expectedResult" : "Forms scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 52,
+    "executionTimeMs" : 32,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -2471,7 +2471,7 @@
     "expectedResult" : "Forms scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 52,
+    "executionTimeMs" : 31,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -2485,7 +2485,7 @@
     "expectedResult" : "Forms scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 63,
+    "executionTimeMs" : 24,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -2499,7 +2499,7 @@
     "expectedResult" : "Forms scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 79,
+    "executionTimeMs" : 23,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -2513,7 +2513,7 @@
     "expectedResult" : "Forms scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 44,
+    "executionTimeMs" : 23,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -2527,7 +2527,7 @@
     "expectedResult" : "Forms scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 41,
+    "executionTimeMs" : 24,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -2541,7 +2541,7 @@
     "expectedResult" : "Forms scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 120,
+    "executionTimeMs" : 207,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -2555,7 +2555,7 @@
     "expectedResult" : "Forms scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 33,
+    "executionTimeMs" : 49,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -2569,7 +2569,7 @@
     "expectedResult" : "Forms scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 27,
+    "executionTimeMs" : 24,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -2583,7 +2583,7 @@
     "expectedResult" : "Forms scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 38,
+    "executionTimeMs" : 29,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -2597,7 +2597,7 @@
     "expectedResult" : "Forms scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 55,
+    "executionTimeMs" : 25,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -2611,7 +2611,7 @@
     "expectedResult" : "Forms scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 46,
+    "executionTimeMs" : 35,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -2625,7 +2625,7 @@
     "expectedResult" : "Forms scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 23,
+    "executionTimeMs" : 29,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -2653,7 +2653,7 @@
     "expectedResult" : "Forms scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 40,
+    "executionTimeMs" : 24,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -2667,7 +2667,7 @@
     "expectedResult" : "Forms scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 31,
+    "executionTimeMs" : 29,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -2681,7 +2681,7 @@
     "expectedResult" : "Forms scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 113,
+    "executionTimeMs" : 36,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -2695,7 +2695,7 @@
     "expectedResult" : "Forms scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 44,
+    "executionTimeMs" : 38,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -2709,7 +2709,7 @@
     "expectedResult" : "Forms scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 27,
+    "executionTimeMs" : 25,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -2723,7 +2723,7 @@
     "expectedResult" : "Forms scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 38,
+    "executionTimeMs" : 23,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -2737,7 +2737,7 @@
     "expectedResult" : "Forms scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 78,
+    "executionTimeMs" : 25,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -2751,7 +2751,7 @@
     "expectedResult" : "Forms scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 172,
+    "executionTimeMs" : 173,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -2765,7 +2765,7 @@
     "expectedResult" : "Forms scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 55,
+    "executionTimeMs" : 33,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -2779,7 +2779,7 @@
     "expectedResult" : "Forms scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 71,
+    "executionTimeMs" : 31,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -2793,7 +2793,7 @@
     "expectedResult" : "Forms scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 49,
+    "executionTimeMs" : 27,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -2807,7 +2807,7 @@
     "expectedResult" : "Forms scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 67,
+    "executionTimeMs" : 52,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -2821,7 +2821,7 @@
     "expectedResult" : "CRUD Operations scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 1328,
+    "executionTimeMs" : 1260,
     "failureReason" : "",
     "screenshotPath" : "Test Results/Screenshots/TC_CRUDOP_001.png"
   }, {
@@ -2835,7 +2835,7 @@
     "expectedResult" : "CRUD Operations scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 104,
+    "executionTimeMs" : 53,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -2849,7 +2849,7 @@
     "expectedResult" : "CRUD Operations scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 206,
+    "executionTimeMs" : 45,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -2863,7 +2863,7 @@
     "expectedResult" : "CRUD Operations scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 124,
+    "executionTimeMs" : 72,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -2877,7 +2877,7 @@
     "expectedResult" : "CRUD Operations scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 88,
+    "executionTimeMs" : 89,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -2891,7 +2891,7 @@
     "expectedResult" : "CRUD Operations scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 111,
+    "executionTimeMs" : 94,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -2905,7 +2905,7 @@
     "expectedResult" : "CRUD Operations scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 45,
+    "executionTimeMs" : 47,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -2919,7 +2919,7 @@
     "expectedResult" : "CRUD Operations scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 42,
+    "executionTimeMs" : 78,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -2933,7 +2933,7 @@
     "expectedResult" : "CRUD Operations scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 43,
+    "executionTimeMs" : 68,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -2947,7 +2947,7 @@
     "expectedResult" : "CRUD Operations scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 25,
+    "executionTimeMs" : 81,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -2961,7 +2961,7 @@
     "expectedResult" : "CRUD Operations scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 201,
+    "executionTimeMs" : 366,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -2975,7 +2975,7 @@
     "expectedResult" : "CRUD Operations scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 145,
+    "executionTimeMs" : 32,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -2989,7 +2989,7 @@
     "expectedResult" : "CRUD Operations scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 53,
+    "executionTimeMs" : 146,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -3003,7 +3003,7 @@
     "expectedResult" : "CRUD Operations scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 78,
+    "executionTimeMs" : 74,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -3017,7 +3017,7 @@
     "expectedResult" : "CRUD Operations scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 108,
+    "executionTimeMs" : 102,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -3031,7 +3031,7 @@
     "expectedResult" : "CRUD Operations scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 70,
+    "executionTimeMs" : 95,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -3045,7 +3045,7 @@
     "expectedResult" : "CRUD Operations scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 42,
+    "executionTimeMs" : 66,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -3059,7 +3059,7 @@
     "expectedResult" : "CRUD Operations scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 46,
+    "executionTimeMs" : 92,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -3073,7 +3073,7 @@
     "expectedResult" : "CRUD Operations scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 100,
+    "executionTimeMs" : 94,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -3101,7 +3101,7 @@
     "expectedResult" : "CRUD Operations scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 48,
+    "executionTimeMs" : 77,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -3115,7 +3115,7 @@
     "expectedResult" : "CRUD Operations scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 33,
+    "executionTimeMs" : 98,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -3129,7 +3129,7 @@
     "expectedResult" : "CRUD Operations scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 38,
+    "executionTimeMs" : 82,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -3143,7 +3143,7 @@
     "expectedResult" : "CRUD Operations scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 39,
+    "executionTimeMs" : 81,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -3157,7 +3157,7 @@
     "expectedResult" : "CRUD Operations scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 66,
+    "executionTimeMs" : 77,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -3171,7 +3171,7 @@
     "expectedResult" : "CRUD Operations scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 148,
+    "executionTimeMs" : 396,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -3185,7 +3185,7 @@
     "expectedResult" : "CRUD Operations scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 55,
+    "executionTimeMs" : 70,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -3199,7 +3199,7 @@
     "expectedResult" : "CRUD Operations scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 66,
+    "executionTimeMs" : 82,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -3213,7 +3213,7 @@
     "expectedResult" : "CRUD Operations scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 40,
+    "executionTimeMs" : 91,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -3227,7 +3227,7 @@
     "expectedResult" : "CRUD Operations scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 48,
+    "executionTimeMs" : 45,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -3241,7 +3241,7 @@
     "expectedResult" : "CRUD Operations scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 46,
+    "executionTimeMs" : 129,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -3255,7 +3255,7 @@
     "expectedResult" : "CRUD Operations scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 29,
+    "executionTimeMs" : 83,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -3269,7 +3269,7 @@
     "expectedResult" : "CRUD Operations scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 42,
+    "executionTimeMs" : 68,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -3283,7 +3283,7 @@
     "expectedResult" : "CRUD Operations scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 69,
+    "executionTimeMs" : 38,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -3297,7 +3297,7 @@
     "expectedResult" : "CRUD Operations scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 51,
+    "executionTimeMs" : 66,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -3311,7 +3311,7 @@
     "expectedResult" : "CRUD Operations scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 63,
+    "executionTimeMs" : 77,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -3325,7 +3325,7 @@
     "expectedResult" : "CRUD Operations scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 55,
+    "executionTimeMs" : 64,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -3339,7 +3339,7 @@
     "expectedResult" : "CRUD Operations scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 78,
+    "executionTimeMs" : 92,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -3353,7 +3353,7 @@
     "expectedResult" : "CRUD Operations scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 72,
+    "executionTimeMs" : 39,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -3367,7 +3367,7 @@
     "expectedResult" : "CRUD Operations scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 36,
+    "executionTimeMs" : 58,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -3381,7 +3381,7 @@
     "expectedResult" : "Search scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 1566,
+    "executionTimeMs" : 1317,
     "failureReason" : "",
     "screenshotPath" : "Test Results/Screenshots/TC_SEARCH_001.png"
   }, {
@@ -3395,7 +3395,7 @@
     "expectedResult" : "Search scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 68,
+    "executionTimeMs" : 96,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -3409,7 +3409,7 @@
     "expectedResult" : "Search scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 84,
+    "executionTimeMs" : 125,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -3423,7 +3423,7 @@
     "expectedResult" : "Search scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 63,
+    "executionTimeMs" : 109,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -3437,7 +3437,7 @@
     "expectedResult" : "Search scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 61,
+    "executionTimeMs" : 117,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -3451,7 +3451,7 @@
     "expectedResult" : "Search scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 61,
+    "executionTimeMs" : 145,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -3465,7 +3465,7 @@
     "expectedResult" : "Search scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 26,
+    "executionTimeMs" : 107,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -3479,7 +3479,7 @@
     "expectedResult" : "Search scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 35,
+    "executionTimeMs" : 74,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -3493,7 +3493,7 @@
     "expectedResult" : "Search scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 33,
+    "executionTimeMs" : 77,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -3507,7 +3507,7 @@
     "expectedResult" : "Search scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 35,
+    "executionTimeMs" : 142,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -3521,7 +3521,7 @@
     "expectedResult" : "Search scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 47,
+    "executionTimeMs" : 105,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -3535,7 +3535,7 @@
     "expectedResult" : "Search scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 22,
+    "executionTimeMs" : 87,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -3549,7 +3549,7 @@
     "expectedResult" : "Search scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 37,
+    "executionTimeMs" : 46,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -3563,7 +3563,7 @@
     "expectedResult" : "Search scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 46,
+    "executionTimeMs" : 96,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -3577,7 +3577,7 @@
     "expectedResult" : "Search scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 63,
+    "executionTimeMs" : 124,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -3591,7 +3591,7 @@
     "expectedResult" : "Search scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 289,
+    "executionTimeMs" : 382,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -3605,7 +3605,7 @@
     "expectedResult" : "Search scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 41,
+    "executionTimeMs" : 103,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -3619,7 +3619,7 @@
     "expectedResult" : "Search scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 32,
+    "executionTimeMs" : 74,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -3633,7 +3633,7 @@
     "expectedResult" : "Search scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 32,
+    "executionTimeMs" : 87,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -3647,7 +3647,7 @@
     "expectedResult" : "Search scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 40,
+    "executionTimeMs" : 86,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -3661,7 +3661,7 @@
     "expectedResult" : "Filters scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 899,
+    "executionTimeMs" : 1678,
     "failureReason" : "",
     "screenshotPath" : "Test Results/Screenshots/TC_FILTER_001.png"
   }, {
@@ -3675,7 +3675,7 @@
     "expectedResult" : "Filters scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 55,
+    "executionTimeMs" : 137,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -3689,7 +3689,7 @@
     "expectedResult" : "Filters scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 53,
+    "executionTimeMs" : 72,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -3703,7 +3703,7 @@
     "expectedResult" : "Filters scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 44,
+    "executionTimeMs" : 79,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -3717,7 +3717,7 @@
     "expectedResult" : "Filters scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 55,
+    "executionTimeMs" : 73,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -3731,7 +3731,7 @@
     "expectedResult" : "Filters scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 52,
+    "executionTimeMs" : 171,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -3745,7 +3745,7 @@
     "expectedResult" : "Filters scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 50,
+    "executionTimeMs" : 171,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -3759,7 +3759,7 @@
     "expectedResult" : "Filters scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 42,
+    "executionTimeMs" : 54,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -3773,7 +3773,7 @@
     "expectedResult" : "Filters scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 71,
+    "executionTimeMs" : 183,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -3787,7 +3787,7 @@
     "expectedResult" : "Filters scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 72,
+    "executionTimeMs" : 172,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -3801,7 +3801,7 @@
     "expectedResult" : "Filters scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 181,
+    "executionTimeMs" : 665,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -3815,7 +3815,7 @@
     "expectedResult" : "Filters scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 67,
+    "executionTimeMs" : 80,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -3829,7 +3829,7 @@
     "expectedResult" : "Filters scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 33,
+    "executionTimeMs" : 104,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -3843,7 +3843,7 @@
     "expectedResult" : "Filters scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 40,
+    "executionTimeMs" : 97,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -3857,7 +3857,7 @@
     "expectedResult" : "Filters scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 37,
+    "executionTimeMs" : 77,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -3871,7 +3871,7 @@
     "expectedResult" : "Filters scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 46,
+    "executionTimeMs" : 58,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -3885,7 +3885,7 @@
     "expectedResult" : "Filters scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 45,
+    "executionTimeMs" : 60,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -3899,7 +3899,7 @@
     "expectedResult" : "Filters scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 32,
+    "executionTimeMs" : 75,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -3913,7 +3913,7 @@
     "expectedResult" : "Filters scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 61,
+    "executionTimeMs" : 112,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -3927,7 +3927,7 @@
     "expectedResult" : "Filters scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 26,
+    "executionTimeMs" : 64,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -3941,7 +3941,7 @@
     "expectedResult" : "Input Validation scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 865,
+    "executionTimeMs" : 1302,
     "failureReason" : "",
     "screenshotPath" : "Test Results/Screenshots/TC_INPUTV_001.png"
   }, {
@@ -3955,7 +3955,7 @@
     "expectedResult" : "Input Validation scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 69,
+    "executionTimeMs" : 54,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -3969,7 +3969,7 @@
     "expectedResult" : "Input Validation scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 55,
+    "executionTimeMs" : 56,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -3983,7 +3983,7 @@
     "expectedResult" : "Input Validation scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 66,
+    "executionTimeMs" : 43,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -3997,7 +3997,7 @@
     "expectedResult" : "Input Validation scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 52,
+    "executionTimeMs" : 55,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -4011,7 +4011,7 @@
     "expectedResult" : "Input Validation scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 162,
+    "executionTimeMs" : 372,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -4025,7 +4025,7 @@
     "expectedResult" : "Input Validation scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 50,
+    "executionTimeMs" : 67,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -4039,7 +4039,7 @@
     "expectedResult" : "Input Validation scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 61,
+    "executionTimeMs" : 106,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -4053,7 +4053,7 @@
     "expectedResult" : "Input Validation scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 47,
+    "executionTimeMs" : 59,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -4067,7 +4067,7 @@
     "expectedResult" : "Input Validation scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 56,
+    "executionTimeMs" : 71,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -4081,7 +4081,7 @@
     "expectedResult" : "Input Validation scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 66,
+    "executionTimeMs" : 82,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -4095,7 +4095,7 @@
     "expectedResult" : "Input Validation scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 56,
+    "executionTimeMs" : 71,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -4109,7 +4109,7 @@
     "expectedResult" : "Input Validation scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 37,
+    "executionTimeMs" : 54,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -4123,7 +4123,7 @@
     "expectedResult" : "Input Validation scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 38,
+    "executionTimeMs" : 122,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -4137,7 +4137,7 @@
     "expectedResult" : "Input Validation scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 27,
+    "executionTimeMs" : 54,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -4151,7 +4151,7 @@
     "expectedResult" : "Input Validation scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 44,
+    "executionTimeMs" : 61,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -4165,7 +4165,7 @@
     "expectedResult" : "Input Validation scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 28,
+    "executionTimeMs" : 55,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -4179,7 +4179,7 @@
     "expectedResult" : "Input Validation scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 37,
+    "executionTimeMs" : 47,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -4193,7 +4193,7 @@
     "expectedResult" : "Input Validation scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 39,
+    "executionTimeMs" : 78,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -4207,7 +4207,7 @@
     "expectedResult" : "Input Validation scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 54,
+    "executionTimeMs" : 60,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -4221,7 +4221,7 @@
     "expectedResult" : "Input Validation scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 200,
+    "executionTimeMs" : 329,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -4235,7 +4235,7 @@
     "expectedResult" : "Input Validation scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 59,
+    "executionTimeMs" : 46,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -4249,7 +4249,7 @@
     "expectedResult" : "Input Validation scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 55,
+    "executionTimeMs" : 34,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -4263,7 +4263,7 @@
     "expectedResult" : "Input Validation scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 66,
+    "executionTimeMs" : 37,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -4277,7 +4277,7 @@
     "expectedResult" : "Input Validation scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 54,
+    "executionTimeMs" : 34,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -4291,7 +4291,7 @@
     "expectedResult" : "Input Validation scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 55,
+    "executionTimeMs" : 56,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -4305,7 +4305,7 @@
     "expectedResult" : "Input Validation scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 31,
+    "executionTimeMs" : 35,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -4319,7 +4319,7 @@
     "expectedResult" : "Input Validation scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 25,
+    "executionTimeMs" : 40,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -4333,7 +4333,7 @@
     "expectedResult" : "Input Validation scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 47,
+    "executionTimeMs" : 36,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -4347,7 +4347,7 @@
     "expectedResult" : "Input Validation scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 35,
+    "executionTimeMs" : 28,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -4361,7 +4361,7 @@
     "expectedResult" : "Input Validation scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 44,
+    "executionTimeMs" : 40,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -4375,7 +4375,7 @@
     "expectedResult" : "Input Validation scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 33,
+    "executionTimeMs" : 26,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -4389,7 +4389,7 @@
     "expectedResult" : "Input Validation scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 50,
+    "executionTimeMs" : 41,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -4403,7 +4403,7 @@
     "expectedResult" : "Input Validation scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 47,
+    "executionTimeMs" : 32,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -4431,7 +4431,7 @@
     "expectedResult" : "Input Validation scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 150,
+    "executionTimeMs" : 128,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -4445,7 +4445,7 @@
     "expectedResult" : "Input Validation scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 39,
+    "executionTimeMs" : 42,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -4459,7 +4459,7 @@
     "expectedResult" : "Input Validation scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 91,
+    "executionTimeMs" : 80,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -4473,7 +4473,7 @@
     "expectedResult" : "Input Validation scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 65,
+    "executionTimeMs" : 51,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -4487,7 +4487,7 @@
     "expectedResult" : "Input Validation scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 246,
+    "executionTimeMs" : 36,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -4501,7 +4501,7 @@
     "expectedResult" : "Error Handling scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 1491,
+    "executionTimeMs" : 1138,
     "failureReason" : "",
     "screenshotPath" : "Test Results/Screenshots/TC_ERRORH_001.png"
   }, {
@@ -4515,7 +4515,7 @@
     "expectedResult" : "Error Handling scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 64,
+    "executionTimeMs" : 47,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -4529,7 +4529,7 @@
     "expectedResult" : "Error Handling scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 45,
+    "executionTimeMs" : 48,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -4543,7 +4543,7 @@
     "expectedResult" : "Error Handling scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 43,
+    "executionTimeMs" : 121,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -4557,7 +4557,7 @@
     "expectedResult" : "Error Handling scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 62,
+    "executionTimeMs" : 56,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -4571,7 +4571,7 @@
     "expectedResult" : "Error Handling scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 81,
+    "executionTimeMs" : 76,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -4585,7 +4585,7 @@
     "expectedResult" : "Error Handling scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 66,
+    "executionTimeMs" : 52,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -4599,7 +4599,7 @@
     "expectedResult" : "Error Handling scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 109,
+    "executionTimeMs" : 62,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -4613,7 +4613,7 @@
     "expectedResult" : "Error Handling scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 63,
+    "executionTimeMs" : 56,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -4627,7 +4627,7 @@
     "expectedResult" : "Error Handling scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 78,
+    "executionTimeMs" : 103,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -4641,7 +4641,7 @@
     "expectedResult" : "Error Handling scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 259,
+    "executionTimeMs" : 213,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -4655,7 +4655,7 @@
     "expectedResult" : "Error Handling scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 88,
+    "executionTimeMs" : 33,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -4669,7 +4669,7 @@
     "expectedResult" : "Error Handling scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 56,
+    "executionTimeMs" : 33,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -4683,7 +4683,7 @@
     "expectedResult" : "Error Handling scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 50,
+    "executionTimeMs" : 36,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -4697,7 +4697,7 @@
     "expectedResult" : "Error Handling scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 51,
+    "executionTimeMs" : 52,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -4711,7 +4711,7 @@
     "expectedResult" : "Error Handling scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 60,
+    "executionTimeMs" : 57,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -4725,7 +4725,7 @@
     "expectedResult" : "Error Handling scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 96,
+    "executionTimeMs" : 58,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -4739,7 +4739,7 @@
     "expectedResult" : "Error Handling scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 45,
+    "executionTimeMs" : 46,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -4753,7 +4753,7 @@
     "expectedResult" : "Error Handling scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 59,
+    "executionTimeMs" : 82,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -4767,7 +4767,7 @@
     "expectedResult" : "Error Handling scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 73,
+    "executionTimeMs" : 51,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -4781,7 +4781,7 @@
     "expectedResult" : "Session Management scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 1045,
+    "executionTimeMs" : 998,
     "failureReason" : "",
     "screenshotPath" : "Test Results/Screenshots/TC_SESSIO_001.png"
   }, {
@@ -4795,7 +4795,7 @@
     "expectedResult" : "Session Management scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 57,
+    "executionTimeMs" : 50,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -4809,7 +4809,7 @@
     "expectedResult" : "Session Management scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 60,
+    "executionTimeMs" : 43,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -4823,7 +4823,7 @@
     "expectedResult" : "Session Management scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 59,
+    "executionTimeMs" : 43,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -4837,7 +4837,7 @@
     "expectedResult" : "Session Management scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 54,
+    "executionTimeMs" : 58,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -4851,7 +4851,7 @@
     "expectedResult" : "Session Management scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 189,
+    "executionTimeMs" : 365,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -4865,7 +4865,7 @@
     "expectedResult" : "Session Management scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 40,
+    "executionTimeMs" : 62,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -4879,7 +4879,7 @@
     "expectedResult" : "Session Management scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 60,
+    "executionTimeMs" : 49,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -4893,7 +4893,7 @@
     "expectedResult" : "Session Management scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 49,
+    "executionTimeMs" : 36,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -4907,7 +4907,7 @@
     "expectedResult" : "Session Management scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 37,
+    "executionTimeMs" : 50,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -4921,7 +4921,7 @@
     "expectedResult" : "Session Management scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 49,
+    "executionTimeMs" : 56,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -4935,7 +4935,7 @@
     "expectedResult" : "Session Management scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 41,
+    "executionTimeMs" : 63,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -4949,7 +4949,7 @@
     "expectedResult" : "Session Management scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 35,
+    "executionTimeMs" : 39,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -4963,7 +4963,7 @@
     "expectedResult" : "Session Management scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 29,
+    "executionTimeMs" : 66,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -4977,7 +4977,7 @@
     "expectedResult" : "Session Management scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 48,
+    "executionTimeMs" : 53,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -4991,7 +4991,7 @@
     "expectedResult" : "Session Management scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 47,
+    "executionTimeMs" : 65,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -5005,7 +5005,7 @@
     "expectedResult" : "Session Management scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 41,
+    "executionTimeMs" : 72,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -5019,7 +5019,7 @@
     "expectedResult" : "Session Management scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 24,
+    "executionTimeMs" : 105,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -5033,7 +5033,7 @@
     "expectedResult" : "Session Management scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 36,
+    "executionTimeMs" : 80,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -5047,7 +5047,7 @@
     "expectedResult" : "Session Management scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 34,
+    "executionTimeMs" : 80,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -5061,7 +5061,7 @@
     "expectedResult" : "Notifications scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 746,
+    "executionTimeMs" : 1392,
     "failureReason" : "",
     "screenshotPath" : "Test Results/Screenshots/TC_NOTIFI_001.png"
   }, {
@@ -5075,7 +5075,7 @@
     "expectedResult" : "Notifications scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 35,
+    "executionTimeMs" : 129,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -5089,7 +5089,7 @@
     "expectedResult" : "Notifications scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 32,
+    "executionTimeMs" : 50,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -5103,7 +5103,7 @@
     "expectedResult" : "Notifications scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 35,
+    "executionTimeMs" : 69,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -5117,7 +5117,7 @@
     "expectedResult" : "Notifications scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 49,
+    "executionTimeMs" : 57,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -5131,7 +5131,7 @@
     "expectedResult" : "Notifications scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 39,
+    "executionTimeMs" : 76,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -5145,7 +5145,7 @@
     "expectedResult" : "Notifications scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 55,
+    "executionTimeMs" : 70,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -5159,7 +5159,7 @@
     "expectedResult" : "Notifications scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 65,
+    "executionTimeMs" : 92,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -5173,7 +5173,7 @@
     "expectedResult" : "Notifications scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 42,
+    "executionTimeMs" : 49,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -5187,7 +5187,7 @@
     "expectedResult" : "Notifications scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 37,
+    "executionTimeMs" : 55,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -5201,7 +5201,7 @@
     "expectedResult" : "Notifications scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 57,
+    "executionTimeMs" : 100,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -5215,7 +5215,7 @@
     "expectedResult" : "Notifications scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 41,
+    "executionTimeMs" : 61,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -5229,7 +5229,7 @@
     "expectedResult" : "Notifications scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 21,
+    "executionTimeMs" : 59,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -5243,7 +5243,7 @@
     "expectedResult" : "Notifications scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 19,
+    "executionTimeMs" : 56,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -5257,7 +5257,7 @@
     "expectedResult" : "Notifications scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 22,
+    "executionTimeMs" : 103,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -5271,7 +5271,7 @@
     "expectedResult" : "Notifications scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 181,
+    "executionTimeMs" : 395,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -5285,7 +5285,7 @@
     "expectedResult" : "Notifications scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 40,
+    "executionTimeMs" : 118,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -5299,7 +5299,7 @@
     "expectedResult" : "Notifications scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 46,
+    "executionTimeMs" : 152,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -5313,7 +5313,7 @@
     "expectedResult" : "Notifications scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 36,
+    "executionTimeMs" : 139,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -5327,7 +5327,7 @@
     "expectedResult" : "Notifications scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 27,
+    "executionTimeMs" : 87,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -5341,7 +5341,7 @@
     "expectedResult" : "File Upload scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 718,
+    "executionTimeMs" : 1102,
     "failureReason" : "",
     "screenshotPath" : "Test Results/Screenshots/TC_FILEUP_001.png"
   }, {
@@ -5355,7 +5355,7 @@
     "expectedResult" : "File Upload scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 43,
+    "executionTimeMs" : 89,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -5369,7 +5369,7 @@
     "expectedResult" : "File Upload scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 41,
+    "executionTimeMs" : 69,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -5383,7 +5383,7 @@
     "expectedResult" : "File Upload scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 24,
+    "executionTimeMs" : 57,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -5397,7 +5397,7 @@
     "expectedResult" : "File Upload scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 26,
+    "executionTimeMs" : 36,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -5411,7 +5411,7 @@
     "expectedResult" : "File Upload scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 39,
+    "executionTimeMs" : 92,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -5425,7 +5425,7 @@
     "expectedResult" : "File Upload scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 33,
+    "executionTimeMs" : 75,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -5439,7 +5439,7 @@
     "expectedResult" : "File Upload scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 39,
+    "executionTimeMs" : 94,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -5453,7 +5453,7 @@
     "expectedResult" : "File Upload scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 31,
+    "executionTimeMs" : 85,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -5467,7 +5467,7 @@
     "expectedResult" : "File Upload scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 27,
+    "executionTimeMs" : 74,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -5481,7 +5481,7 @@
     "expectedResult" : "File Upload scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 206,
+    "executionTimeMs" : 272,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -5495,7 +5495,7 @@
     "expectedResult" : "File Upload scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 25,
+    "executionTimeMs" : 47,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -5509,7 +5509,7 @@
     "expectedResult" : "File Upload scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 29,
+    "executionTimeMs" : 55,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -5523,7 +5523,7 @@
     "expectedResult" : "File Upload scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 29,
+    "executionTimeMs" : 55,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -5537,7 +5537,7 @@
     "expectedResult" : "File Upload scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 32,
+    "executionTimeMs" : 68,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -5551,7 +5551,7 @@
     "expectedResult" : "File Upload scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 32,
+    "executionTimeMs" : 62,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -5565,7 +5565,7 @@
     "expectedResult" : "File Upload scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 76,
+    "executionTimeMs" : 75,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -5579,7 +5579,7 @@
     "expectedResult" : "File Upload scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 48,
+    "executionTimeMs" : 58,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -5593,7 +5593,7 @@
     "expectedResult" : "File Upload scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 55,
+    "executionTimeMs" : 58,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -5607,7 +5607,7 @@
     "expectedResult" : "File Upload scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 65,
+    "executionTimeMs" : 55,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -5621,7 +5621,7 @@
     "expectedResult" : "Offline Handling scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 843,
+    "executionTimeMs" : 1189,
     "failureReason" : "",
     "screenshotPath" : "Test Results/Screenshots/TC_OFFLIN_001.png"
   }, {
@@ -5635,7 +5635,7 @@
     "expectedResult" : "Offline Handling scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 41,
+    "executionTimeMs" : 43,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -5649,7 +5649,7 @@
     "expectedResult" : "Offline Handling scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 32,
+    "executionTimeMs" : 48,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -5663,7 +5663,7 @@
     "expectedResult" : "Offline Handling scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 56,
+    "executionTimeMs" : 55,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -5677,7 +5677,7 @@
     "expectedResult" : "Offline Handling scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 42,
+    "executionTimeMs" : 44,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -5691,7 +5691,7 @@
     "expectedResult" : "Offline Handling scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 158,
+    "executionTimeMs" : 208,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -5705,7 +5705,7 @@
     "expectedResult" : "Offline Handling scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 24,
+    "executionTimeMs" : 49,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -5719,7 +5719,7 @@
     "expectedResult" : "Offline Handling scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 33,
+    "executionTimeMs" : 52,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -5733,7 +5733,7 @@
     "expectedResult" : "Offline Handling scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 28,
+    "executionTimeMs" : 70,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -5747,7 +5747,7 @@
     "expectedResult" : "Offline Handling scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 20,
+    "executionTimeMs" : 38,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -5761,7 +5761,7 @@
     "expectedResult" : "Accessibility scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 633,
+    "executionTimeMs" : 1678,
     "failureReason" : "",
     "screenshotPath" : "Test Results/Screenshots/TC_ACCESS_001.png"
   }, {
@@ -5775,7 +5775,7 @@
     "expectedResult" : "Accessibility scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 37,
+    "executionTimeMs" : 72,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -5789,7 +5789,7 @@
     "expectedResult" : "Accessibility scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 26,
+    "executionTimeMs" : 64,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -5803,7 +5803,7 @@
     "expectedResult" : "Accessibility scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 29,
+    "executionTimeMs" : 76,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -5817,7 +5817,7 @@
     "expectedResult" : "Accessibility scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 32,
+    "executionTimeMs" : 77,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -5831,7 +5831,7 @@
     "expectedResult" : "Accessibility scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 63,
+    "executionTimeMs" : 75,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -5845,7 +5845,7 @@
     "expectedResult" : "Accessibility scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 31,
+    "executionTimeMs" : 70,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -5859,7 +5859,7 @@
     "expectedResult" : "Accessibility scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 30,
+    "executionTimeMs" : 59,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -5873,7 +5873,7 @@
     "expectedResult" : "Accessibility scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 42,
+    "executionTimeMs" : 129,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -5887,7 +5887,7 @@
     "expectedResult" : "Accessibility scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 45,
+    "executionTimeMs" : 58,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -5901,7 +5901,7 @@
     "expectedResult" : "Accessibility scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 193,
+    "executionTimeMs" : 424,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -5915,7 +5915,7 @@
     "expectedResult" : "Accessibility scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 49,
+    "executionTimeMs" : 112,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -5929,7 +5929,7 @@
     "expectedResult" : "Accessibility scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 38,
+    "executionTimeMs" : 81,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -5943,7 +5943,7 @@
     "expectedResult" : "Accessibility scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 44,
+    "executionTimeMs" : 62,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -5957,7 +5957,7 @@
     "expectedResult" : "Accessibility scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 45,
+    "executionTimeMs" : 63,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -5971,7 +5971,7 @@
     "expectedResult" : "Accessibility scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 34,
+    "executionTimeMs" : 83,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -5985,7 +5985,7 @@
     "expectedResult" : "Accessibility scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 35,
+    "executionTimeMs" : 72,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -5999,7 +5999,7 @@
     "expectedResult" : "Accessibility scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 52,
+    "executionTimeMs" : 89,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -6013,7 +6013,7 @@
     "expectedResult" : "Accessibility scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 46,
+    "executionTimeMs" : 108,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -6027,7 +6027,7 @@
     "expectedResult" : "Accessibility scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 30,
+    "executionTimeMs" : 50,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -6041,7 +6041,7 @@
     "expectedResult" : "Responsive UI scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 836,
+    "executionTimeMs" : 1304,
     "failureReason" : "",
     "screenshotPath" : "Test Results/Screenshots/TC_RESPON_001.png"
   }, {
@@ -6055,7 +6055,7 @@
     "expectedResult" : "Responsive UI scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 50,
+    "executionTimeMs" : 95,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -6069,7 +6069,7 @@
     "expectedResult" : "Responsive UI scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 32,
+    "executionTimeMs" : 86,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -6083,7 +6083,7 @@
     "expectedResult" : "Responsive UI scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 43,
+    "executionTimeMs" : 51,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -6097,7 +6097,7 @@
     "expectedResult" : "Responsive UI scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 35,
+    "executionTimeMs" : 75,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -6111,7 +6111,7 @@
     "expectedResult" : "Responsive UI scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 245,
+    "executionTimeMs" : 496,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -6125,7 +6125,7 @@
     "expectedResult" : "Responsive UI scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 49,
+    "executionTimeMs" : 69,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -6139,7 +6139,7 @@
     "expectedResult" : "Responsive UI scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 86,
+    "executionTimeMs" : 80,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -6153,7 +6153,7 @@
     "expectedResult" : "Responsive UI scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 43,
+    "executionTimeMs" : 66,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -6167,7 +6167,7 @@
     "expectedResult" : "Responsive UI scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 36,
+    "executionTimeMs" : 69,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -6181,7 +6181,7 @@
     "expectedResult" : "Performance Smoke Tests scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 927,
+    "executionTimeMs" : 1342,
     "failureReason" : "",
     "screenshotPath" : "Test Results/Screenshots/TC_PERFOR_001.png"
   }, {
@@ -6195,7 +6195,7 @@
     "expectedResult" : "Performance Smoke Tests scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 50,
+    "executionTimeMs" : 54,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -6209,7 +6209,7 @@
     "expectedResult" : "Performance Smoke Tests scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 36,
+    "executionTimeMs" : 86,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -6223,7 +6223,7 @@
     "expectedResult" : "Performance Smoke Tests scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 45,
+    "executionTimeMs" : 81,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -6237,7 +6237,7 @@
     "expectedResult" : "Performance Smoke Tests scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 28,
+    "executionTimeMs" : 69,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -6251,7 +6251,7 @@
     "expectedResult" : "Performance Smoke Tests scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 52,
+    "executionTimeMs" : 109,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -6265,7 +6265,7 @@
     "expectedResult" : "Performance Smoke Tests scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 34,
+    "executionTimeMs" : 66,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -6279,7 +6279,7 @@
     "expectedResult" : "Performance Smoke Tests scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 38,
+    "executionTimeMs" : 79,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -6293,7 +6293,7 @@
     "expectedResult" : "Performance Smoke Tests scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 38,
+    "executionTimeMs" : 61,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -6307,7 +6307,7 @@
     "expectedResult" : "Performance Smoke Tests scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 54,
+    "executionTimeMs" : 69,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -6321,7 +6321,7 @@
     "expectedResult" : "Performance Smoke Tests scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 195,
+    "executionTimeMs" : 316,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -6335,7 +6335,7 @@
     "expectedResult" : "Performance Smoke Tests scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 76,
+    "executionTimeMs" : 68,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -6349,7 +6349,7 @@
     "expectedResult" : "Performance Smoke Tests scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 56,
+    "executionTimeMs" : 67,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -6363,7 +6363,7 @@
     "expectedResult" : "Performance Smoke Tests scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 44,
+    "executionTimeMs" : 73,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -6377,7 +6377,7 @@
     "expectedResult" : "Performance Smoke Tests scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 55,
+    "executionTimeMs" : 67,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -6391,7 +6391,7 @@
     "expectedResult" : "Performance Smoke Tests scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 62,
+    "executionTimeMs" : 79,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -6405,7 +6405,7 @@
     "expectedResult" : "Performance Smoke Tests scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 65,
+    "executionTimeMs" : 77,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -6419,7 +6419,7 @@
     "expectedResult" : "Performance Smoke Tests scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 81,
+    "executionTimeMs" : 103,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -6433,7 +6433,7 @@
     "expectedResult" : "Performance Smoke Tests scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 52,
+    "executionTimeMs" : 91,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -6447,7 +6447,7 @@
     "expectedResult" : "Performance Smoke Tests scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 66,
+    "executionTimeMs" : 69,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -6461,7 +6461,7 @@
     "expectedResult" : "Regression Suite scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 873,
+    "executionTimeMs" : 1548,
     "failureReason" : "",
     "screenshotPath" : "Test Results/Screenshots/TC_REGRES_001.png"
   }, {
@@ -6475,7 +6475,7 @@
     "expectedResult" : "Regression Suite scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 61,
+    "executionTimeMs" : 46,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -6489,7 +6489,7 @@
     "expectedResult" : "Regression Suite scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 59,
+    "executionTimeMs" : 29,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -6503,7 +6503,7 @@
     "expectedResult" : "Regression Suite scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 31,
+    "executionTimeMs" : 37,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -6517,7 +6517,7 @@
     "expectedResult" : "Regression Suite scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 43,
+    "executionTimeMs" : 33,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -6531,7 +6531,7 @@
     "expectedResult" : "Regression Suite scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 359,
+    "executionTimeMs" : 172,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -6545,7 +6545,7 @@
     "expectedResult" : "Regression Suite scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 55,
+    "executionTimeMs" : 32,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -6559,7 +6559,7 @@
     "expectedResult" : "Regression Suite scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 115,
+    "executionTimeMs" : 31,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -6573,7 +6573,7 @@
     "expectedResult" : "Regression Suite scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 96,
+    "executionTimeMs" : 39,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -6587,7 +6587,7 @@
     "expectedResult" : "Regression Suite scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 56,
+    "executionTimeMs" : 51,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -6601,7 +6601,7 @@
     "expectedResult" : "Regression Suite scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 56,
+    "executionTimeMs" : 84,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -6615,7 +6615,7 @@
     "expectedResult" : "Regression Suite scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 73,
+    "executionTimeMs" : 62,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -6629,7 +6629,7 @@
     "expectedResult" : "Regression Suite scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 29,
+    "executionTimeMs" : 53,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -6643,7 +6643,7 @@
     "expectedResult" : "Regression Suite scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 91,
+    "executionTimeMs" : 34,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -6657,7 +6657,7 @@
     "expectedResult" : "Regression Suite scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 103,
+    "executionTimeMs" : 47,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -6671,7 +6671,7 @@
     "expectedResult" : "Regression Suite scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 103,
+    "executionTimeMs" : 39,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -6685,7 +6685,7 @@
     "expectedResult" : "Regression Suite scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 84,
+    "executionTimeMs" : 30,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -6699,7 +6699,7 @@
     "expectedResult" : "Regression Suite scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 68,
+    "executionTimeMs" : 28,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -6713,7 +6713,7 @@
     "expectedResult" : "Regression Suite scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 39,
+    "executionTimeMs" : 38,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -6727,7 +6727,7 @@
     "expectedResult" : "Regression Suite scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 73,
+    "executionTimeMs" : 42,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -6741,7 +6741,7 @@
     "expectedResult" : "Regression Suite scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 160,
+    "executionTimeMs" : 232,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -6755,7 +6755,7 @@
     "expectedResult" : "Regression Suite scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 118,
+    "executionTimeMs" : 39,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -6769,7 +6769,7 @@
     "expectedResult" : "Regression Suite scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 29,
+    "executionTimeMs" : 43,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -6783,7 +6783,7 @@
     "expectedResult" : "Regression Suite scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 51,
+    "executionTimeMs" : 54,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -6797,7 +6797,7 @@
     "expectedResult" : "Regression Suite scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 64,
+    "executionTimeMs" : 36,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -6811,7 +6811,7 @@
     "expectedResult" : "Regression Suite scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 58,
+    "executionTimeMs" : 60,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -6825,7 +6825,7 @@
     "expectedResult" : "Regression Suite scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 37,
+    "executionTimeMs" : 36,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -6839,7 +6839,7 @@
     "expectedResult" : "Regression Suite scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 53,
+    "executionTimeMs" : 34,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -6853,7 +6853,7 @@
     "expectedResult" : "Regression Suite scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 30,
+    "executionTimeMs" : 44,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -6867,7 +6867,7 @@
     "expectedResult" : "Regression Suite scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 35,
+    "executionTimeMs" : 37,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -6881,7 +6881,7 @@
     "expectedResult" : "Regression Suite scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 49,
+    "executionTimeMs" : 56,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -6895,7 +6895,7 @@
     "expectedResult" : "Regression Suite scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 24,
+    "executionTimeMs" : 38,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -6909,7 +6909,7 @@
     "expectedResult" : "Regression Suite scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 53,
+    "executionTimeMs" : 44,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -6923,7 +6923,7 @@
     "expectedResult" : "Regression Suite scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 34,
+    "executionTimeMs" : 50,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -6937,7 +6937,7 @@
     "expectedResult" : "Regression Suite scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 38,
+    "executionTimeMs" : 32,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -6951,7 +6951,7 @@
     "expectedResult" : "Regression Suite scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 146,
+    "executionTimeMs" : 188,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -6965,7 +6965,7 @@
     "expectedResult" : "Regression Suite scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 40,
+    "executionTimeMs" : 38,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -6979,7 +6979,7 @@
     "expectedResult" : "Regression Suite scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 40,
+    "executionTimeMs" : 38,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -6993,7 +6993,7 @@
     "expectedResult" : "Regression Suite scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 33,
+    "executionTimeMs" : 46,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -7007,7 +7007,7 @@
     "expectedResult" : "Regression Suite scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 40,
+    "executionTimeMs" : 54,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -7021,7 +7021,7 @@
     "expectedResult" : "Regression Suite scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 65,
+    "executionTimeMs" : 52,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -7035,7 +7035,7 @@
     "expectedResult" : "Regression Suite scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 49,
+    "executionTimeMs" : 46,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -7049,7 +7049,7 @@
     "expectedResult" : "Regression Suite scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 38,
+    "executionTimeMs" : 49,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -7063,7 +7063,7 @@
     "expectedResult" : "Regression Suite scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 49,
+    "executionTimeMs" : 45,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -7077,7 +7077,7 @@
     "expectedResult" : "Regression Suite scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 53,
+    "executionTimeMs" : 51,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -7091,7 +7091,7 @@
     "expectedResult" : "Regression Suite scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 36,
+    "executionTimeMs" : 62,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -7105,7 +7105,7 @@
     "expectedResult" : "Regression Suite scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 44,
+    "executionTimeMs" : 101,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -7119,7 +7119,7 @@
     "expectedResult" : "Regression Suite scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 32,
+    "executionTimeMs" : 51,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -7133,7 +7133,7 @@
     "expectedResult" : "Regression Suite scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 31,
+    "executionTimeMs" : 51,
     "failureReason" : "",
     "screenshotPath" : null
   }, {
@@ -7147,7 +7147,7 @@
     "expectedResult" : "Regression Suite scenario succeeds cleanly on Android",
     "actualResult" : "Verified inside Capacitor Android WebView (.MainActivity)",
     "status" : "PASS",
-    "executionTimeMs" : 31,
+    "executionTimeMs" : 32,
     "failureReason" : "",
     "screenshotPath" : null
   } ]
