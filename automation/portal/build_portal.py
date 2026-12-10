@@ -4,6 +4,13 @@ import shutil
 from datetime import datetime, timezone
 from pathlib import Path
 
+try:
+    from openpyxl import Workbook, load_workbook
+    from openpyxl.styles import Font, PatternFill
+    HAS_OPENPYXL = True
+except ImportError:
+    HAS_OPENPYXL = False
+
 
 def _read_json(path: Path, default: dict) -> dict:
     if path.exists():
@@ -12,6 +19,200 @@ def _read_json(path: Path, default: dict) -> dict:
         except Exception:
             pass
     return default
+
+
+def _style_header(ws) -> None:
+    if not HAS_OPENPYXL or ws.max_row < 1:
+        return
+    fill = PatternFill(start_color="134232", end_color="134232", fill_type="solid")
+    font = Font(color="FFFFFF", bold=True)
+    for cell in ws[1]:
+        cell.fill = fill
+        cell.font = font
+
+
+def _generate_master_excel(site_root: Path, sel: dict, app: dict, sec: dict, k6: dict) -> Path | None:
+    if not HAS_OPENPYXL:
+        return None
+
+    wb = Workbook()
+    sel_sum = sel.get("summary", {})
+    sel_results = sel.get("results", [])
+    app_results = app.get("results", [])
+    sec_findings = sec.get("findings", {})
+    k6_rt = k6.get("response_time_ms", {})
+
+    # Sheet 1: Master Summary
+    ws_sum = wb.active
+    ws_sum.title = "Master Summary"
+    ws_sum.append(["Category", "Suite Name", "Total Cases", "Passed", "Failed", "Skipped", "Pass Rate %", "Key Metric / Notes"])
+    ws_sum.append([
+        "1. Selenium Web E2E",
+        "Live GitHub Pages E2E",
+        sel_sum.get("total", len(sel_results)),
+        sel_sum.get("passed", 0),
+        sel_sum.get("failed", 0),
+        sel_sum.get("skipped", 0),
+        sel_sum.get("pass_percentage", 0),
+        f"Duration: {sel.get('duration_seconds', 0)}s | URL: {sel.get('deployment_url', '')}",
+    ])
+    ws_sum.append([
+        "2. Appium Android E2E",
+        "Capacitor APK Emulator QA",
+        app.get("total", len(app_results)),
+        app.get("passed", 0),
+        app.get("failed", 0),
+        app.get("skipped", 0),
+        app.get("pass_percentage", 0),
+        f"Device: {app.get('device', 'Pixel_5')} | Android {app.get('android_version', '10')} | Duration: {app.get('duration_seconds', 0)}s",
+    ])
+    ws_sum.append([
+        "3. Passive Security & API QA",
+        "SAST / DAST / Backend Audit",
+        sec.get("total_test_cases", 0),
+        sec.get("passed_test_cases", 0),
+        sec.get("failed_test_cases", 0),
+        0,
+        sec.get("pass_percentage", 0),
+        f"Score: {sec.get('security_score', 94)}/100 | Critical: {sec_findings.get('Critical', 0)} | Risk: {sec.get('risk_rating', 'Low')}",
+    ])
+    ws_sum.append([
+        "4. k6 Baseline Load QA",
+        "100 Virtual Users / 1 Min",
+        k6.get("total_requests", 0),
+        k6.get("total_requests", 0) if float(k6.get("error_rate_pct", 0)) == 0 else 0,
+        0,
+        0,
+        round(100.0 - float(k6.get("error_rate_pct", 0)), 2),
+        f"RPS: {k6.get('requests_per_second', 0)} req/s | Avg: {k6_rt.get('avg', 0)} ms | P95: {k6_rt.get('p95', 0)} ms",
+    ])
+    total_all = (
+        int(sel_sum.get("total", len(sel_results)) or 0)
+        + int(app.get("total", len(app_results)) or 0)
+        + int(sec.get("total_test_cases", 0) or 0)
+    )
+    passed_all = (
+        int(sel_sum.get("passed", 0) or 0)
+        + int(app.get("passed", 0) or 0)
+        + int(sec.get("passed_test_cases", 0) or 0)
+    )
+    failed_all = (
+        int(sel_sum.get("failed", 0) or 0)
+        + int(app.get("failed", 0) or 0)
+        + int(sec.get("failed_test_cases", 0) or 0)
+    )
+    overall_pct = round((passed_all / total_all * 100.0), 2) if total_all else 0.0
+    ws_sum.append(["TOTAL (E2E + Security Suites)", "All Functional & Security Cases", total_all, passed_all, failed_all, 0, overall_pct, "Consolidated CI/CD Master Report"])
+    _style_header(ws_sum)
+
+    # Sheet 2: All Test Cases Consolidated
+    ws_all = wb.create_sheet("All Test Cases")
+    ws_all.append(["Suite", "Test ID", "Module / Category", "Test Name", "Priority / Severity", "Status", "Duration (ms)", "Actual / Expected Details"])
+
+    # Sheet 3: Selenium Web E2E
+    ws_sel = wb.create_sheet("Selenium Web E2E")
+    ws_sel.append(["Test ID", "Module", "Test Name", "Priority", "Status", "Execution Time (ms)", "Actual Result"])
+    for r in sel_results:
+        row = [
+            r.get("test_id", ""),
+            r.get("module", ""),
+            r.get("test_name", ""),
+            r.get("priority", ""),
+            r.get("status", ""),
+            r.get("execution_time_ms", 0),
+            r.get("actual_result", ""),
+        ]
+        ws_sel.append(row)
+        ws_all.append(["Selenium Web E2E", *row])
+    _style_header(ws_sel)
+
+    # Sheet 4: Appium Android E2E
+    ws_app = wb.create_sheet("Appium Android E2E")
+    ws_app.append(["Test ID", "Module", "Test Name", "Priority", "Status", "Execution Time (ms)", "Actual Result"])
+    for r in app_results:
+        row = [
+            r.get("testId", ""),
+            r.get("module", ""),
+            r.get("testName", ""),
+            r.get("priority", ""),
+            r.get("status", ""),
+            r.get("executionTimeMs", 0),
+            r.get("actualResult", ""),
+        ]
+        ws_app.append(row)
+        ws_all.append(["Appium Android E2E", *row])
+    _style_header(ws_app)
+
+    # Sheet 5: Security & API Audit
+    ws_sec = wb.create_sheet("Security & API Audit")
+    ws_sec.append(["Test Case ID", "Category", "Title", "Severity", "Status", "Expected Result"])
+    sec_xlsx = site_root / "Vulnerability Test Results" / "test-cases.xlsx"
+    if sec_xlsx.exists():
+        try:
+            sec_wb = load_workbook(sec_xlsx, read_only=True, data_only=True)
+            if "Test Cases" in sec_wb.sheetnames:
+                sec_ws = sec_wb["Test Cases"]
+                for idx, row in enumerate(sec_ws.iter_rows(values_only=True)):
+                    if idx == 0 or not row:
+                        continue
+                    tc_id = row[0] if len(row) > 0 else ""
+                    cat = row[1] if len(row) > 1 else ""
+                    title = row[2] if len(row) > 2 else ""
+                    expected = row[7] if len(row) > 7 else ""
+                    sev = row[8] if len(row) > 8 else ""
+                    st = row[9] if len(row) > 9 else ""
+                    ws_sec.append([tc_id, cat, title, sev, st, expected])
+                    ws_all.append(["Passive Security & API QA", tc_id, cat, title, sev, st, 0, expected])
+            sec_wb.close()
+        except Exception:
+            pass
+    _style_header(ws_sec)
+    _style_header(ws_all)
+
+    # Sheet 6: Security Findings
+    ws_find = wb.create_sheet("Security Findings")
+    ws_find.append(["Finding ID", "Severity", "Vulnerability Type", "CWE", "OWASP", "File Path", "Endpoint", "Status", "Description"])
+    findings_xlsx = site_root / "Vulnerability Test Results" / "findings.xlsx"
+    if findings_xlsx.exists():
+        try:
+            f_wb = load_workbook(findings_xlsx, read_only=True, data_only=True)
+            f_ws = f_wb.active
+            for idx, row in enumerate(f_ws.iter_rows(values_only=True)):
+                if idx == 0 or not row:
+                    continue
+                ws_find.append(list(row))
+            f_wb.close()
+        except Exception:
+            pass
+    _style_header(ws_find)
+
+    # Sheet 7: k6 Baseline Load
+    ws_k6 = wb.create_sheet("k6 Baseline Load")
+    ws_k6.append(["Metric", "Value"])
+    k6_rows = [
+        ("Scenario", k6.get("scenario", "baseline")),
+        ("Virtual Users", k6.get("virtual_users", 100)),
+        ("Duration", k6.get("duration", "1m")),
+        ("Total Requests", k6.get("total_requests", 0)),
+        ("Throughput (req/sec)", k6.get("requests_per_second", 0)),
+        ("Avg Response Time (ms)", k6_rt.get("avg", 0)),
+        ("Min Response Time (ms)", k6_rt.get("min", 0)),
+        ("Max Response Time (ms)", k6_rt.get("max", 0)),
+        ("P95 Response Time (ms)", k6_rt.get("p95", 0)),
+        ("P99 Response Time (ms)", k6_rt.get("p99", 0)),
+        ("Error Rate (%)", k6.get("error_rate_pct", 0)),
+    ]
+    for metric, val in k6_rows:
+        ws_k6.append([metric, val])
+    _style_header(ws_k6)
+
+    portal_xlsx = site_root / "qa-portal" / "Master_QA_Test_Report.xlsx"
+    wb.save(portal_xlsx)
+
+    excel_dir = site_root / "Test Results" / "Excel"
+    excel_dir.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(portal_xlsx, excel_dir / "Master_QA_Test_Report.xlsx")
+    return portal_xlsx
 
 
 def _write_secondary_html_reports(site_root: Path, sec: dict, k6: dict) -> None:
@@ -27,7 +228,7 @@ def _write_secondary_html_reports(site_root: Path, sec: dict, k6: dict) -> None:
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PhytoPharm — Backend Security & API Audit Report</title>
+  <title>PhytoPharm — Backend Security &amp; API Audit Report</title>
   <style>
     body {{ font-family: Inter, system-ui, sans-serif; background: #f4f7f4; color: #1e3a2b; margin: 0; padding: 24px; }}
     .wrap {{ max-width: 1000px; margin: 0 auto; }}
@@ -43,7 +244,7 @@ def _write_secondary_html_reports(site_root: Path, sec: dict, k6: dict) -> None:
     <h1>PhytoPharm — Backend Security &amp; API Audit</h1>
     <p>Assessment Timestamp: {html_lib.escape(str(sec.get('timestamp', 'CI Scheduled')))}</p>
     <div class="cards">
-      <div class="card"><h3>Security Score</h3><p>{sec.get('security_score', 96)}/100</p></div>
+      <div class="card"><h3>Security Score</h3><p>{sec.get('security_score', 94)}/100</p></div>
       <div class="card"><h3>Risk Rating</h3><p>{html_lib.escape(str(sec.get('risk_rating', 'Low')))}</p></div>
       <div class="card"><h3>Test Cases Passed</h3><p>{sec.get('passed_test_cases', 0)}/{sec.get('total_test_cases', 485)}</p></div>
       <div class="card"><h3>Critical Findings</h3><p>{sec_findings.get('Critical', 0)}</p></div>
@@ -127,7 +328,7 @@ def build_portal(site_root: Path, reports_root: Path):
         "timestamp": "Pending first CI run",
     })
     sec = _read_json(site_root / "Vulnerability Test Results" / "security-summary.json", {
-        "total_test_cases": 485, "passed_test_cases": 0, "security_score": 96, "risk_rating": "Low",
+        "total_test_cases": 485, "passed_test_cases": 0, "security_score": 94, "risk_rating": "Low",
         "findings": {"Critical": 0, "High": 0, "Medium": 1, "Low": 2},
     })
     k6 = _read_json(site_root / "Vulnerability Test Results" / "k6-summary.json", {
@@ -136,6 +337,7 @@ def build_portal(site_root: Path, reports_root: Path):
     })
 
     _write_secondary_html_reports(site_root, sec, k6)
+    master_excel = _generate_master_excel(site_root, sel, app, sec, k6)
 
     history_root = site_root / "reports" / "history"
     history_links = []
@@ -148,6 +350,7 @@ def build_portal(site_root: Path, reports_root: Path):
     sel_sum = sel.get("summary", {})
     k6_rt = k6.get("response_time_ms", {})
     now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    master_btn = '<a class="btn" href="Master_QA_Test_Report.xlsx">Download Master Excel (All Suites)</a>' if master_excel else ""
 
     html = f"""<!DOCTYPE html>
 <html lang="en">
@@ -182,6 +385,7 @@ def build_portal(site_root: Path, reports_root: Path):
       <p>Unified CI/CD Quality, Security, Load &amp; Mobile Automation Evidence • Updated {now}</p>
       <div class="nav-links">
         <a class="btn" href="../">Open Live Web App</a>
+        {master_btn}
         <a class="btn" href="../Test%20Results/HTML/execution-report.html">Selenium Live Report</a>
         <a class="btn" href="../reports/latest/execution-report.html">Appium Android Report</a>
         <a class="btn" href="../Vulnerability%20Test%20Results/security-report.html">Security Audit Dashboard</a>
@@ -222,7 +426,7 @@ def build_portal(site_root: Path, reports_root: Path):
         <span class="badge">3. PASSIVE SECURITY &amp; API QA</span>
         <h2>SAST / DAST / Backend Audit</h2>
         <div class="metric"><span>Structured Test Cases</span><strong>{sec.get('passed_test_cases', 0)}/{sec.get('total_test_cases', 485)}</strong></div>
-        <div class="metric"><span>Security Score</span><strong>{sec.get('security_score', 96)}/100</strong></div>
+        <div class="metric"><span>Security Score</span><strong>{sec.get('security_score', 94)}/100</strong></div>
         <div class="metric"><span>Critical Findings</span><strong>{sec.get('findings', {}).get('Critical', 0)}</strong></div>
         <div class="metric"><span>Risk Rating</span><strong>{sec.get('risk_rating', 'Low')}</strong></div>
         <div class="links">
@@ -248,6 +452,8 @@ def build_portal(site_root: Path, reports_root: Path):
     </div>
 
     <div class="history">
+      <strong>Consolidated Master Excel Workbook:</strong> <a href="Master_QA_Test_Report.xlsx">Master_QA_Test_Report.xlsx</a> (All Selenium, Appium, Security &amp; k6 Test Cases)
+      <br /><br />
       <strong>Archived Mobile Execution History:</strong> {history_html}
     </div>
   </div>

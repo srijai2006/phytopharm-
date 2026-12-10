@@ -31,6 +31,11 @@ jobs:
           cache: 'npm'
           cache-dependency-path: frontend/package-lock.json
 
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
       - name: Build Live Web App Base
         working-directory: frontend
         env:
@@ -46,6 +51,7 @@ jobs:
 
       - name: Merge Latest & Historical Mobile Reports
         run: |
+          pip install openpyxl
           mkdir -p _qa_tmp
           cp -r "Vulnerability Test Results" _qa_tmp/ 2>/dev/null || true
           git fetch origin qa-reports-data:qa-reports-data || true

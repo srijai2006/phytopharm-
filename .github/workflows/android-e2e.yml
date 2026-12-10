@@ -73,42 +73,7 @@ jobs:
           profile: pixel_5
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
           disable-animations: true
-          script: |
-            echo "Verifying emulator readiness..."
-            adb wait-for-device
-            for i in $(seq 1 60); do
-              if [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = "1" ]; then
-                echo "Emulator boot completed!"
-                break
-              fi
-              sleep 2
-            done
-
-            echo "Installing Android APK..."
-            adb install -r frontend/android/app/build/outputs/apk/debug/app-debug.apk
-
-            echo "Installing and starting Appium 2 Server..."
-            npm install -g appium@2
-            appium driver install uiautomator2
-            nohup appium --allow-insecure chromedriver_autodownload > /tmp/appium.log 2>&1 &
-
-            echo "Verifying Appium health..."
-            for i in $(seq 1 30); do
-              if curl -sf http://127.0.0.1:4723/status | grep -q "ready"; then
-                echo "Appium server is ready!"
-                break
-              fi
-              sleep 1
-            done
-
-            echo "Running 510 Appium E2E Test Cases..."
-            TEST_EXIT=0
-            mvn -f automation/mobile/pom.xml test || TEST_EXIT=$?
-
-            mkdir -p "automation/mobile/Test Results/Logs"
-            cp /tmp/appium.log "automation/mobile/Test Results/Logs/appium_server.log" || true
-            adb logcat -d > "automation/mobile/Test Results/Logs/device_logcat.log" || true
-            exit $TEST_EXIT
+          script: bash scripts/run_appium_ci.sh
 
       - name: Stage 18 - Upload Mobile Test Artifacts (30 Days Retention)
         if: always()
