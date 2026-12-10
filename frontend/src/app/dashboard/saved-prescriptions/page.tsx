@@ -64,12 +64,12 @@ export default function SavedPrescriptionsPage() {
       if (supabase) {
         const { data: userData } = await supabase.auth.getUser();
         if (userData.user) {
-          const { data: rows } = await supabase
+          const { data: rows, error } = await supabase
             .from("prescriptions")
             .select("*")
             .eq("auth_user_id", userData.user.id)
             .order("created_at", { ascending: false });
-          if (rows && rows.length > 0) {
+          if (!error && rows) {
             const mapped: PrescriptionRecord[] = rows.map((r) => ({
               id: r.rx_code || r.id,
               date: new Date(r.created_at).toLocaleDateString(),
@@ -79,6 +79,7 @@ export default function SavedPrescriptionsPage() {
               status: r.status || "Active",
             }));
             setPrescriptions(mapped);
+            localStorage.setItem("siddha_saved_prescriptions", JSON.stringify(mapped));
           }
         }
       }
@@ -136,9 +137,22 @@ export default function SavedPrescriptionsPage() {
     setTimeout(() => setToast(null), 4000);
   };
 
-  const handleDelete = (id: string) => {
+  const handleDelete = async (id: string) => {
     const next = prescriptions.filter((p) => p.id !== id);
     persist(next);
+
+    const supabase = getSupabaseClient();
+    if (supabase) {
+      const { data: userData } = await supabase.auth.getUser();
+      if (userData.user) {
+        await supabase
+          .from("prescriptions")
+          .delete()
+          .eq("auth_user_id", userData.user.id)
+          .eq("rx_code", id);
+      }
+    }
+
     setToast(`Removed ${id}`);
     setTimeout(() => setToast(null), 3000);
   };

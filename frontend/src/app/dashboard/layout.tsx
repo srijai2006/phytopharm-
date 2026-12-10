@@ -20,7 +20,7 @@ import {
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState, useEffect } from "react";
-import { signOutUser } from "@/lib/supabase";
+import { signOutUser, getSupabaseClient } from "@/lib/supabase";
 
 const navigation = [
   { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
@@ -53,20 +53,44 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   const [avatarInitial, setAvatarInitial] = useState("U");
 
   useEffect(() => {
-    const timer = setTimeout(() => {
+    const syncSession = async () => {
       try {
         const session = localStorage.getItem("siddha_user_session");
         const profile = localStorage.getItem("siddha_profile");
         if (session) {
           const parsed = JSON.parse(session);
-          if (parsed.username) setAvatarInitial(parsed.username[0].toUpperCase());
+          if (parsed.username) {
+            setAvatarInitial(parsed.username[0].toUpperCase());
+            return;
+          }
         } else if (profile) {
           const parsed = JSON.parse(profile);
-          if (parsed.username) setAvatarInitial(parsed.username[0].toUpperCase());
+          if (parsed.username) {
+            setAvatarInitial(parsed.username[0].toUpperCase());
+            return;
+          }
+        }
+        const supabase = getSupabaseClient();
+        if (supabase) {
+          const { data } = await supabase.auth.getUser();
+          if (data.user) {
+            const uname =
+              (data.user.user_metadata?.username as string) ||
+              data.user.email?.split("@")[0] ||
+              "User";
+            setAvatarInitial(uname[0].toUpperCase());
+            localStorage.setItem(
+              "siddha_user_session",
+              JSON.stringify({ id: data.user.id, email: data.user.email, username: uname, provider: "supabase" })
+            );
+          }
         }
       } catch {
         // Ignore storage parse error
       }
+    };
+    const timer = setTimeout(() => {
+      void syncSession();
     }, 0);
     return () => clearTimeout(timer);
   }, [pathname]);

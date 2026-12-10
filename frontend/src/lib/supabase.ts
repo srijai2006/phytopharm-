@@ -54,12 +54,72 @@ export type PrescriptionRecord = {
   status: string;
 };
 
+export function getCachedUsername(): string {
+  if (typeof window === "undefined") return "User";
+  try {
+    const sessionRaw = localStorage.getItem("siddha_user_session");
+    if (sessionRaw) {
+      const s = JSON.parse(sessionRaw);
+      if (s?.username) return String(s.username);
+    }
+    const profileRaw = localStorage.getItem("siddha_profile");
+    if (profileRaw) {
+      const p = JSON.parse(profileRaw);
+      if (p?.username) return String(p.username);
+    }
+  } catch {
+    // ignore storage parse errors
+  }
+  return "User";
+}
+
+async function hydrateProfileCache(supabase: SupabaseClient, userId: string, email: string, fallbackUsername: string) {
+  try {
+    const { data: row } = await supabase
+      .from("profiles")
+      .select("*")
+      .eq("auth_user_id", userId)
+      .maybeSingle();
+    if (row) {
+      localStorage.setItem(
+        "siddha_profile",
+        JSON.stringify({
+          username: row.username || fallbackUsername,
+          email: row.email || email,
+          contact: row.contact || "",
+          address: row.address || "",
+        })
+      );
+      if (typeof row.dark_mode === "boolean") {
+        localStorage.setItem("siddha_dark_mode", row.dark_mode ? "true" : "false");
+      }
+      if (row.preferred_lang) {
+        localStorage.setItem("siddha_lang", row.preferred_lang);
+      }
+      return row.username || fallbackUsername;
+    }
+
+    await supabase.from("profiles").upsert(
+      {
+        auth_user_id: userId,
+        username: fallbackUsername,
+        email,
+      },
+      { onConflict: "auth_user_id" }
+    );
+  } catch {
+    // Table permissions or network fallback
+  }
+  return fallbackUsername;
+}
+
 export async function signInUser(email: string, password: string): Promise<{ ok: boolean; username?: string; error?: string }> {
   const supabase = getSupabaseClient();
   if (supabase) {
     const { data, error } = await supabase.auth.signInWithPassword({ email, password });
     if (!error && data.user) {
-      const username = (data.user.user_metadata?.username as string) || email.split("@")[0];
+      const baseUsername = (data.user.user_metadata?.username as string) || email.split("@")[0];
+      const username = await hydrateProfileCache(supabase, data.user.id, data.user.email || email, baseUsername);
       localStorage.setItem(
         "siddha_user_session",
         JSON.stringify({ id: data.user.id, email: data.user.email, username, provider: "supabase" })
@@ -67,7 +127,6 @@ export async function signInUser(email: string, password: string): Promise<{ ok:
       return { ok: true, username };
     }
     if (error) {
-      // Fall back to FastAPI auth if backend is configured and reachable
       const apiBase = getApiBaseUrl();
       if (apiBase) {
         try {
@@ -120,6 +179,9 @@ export async function registerUser(
         "siddha_profile",
         JSON.stringify({ username, email, contact: "", address: "" })
       );
+      if (data.session) {
+        await hydrateProfileCache(supabase, data.user.id, email, username);
+      }
       return { ok: true, needsConfirmation: !data.session };
     }
   }
@@ -136,4 +198,8 @@ export async function signOutUser(): Promise<void> {
   }
   localStorage.removeItem("siddha_user_session");
   localStorage.removeItem("siddha_access_token");
+  localStorage.removeItem("siddha_profile");
+  localStorage.removeItem("siddha_saved_prescriptions");
+  localStorage.removeItem("siddha_scan_history");
+  localStorage.removeItem("siddha_consultations");
 }

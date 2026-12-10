@@ -45,7 +45,7 @@ export default function ScannerPage() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
-    const timer = setTimeout(() => {
+    const loadHistory = async () => {
       const savedHistory = localStorage.getItem("siddha_scan_history");
       if (savedHistory) {
         try {
@@ -54,6 +54,43 @@ export default function ScannerPage() {
           // ignore
         }
       }
+
+      const supabase = getSupabaseClient();
+      if (supabase) {
+        const { data: userData } = await supabase.auth.getUser();
+        if (userData.user) {
+          const { data: rows, error } = await supabase
+            .from("prescriptions")
+            .select("*")
+            .eq("auth_user_id", userData.user.id)
+            .neq("source_label", "Manual Entry")
+            .order("created_at", { ascending: false });
+          if (!error && rows && rows.length > 0) {
+            const mapped: ScanRecord[] = rows.map((r) => ({
+              id: r.rx_code || r.id,
+              date: new Date(r.created_at).toLocaleDateString(),
+              time: new Date(r.created_at).toLocaleTimeString(),
+              source: r.source_label || "Scanner",
+              medicines: Array.isArray(r.medicines)
+                ? r.medicines.map((m: { name?: string; siddhaAlternative?: string; frequency?: string }) => ({
+                    allopathy: m.name || "Detected Drug",
+                    dosage: m.frequency || "As directed",
+                    disease: r.condition_name || "General",
+                    siddha: m.siddhaAlternative || "Thulasi",
+                    plant: "Siddha Botanical",
+                    confidence: 95,
+                  }))
+                : [],
+            }));
+            setHistory(mapped);
+            localStorage.setItem("siddha_scan_history", JSON.stringify(mapped));
+          }
+        }
+      }
+    };
+
+    const timer = setTimeout(() => {
+      void loadHistory();
     }, 0);
     return () => clearTimeout(timer);
   }, []);

@@ -1,9 +1,18 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { Calendar, MessageSquare, Video, FileText, ArrowRight, CheckCircle2, X } from "lucide-react";
+import { Calendar, MessageSquare, Video, FileText, ArrowRight, CheckCircle2, X, Trash2 } from "lucide-react";
 import { getSupabaseClient } from "@/lib/supabase";
+
+type ConsultationRecord = {
+  id: string;
+  specialist_name: string;
+  consultation_type: string;
+  scheduled_date: string;
+  notes?: string;
+  status: string;
+};
 
 export default function ConsultPage() {
   const [modalType, setModalType] = useState<"Appointment" | "Chat" | "Video" | null>(null);
@@ -11,12 +20,45 @@ export default function ConsultPage() {
   const [dateStr, setDateStr] = useState("2026-12-15 10:30 AM");
   const [notes, setNotes] = useState("");
   const [bookedMsg, setBookedMsg] = useState<string | null>(null);
+  const [consultations, setConsultations] = useState<ConsultationRecord[]>([]);
+
+  useEffect(() => {
+    const loadConsultations = async () => {
+      const saved = localStorage.getItem("siddha_consultations");
+      if (saved) {
+        try {
+          setConsultations(JSON.parse(saved));
+        } catch {
+          // ignore
+        }
+      }
+      const supabase = getSupabaseClient();
+      if (supabase) {
+        const { data } = await supabase.auth.getUser();
+        if (data.user) {
+          const { data: rows, error } = await supabase
+            .from("consultations")
+            .select("*")
+            .eq("auth_user_id", data.user.id)
+            .order("created_at", { ascending: false });
+          if (!error && rows) {
+            setConsultations(rows as ConsultationRecord[]);
+            localStorage.setItem("siddha_consultations", JSON.stringify(rows));
+          }
+        }
+      }
+    };
+    const timer = setTimeout(() => {
+      void loadConsultations();
+    }, 0);
+    return () => clearTimeout(timer);
+  }, []);
 
   const handleBook = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!modalType) return;
 
-    const record = {
+    const record: ConsultationRecord = {
       id: `CONS-${Date.now()}`,
       specialist_name: specialist,
       consultation_type: modalType,
@@ -25,20 +67,30 @@ export default function ConsultPage() {
       status: "Scheduled",
     };
 
-    const existing = JSON.parse(localStorage.getItem("siddha_consultations") || "[]");
-    localStorage.setItem("siddha_consultations", JSON.stringify([record, ...existing]));
+    const next = [record, ...consultations];
+    setConsultations(next);
+    localStorage.setItem("siddha_consultations", JSON.stringify(next));
 
     const supabase = getSupabaseClient();
     if (supabase) {
       const { data } = await supabase.auth.getUser();
       if (data.user) {
-        await supabase.from("consultations").insert({
-          auth_user_id: data.user.id,
-          specialist_name: specialist,
-          consultation_type: modalType,
-          scheduled_date: dateStr,
-          notes,
-        });
+        const { data: inserted } = await supabase
+          .from("consultations")
+          .insert({
+            auth_user_id: data.user.id,
+            specialist_name: specialist,
+            consultation_type: modalType,
+            scheduled_date: dateStr,
+            notes,
+          })
+          .select()
+          .single();
+        if (inserted) {
+          const updated = [inserted as ConsultationRecord, ...consultations];
+          setConsultations(updated);
+          localStorage.setItem("siddha_consultations", JSON.stringify(updated));
+        }
       }
     }
 
@@ -46,6 +98,20 @@ export default function ConsultPage() {
     setModalType(null);
     setNotes("");
     setTimeout(() => setBookedMsg(null), 5000);
+  };
+
+  const handleCancelConsultation = async (id: string) => {
+    const next = consultations.filter((c) => c.id !== id);
+    setConsultations(next);
+    localStorage.setItem("siddha_consultations", JSON.stringify(next));
+
+    const supabase = getSupabaseClient();
+    if (supabase) {
+      const { data } = await supabase.auth.getUser();
+      if (data.user) {
+        await supabase.from("consultations").delete().eq("auth_user_id", data.user.id).eq("id", id);
+      }
+    }
   };
 
   return (
@@ -140,6 +206,37 @@ export default function ConsultPage() {
           </Link>
         </div>
       </div>
+
+      {consultations.length > 0 && (
+        <div className="mt-10 space-y-4">
+          <h2 className="text-xl font-bold text-sage-900">Scheduled Consultations</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {consultations.map((item) => (
+              <div
+                key={item.id}
+                className="p-5 rounded-2xl bg-white border border-sage-200 shadow-sm flex items-start justify-between gap-4"
+              >
+                <div className="space-y-1 min-w-0">
+                  <span className="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-mint-100 text-mint-700">
+                    {item.consultation_type} • {item.status}
+                  </span>
+                  <h3 className="font-bold text-sage-900 truncate">{item.specialist_name}</h3>
+                  <p className="text-xs text-sage-600">{item.scheduled_date}</p>
+                  {item.notes && <p className="text-xs text-sage-500 break-words">{item.notes}</p>}
+                </div>
+                <button
+                  type="button"
+                  aria-label={`Cancel ${item.specialist_name}`}
+                  onClick={() => handleCancelConsultation(item.id)}
+                  className="p-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 shrink-0"
+                >
+                  <Trash2 className="w-4 h-4" />
+                </button>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
 
       {modalType && (
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">

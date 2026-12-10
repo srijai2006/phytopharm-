@@ -28,12 +28,13 @@ jobs:
       - name: Install Backend & Security Assessment Dependencies
         run: |
           pip install -r backend/requirements.txt
-          pip install semgrep pip-audit
+          python -m venv /tmp/sec-tools
+          /tmp/sec-tools/bin/pip install semgrep pip-audit
 
       - name: Run Semgrep SAST Scan
         run: |
           mkdir -p "Vulnerability Test Results"
-          semgrep --config p/python --config p/owasp-top-ten backend/ --json -o "Vulnerability Test Results/semgrep.json" || true
+          /tmp/sec-tools/bin/semgrep --config p/python --config p/owasp-top-ten backend/ --json -o "Vulnerability Test Results/semgrep.json" || true
 
       - name: Run Trivy Vulnerability Scanner
         run: |
@@ -48,7 +49,7 @@ jobs:
           /tmp/gitleaks detect --source . --no-git --report-format json --report-path "Vulnerability Test Results/gitleaks.json" --exit-code 0 || true
 
       - name: Run Python Dependency Audit (pip-audit)
-        run: pip-audit -r backend/requirements.txt --format json -o "Vulnerability Test Results/pip-audit.json" || true
+        run: /tmp/sec-tools/bin/pip-audit -r backend/requirements.txt --format json -o "Vulnerability Test Results/pip-audit.json" || true
 
       - name: Run GitHub Dependency Review (Pull Requests)
         if: github.event_name == 'pull_request'
