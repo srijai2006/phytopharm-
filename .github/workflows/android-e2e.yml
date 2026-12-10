@@ -72,18 +72,20 @@ jobs:
           fi
           exit $EC
 
-      - name: Enable KVM for Android Emulator
+      - name: Enable KVM and Free Disk Space for Android 33 Emulator
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
           ls -la /dev/kvm || echo "KVM device not present"
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost || true
+          df -h
 
       - name: Stage 6 to 17 - Start Emulator, Appium Server & Execute 510 Appium E2E Tests
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 29
-          target: default
+          api-level: 33
+          target: google_apis
           arch: x86_64
           profile: pixel_5
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim

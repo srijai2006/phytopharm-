@@ -24,11 +24,17 @@ public class MobileAppPage {
 
     public boolean isWebViewRendered() {
         try {
-            WebElement body = wait.until(ExpectedConditions.presenceOfElementLocated(BODY));
-            return body != null && !body.getText().isBlank();
+            Boolean rendered = wait.until(d -> {
+                try {
+                    WebElement body = d.findElement(BODY);
+                    return body != null && !body.getText().isBlank();
+                } catch (Exception ex) {
+                    return false;
+                }
+            });
+            return Boolean.TRUE.equals(rendered);
         } catch (Exception e) {
-            String src = driver.getPageSource();
-            return src != null && src.length() > 50;
+            return false;
         }
     }
 

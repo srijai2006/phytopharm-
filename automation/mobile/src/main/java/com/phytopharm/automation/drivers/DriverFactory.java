@@ -40,7 +40,7 @@ public class DriverFactory {
             URL serverUrlObj = URI.create(serverUrl).toURL();
             AndroidDriver driver = new AndroidDriver(serverUrlObj, options);
             driver.manage().timeouts().implicitlyWait(
-                    Duration.ofSeconds(ConfigReader.getInt("implicit.wait.seconds", 10))
+                    Duration.ofSeconds(ConfigReader.getInt("implicit.wait.seconds", 2))
             );
             DRIVER.set(driver);
             return driver;
@@ -54,7 +54,7 @@ public class DriverFactory {
     }
 
     public static boolean switchToWebViewIfAvailable(AndroidDriver driver) {
-        for (int attempt = 0; attempt < 8; attempt++) {
+        for (int attempt = 0; attempt < 15; attempt++) {
             try {
                 Set<String> contexts = driver.getContextHandles();
                 for (String ctx : contexts) {

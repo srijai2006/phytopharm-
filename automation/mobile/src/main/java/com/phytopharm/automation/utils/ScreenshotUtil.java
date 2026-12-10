@@ -1,25 +1,39 @@
 package com.phytopharm.automation.utils;
 
+import io.appium.java_client.android.AndroidDriver;
 import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.WebDriver;
 
-import java.io.File;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.StandardCopyOption;
 
 public class ScreenshotUtil {
     public static String capture(WebDriver driver, Path dir, String fileName) {
+        String prevContext = null;
+        AndroidDriver android = (driver instanceof AndroidDriver) ? (AndroidDriver) driver : null;
         try {
             Files.createDirectories(dir);
             String safe = fileName.replaceAll("[^A-Za-z0-9_-]", "_");
             Path target = dir.resolve(safe + ".png");
-            File src = ((TakesScreenshot) driver).getScreenshotAs(OutputType.FILE);
-            Files.copy(src.toPath(), target, StandardCopyOption.REPLACE_EXISTING);
+            if (android != null) {
+                prevContext = android.getContext();
+                if (prevContext != null && !prevContext.equalsIgnoreCase("NATIVE_APP")) {
+                    android.context("NATIVE_APP");
+                }
+            }
+            byte[] png = ((TakesScreenshot) driver).getScreenshotAs(OutputType.BYTES);
+            Files.write(target, png);
             return target.toString();
         } catch (Exception e) {
             return "";
+        } finally {
+            if (android != null && prevContext != null && !prevContext.equalsIgnoreCase("NATIVE_APP")) {
+                try {
+                    android.context(prevContext);
+                } catch (Exception ignored) {
+                }
+            }
         }
     }
 }
