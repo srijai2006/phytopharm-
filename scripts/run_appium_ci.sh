@@ -49,11 +49,11 @@ if [ "${APK_INSTALLED}" -ne 1 ]; then
   exit 1
 fi
 
-echo "Installing Appium 2 and UiAutomator2 driver (APPIUM_HOME=${APPIUM_HOME})..."
-npm install -g appium@2
+echo "Installing Appium 2.19.0 and UiAutomator2 4.2.9 driver (APPIUM_HOME=${APPIUM_HOME})..."
+npm install -g appium@2.19.0
 appium --version
 if ! appium driver list --installed 2>&1 | grep -qi "uiautomator2"; then
-  appium driver install uiautomator2
+  appium driver install uiautomator2@4.2.9
 fi
 appium driver list --installed
 
