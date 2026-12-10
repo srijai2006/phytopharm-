@@ -69,23 +69,24 @@ jobs:
       - name: Archive k6 Results to qa-reports-data Branch
         if: always() && github.event_name != 'pull_request'
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          mkdir -p /tmp/k6_stage
-          cp "Vulnerability Test Results"/k6-summary.* /tmp/k6_stage/ || true
-          for attempt in 1 2 3; do
-            git fetch origin qa-reports-data || true
-            if git ls-remote --exit-code --heads origin qa-reports-data >/dev/null 2>&1; then
-              git checkout -B qa-reports-data origin/qa-reports-data
-            else
-              git checkout --orphan qa-reports-data
-              git rm -rf . >/dev/null 2>&1 || true
-            fi
-            mkdir -p "Vulnerability Test Results"
-            cp /tmp/k6_stage/* "Vulnerability Test Results"/ || true
-            git add "Vulnerability Test Results"
-            git commit -m "Update k6 Load QA results (run #${{ github.run_number }})" || echo "No changes"
-            if git push origin qa-reports-data; then
+          rm -rf /tmp/qa_reports_repo
+          if git ls-remote --exit-code --heads origin qa-reports-data >/dev/null 2>&1; then
+            git clone --depth 1 --branch qa-reports-data "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" /tmp/qa_reports_repo
+          else
+            git init /tmp/qa_reports_repo
+            git -C /tmp/qa_reports_repo checkout -b qa-reports-data
+            git -C /tmp/qa_reports_repo remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+          fi
+          git -C /tmp/qa_reports_repo config user.name "github-actions[bot]"
+          git -C /tmp/qa_reports_repo config user.email "github-actions[bot]@users.noreply.github.com"
+
+          for attempt in 1 2 3 4 5; do
+            git -C /tmp/qa_reports_repo pull --rebase origin qa-reports-data || true
+            mkdir -p "/tmp/qa_reports_repo/Vulnerability Test Results"
+            cp "Vulnerability Test Results"/k6-summary.* "/tmp/qa_reports_repo/Vulnerability Test Results/" || true
+            git -C /tmp/qa_reports_repo add "Vulnerability Test Results"
+            git -C /tmp/qa_reports_repo commit -m "Update k6 Load QA results (run #${{ github.run_number }})" || echo "No changes"
+            if git -C /tmp/qa_reports_repo push -u origin qa-reports-data; then
               break
             fi
             echo "Push race detected (attempt $attempt), retrying..."

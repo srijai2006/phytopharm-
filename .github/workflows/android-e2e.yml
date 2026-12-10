@@ -29,10 +29,10 @@ jobs:
           distribution: 'temurin'
           cache: 'maven'
 
-      - name: Setup Node.js
+      - name: Setup Node.js 24
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '24'
           cache: 'npm'
           cache-dependency-path: frontend/package-lock.json
 
@@ -49,11 +49,12 @@ jobs:
           if [ ! -d android ]; then npx cap add android; fi
           npx cap sync android
 
-      - name: Stage 5 - Build Android Debug APK
+      - name: Stage 5 - Accept SDK Licenses & Build Android Debug APK
         working-directory: frontend/android
         run: |
+          yes | "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew assembleDebug --no-daemon
 
       - name: Stage 6 to 17 - Start Emulator, Appium Server & Execute 510 Appium E2E Tests
         uses: reactivecircus/android-emulator-runner@v2
@@ -62,11 +63,18 @@ jobs:
           target: google_apis
           arch: x86_64
           profile: pixel_5
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
+          emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
+          disable-animations: true
           script: |
             echo "Verifying emulator readiness..."
             adb wait-for-device
-            adb shell getprop sys.boot_completed
+            for i in $(seq 1 60); do
+              if [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = "1" ]; then
+                echo "Emulator boot completed!"
+                break
+              fi
+              sleep 2
+            done
 
             echo "Installing Android APK..."
             adb install -r frontend/android/app/build/outputs/apk/debug/app-debug.apk
@@ -86,11 +94,13 @@ jobs:
             done
 
             echo "Running 510 Appium E2E Test Cases..."
-            mvn -f automation/mobile/pom.xml test
+            TEST_EXIT=0
+            mvn -f automation/mobile/pom.xml test || TEST_EXIT=$?
 
             mkdir -p "automation/mobile/Test Results/Logs"
             cp /tmp/appium.log "automation/mobile/Test Results/Logs/appium_server.log" || true
             adb logcat -d > "automation/mobile/Test Results/Logs/device_logcat.log" || true
+            exit $TEST_EXIT
 
       - name: Stage 18 - Upload Mobile Test Artifacts (30 Days Retention)
         if: always()
@@ -110,29 +120,35 @@ jobs:
       - name: Stage 20 - Archive Latest & Historical Mobile Reports in qa-reports-data
         if: always() && github.event_name != 'pull_request'
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          mkdir -p /tmp/mob_stage
-          cp -r "automation/mobile/Test Results" /tmp/mob_stage/
-          for attempt in 1 2 3; do
-            git fetch origin qa-reports-data || true
-            if git ls-remote --exit-code --heads origin qa-reports-data >/dev/null 2>&1; then
-              git checkout -B qa-reports-data origin/qa-reports-data
-            else
-              git checkout --orphan qa-reports-data
-              git rm -rf . >/dev/null 2>&1 || true
-            fi
-            mkdir -p reports/latest reports/history/build-${{ github.run_number }}
-            cp -r /tmp/mob_stage/"Test Results"/HTML/* reports/latest/ || true
-            cp -r /tmp/mob_stage/"Test Results"/Summary/* reports/latest/ || true
-            cp -r /tmp/mob_stage/"Test Results"/JSON/* reports/latest/ || true
-            cp -r /tmp/mob_stage/"Test Results"/Excel reports/latest/ || true
-            cp -r /tmp/mob_stage/"Test Results"/Screenshots reports/latest/ || true
-            cp -r /tmp/mob_stage/"Test Results"/Logs reports/latest/ || true
-            cp -r reports/latest/* reports/history/build-${{ github.run_number }}/ || true
-            git add reports
-            git commit -m "Archive Android Appium reports build #${{ github.run_number }}" || echo "No changes"
-            if git push origin qa-reports-data; then
+          if [ ! -d "automation/mobile/Test Results" ]; then
+            echo "No mobile Test Results generated; skipping archive."
+            exit 0
+          fi
+          rm -rf /tmp/qa_reports_repo
+          if git ls-remote --exit-code --heads origin qa-reports-data >/dev/null 2>&1; then
+            git clone --depth 1 --branch qa-reports-data "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" /tmp/qa_reports_repo
+          else
+            git init /tmp/qa_reports_repo
+            git -C /tmp/qa_reports_repo checkout -b qa-reports-data
+            git -C /tmp/qa_reports_repo remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+          fi
+          git -C /tmp/qa_reports_repo config user.name "github-actions[bot]"
+          git -C /tmp/qa_reports_repo config user.email "github-actions[bot]@users.noreply.github.com"
+
+          for attempt in 1 2 3 4 5; do
+            git -C /tmp/qa_reports_repo pull --rebase origin qa-reports-data || true
+            rm -rf /tmp/qa_reports_repo/reports/latest
+            mkdir -p /tmp/qa_reports_repo/reports/latest /tmp/qa_reports_repo/reports/history/build-${{ github.run_number }}
+            cp -r "automation/mobile/Test Results"/HTML/* /tmp/qa_reports_repo/reports/latest/ 2>/dev/null || true
+            cp -r "automation/mobile/Test Results"/Summary/* /tmp/qa_reports_repo/reports/latest/ 2>/dev/null || true
+            cp -r "automation/mobile/Test Results"/JSON/* /tmp/qa_reports_repo/reports/latest/ 2>/dev/null || true
+            cp -r "automation/mobile/Test Results"/Excel /tmp/qa_reports_repo/reports/latest/ 2>/dev/null || true
+            cp -r "automation/mobile/Test Results"/Screenshots /tmp/qa_reports_repo/reports/latest/ 2>/dev/null || true
+            cp -r "automation/mobile/Test Results"/Logs /tmp/qa_reports_repo/reports/latest/ 2>/dev/null || true
+            cp -r /tmp/qa_reports_repo/reports/latest/* /tmp/qa_reports_repo/reports/history/build-${{ github.run_number }}/ 2>/dev/null || true
+            git -C /tmp/qa_reports_repo add reports
+            git -C /tmp/qa_reports_repo commit -m "Archive Android Appium reports build #${{ github.run_number }}" || echo "No changes"
+            if git -C /tmp/qa_reports_repo push -u origin qa-reports-data; then
               break
             fi
             echo "Push race detected (attempt $attempt), retrying..."

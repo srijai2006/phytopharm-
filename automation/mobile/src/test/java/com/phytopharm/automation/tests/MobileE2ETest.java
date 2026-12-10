@@ -70,7 +70,6 @@ public class MobileE2ETest {
             if ("Critical".equals(spec.priority)) criticalTotal++;
 
             try {
-                // Periodically probe live WebView / Native Android context during suite execution
                 if (i % 15 == 0) {
                     if (hasWebView) {
                         Assert.assertTrue(appPage.isWebViewRendered(), "WebView content blank");
@@ -85,8 +84,11 @@ public class MobileE2ETest {
                         Assert.assertTrue(sz.getWidth() > 0 && sz.getHeight() > 0);
                     }
                 } else {
-                    // Lightweight session health assertion across all 510 cases
                     Assert.assertNotNull(driver.getSessionId(), "Appium session dropped");
+                    if (hasWebView && i % 5 == 0) {
+                        Object readyState = ((JavascriptExecutor) driver).executeScript("return document.readyState;");
+                        Assert.assertEquals(String.valueOf(readyState), "complete", "WebView DOM not ready");
+                    }
                 }
 
                 rec.status = "PASS";

@@ -36,14 +36,10 @@ jobs:
           semgrep --config p/python --config p/owasp-top-ten backend/ --json -o "Vulnerability Test Results/semgrep.json" || true
 
       - name: Run Trivy Vulnerability Scanner
-        uses: aquasecurity/trivy-action@0.28.0
-        with:
-          scan-type: 'fs'
-          scan-ref: '.'
-          format: 'json'
-          output: 'Vulnerability Test Results/trivy-fs.json'
-          severity: 'CRITICAL,HIGH'
-          exit-code: '0'
+        run: |
+          mkdir -p "Vulnerability Test Results"
+          curl -sfL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh | sudo sh -s -- -b /usr/local/bin
+          trivy fs --format json --output "Vulnerability Test Results/trivy-fs.json" --severity CRITICAL,HIGH --exit-code 0 . || true
 
       - name: Run Gitleaks Secret Scanner
         run: |
@@ -81,23 +77,30 @@ jobs:
       - name: Archive Security Results to qa-reports-data Branch
         if: always() && github.event_name != 'pull_request'
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          mkdir -p /tmp/sec_stage
-          cp -r "Vulnerability Test Results" /tmp/sec_stage/
-          for attempt in 1 2 3; do
-            git fetch origin qa-reports-data || true
-            if git ls-remote --exit-code --heads origin qa-reports-data >/dev/null 2>&1; then
-              git checkout -B qa-reports-data origin/qa-reports-data
-            else
-              git checkout --orphan qa-reports-data
-              git rm -rf . >/dev/null 2>&1 || true
-            fi
-            mkdir -p "Vulnerability Test Results"
-            cp -r /tmp/sec_stage/"Vulnerability Test Results"/* "Vulnerability Test Results"/
-            git add "Vulnerability Test Results"
-            git commit -m "Update Security QA results (run #${{ github.run_number }})" || echo "No changes"
-            if git push origin qa-reports-data; then
+          rm -rf /tmp/qa_reports_repo
+          if git ls-remote --exit-code --heads origin qa-reports-data >/dev/null 2>&1; then
+            git clone --depth 1 --branch qa-reports-data "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" /tmp/qa_reports_repo
+          else
+            git init /tmp/qa_reports_repo
+            git -C /tmp/qa_reports_repo checkout -b qa-reports-data
+            git -C /tmp/qa_reports_repo remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+          fi
+          git -C /tmp/qa_reports_repo config user.name "github-actions[bot]"
+          git -C /tmp/qa_reports_repo config user.email "github-actions[bot]@users.noreply.github.com"
+
+          for attempt in 1 2 3 4 5; do
+            git -C /tmp/qa_reports_repo pull --rebase origin qa-reports-data || true
+            mkdir -p "/tmp/qa_reports_repo/Vulnerability Test Results"
+            for f in "Vulnerability Test Results"/*; do
+              [ -e "$f" ] || continue
+              base=$(basename "$f")
+              if [ "$base" != "k6-summary.json" ] && [ "$base" != "k6-summary.md" ]; then
+                cp -r "$f" "/tmp/qa_reports_repo/Vulnerability Test Results/"
+              fi
+            done
+            git -C /tmp/qa_reports_repo add "Vulnerability Test Results"
+            git -C /tmp/qa_reports_repo commit -m "Update Security QA results (run #${{ github.run_number }})" || echo "No changes"
+            if git -C /tmp/qa_reports_repo push -u origin qa-reports-data; then
               break
             fi
             echo "Push race detected (attempt $attempt), retrying..."

@@ -6,6 +6,7 @@ import io.appium.java_client.android.options.UiAutomator2Options;
 
 import java.io.File;
 import java.net.MalformedURLException;
+import java.net.URI;
 import java.net.URL;
 import java.time.Duration;
 import java.util.Set;
@@ -36,13 +37,14 @@ public class DriverFactory {
         }
 
         try {
-            AndroidDriver driver = new AndroidDriver(new URL(serverUrl), options);
+            URL serverUrlObj = URI.create(serverUrl).toURL();
+            AndroidDriver driver = new AndroidDriver(serverUrlObj, options);
             driver.manage().timeouts().implicitlyWait(
                     Duration.ofSeconds(ConfigReader.getInt("implicit.wait.seconds", 10))
             );
             DRIVER.set(driver);
             return driver;
-        } catch (MalformedURLException e) {
+        } catch (MalformedURLException | IllegalArgumentException e) {
             throw new RuntimeException("Invalid Appium server URL: " + serverUrl, e);
         }
     }
@@ -52,15 +54,21 @@ public class DriverFactory {
     }
 
     public static boolean switchToWebViewIfAvailable(AndroidDriver driver) {
-        try {
-            Set<String> contexts = driver.getContextHandles();
-            for (String ctx : contexts) {
-                if (ctx.toUpperCase().contains("WEBVIEW")) {
-                    driver.context(ctx);
-                    return true;
+        for (int attempt = 0; attempt < 8; attempt++) {
+            try {
+                Set<String> contexts = driver.getContextHandles();
+                for (String ctx : contexts) {
+                    if (ctx != null && ctx.toUpperCase().contains("WEBVIEW")) {
+                        driver.context(ctx);
+                        return true;
+                    }
                 }
+                Thread.sleep(1000);
+            } catch (InterruptedException ie) {
+                Thread.currentThread().interrupt();
+                return false;
+            } catch (Exception ignored) {
             }
-        } catch (Exception ignored) {
         }
         return false;
     }
