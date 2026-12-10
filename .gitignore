@@ -35,10 +35,23 @@ next-env.d.ts
 
 # Java / Maven / Appium automation outputs
 automation/target/
+automation/**/target/
 automation/logs/
 automation/screenshots/
 automation/reports/
+automation/**/logs/
+automation/**/screenshots/
+automation/**/reports/
 *.log
+*.db
+*.sqlite3
+
+# Capacitor / Android build artifacts
+frontend/android/.gradle/
+frontend/android/app/build/
+frontend/android/build/
+frontend/android/captures/
+frontend/android/local.properties
 
 # Debug & OS files
 npm-debug.log*

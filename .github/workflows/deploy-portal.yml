@@ -1,0 +1,75 @@
+name: Deploy Master QA & Security Portal to GitHub Pages
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_run:
+    workflows: ["Selenium QA", "Appium QA", "k6 Load QA", "Passive Security QA"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy_master_portal:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js & Python
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Build Live Web App
+        working-directory: frontend
+        env:
+          GITHUB_PAGES: "true"
+          NEXT_PUBLIC_BASE_PATH: "/${{ github.event.repository.name }}"
+          NEXT_PUBLIC_API_URL: ${{ vars.NEXT_PUBLIC_API_URL || 'http://localhost:8000' }}
+          NEXT_PUBLIC_SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL || secrets.SUPABASE_URL || '' }}
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_ANON_KEY || secrets.SUPABASE_ANON_KEY || '' }}
+        run: |
+          npm ci
+          npm run build
+          touch out/.nojekyll
+
+      - name: Build Master QA & Security Portal with All 4 Test Categories
+        run: |
+          git fetch origin qa-reports-data:qa-reports-data || true
+          mkdir -p _qa_tmp
+          if git show-ref --verify --quiet refs/heads/qa-reports-data; then
+            git archive qa-reports-data | tar -x -C _qa_tmp || true
+          fi
+          cp -r "Vulnerability Test Results" _qa_tmp/ 2>/dev/null || true
+          python3 automation/portal/build_portal.py frontend/out _qa_tmp
+
+      - name: Upload Master Portal Artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: frontend/out
+
+      - name: Deploy Master QA & Security Portal to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+      - name: Publish Portal URLs
+        run: |
+          echo "# Master QA & Security Portal Deployed" >> "$GITHUB_STEP_SUMMARY"
+          echo "- **Live Web App:** ${{ steps.deployment.outputs.page_url }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "- **Master QA & Security Portal:** ${{ steps.deployment.outputs.page_url }}qa-portal/" >> "$GITHUB_STEP_SUMMARY"
+          echo "- **Selenium Live Report:** ${{ steps.deployment.outputs.page_url }}Test%20Results/HTML/execution-report.html" >> "$GITHUB_STEP_SUMMARY"
+          echo "- **Appium Android Report:** ${{ steps.deployment.outputs.page_url }}reports/latest/execution-report.html" >> "$GITHUB_STEP_SUMMARY"

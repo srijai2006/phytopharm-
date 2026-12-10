@@ -2,13 +2,37 @@
 
 import React, { useState } from 'react';
 import { 
-  Zap, 
   FlaskConical, 
   Leaf,
   Scale
 } from 'lucide-react';
 
-const comparisonData: any = {
+type HerbMatchEntry = {
+  bioactive: string;
+  herbAction: string;
+  herbTarget: string;
+  herbSide: string;
+  verdict: string;
+};
+
+type DrugComparisonEntry = {
+  compound: string;
+  action: string;
+  target: string;
+  sideEffect: string;
+  herbMatch: Record<string, HerbMatchEntry>;
+};
+
+type InteractionResult = HerbMatchEntry & {
+  drug: string;
+  herb: string;
+  compound: string;
+  action: string;
+  target: string;
+  sideEffect: string;
+};
+
+const comparisonData: Record<string, DrugComparisonEntry> = {
   "metformin": {
     compound: "Biguanide (Synthetic)",
     action: "Inhibits Hepatic Glucose",
@@ -59,7 +83,7 @@ const comparisonData: any = {
 export default function InteractionCheckerPage() {
   const [drug, setDrug] = useState('');
   const [herb, setHerb] = useState('');
-  const [result, setResult] = useState<any>(null);
+  const [result, setResult] = useState<InteractionResult | null>(null);
 
   const handleCompare = (e: React.FormEvent) => {
     e.preventDefault();
@@ -89,16 +113,16 @@ export default function InteractionCheckerPage() {
   };
 
   return (
-    <div className="p-8 max-w-7xl mx-auto space-y-12 pb-24">
+    <div className="p-2 sm:p-6 max-w-7xl mx-auto space-y-8 sm:space-y-12 pb-16">
       
       <div className="text-center">
-        <h1 className="text-4xl font-black text-black tracking-tighter flex items-center justify-center gap-3">
-           <Scale className="w-10 h-10 text-emerald-600" /> Molecular <span className="text-emerald-600">Comparison Table</span>
+        <h1 className="text-2xl sm:text-4xl font-black text-black tracking-tighter flex items-center justify-center gap-3">
+           <Scale className="w-8 h-8 sm:w-10 sm:h-10 text-emerald-600 shrink-0" /> Molecular <span className="text-emerald-600">Comparison Table</span>
         </h1>
-        <p className="text-slate-500 font-bold mt-2">Instant side-by-side contrast for Drug Compounds & Herb Power.</p>
+        <p className="text-sm sm:text-base text-slate-500 font-bold mt-2">Instant side-by-side contrast for Drug Compounds & Herb Power.</p>
       </div>
 
-      <div className="bg-white p-10 rounded-[3rem] border-2 border-slate-100 shadow-xl max-w-2xl mx-auto">
+      <div className="bg-white p-5 sm:p-10 rounded-3xl sm:rounded-[3rem] border-2 border-slate-100 shadow-xl max-w-2xl mx-auto">
         <form onSubmit={handleCompare} className="flex flex-col md:flex-row gap-4">
           <input type="text" value={drug} onChange={(e) => setDrug(e.target.value)} placeholder="Type Drug" className="flex-1 px-6 py-4 rounded-2xl border-2 border-slate-50 focus:border-emerald-500 outline-none font-bold text-black" />
           <input type="text" value={herb} onChange={(e) => setHerb(e.target.value)} placeholder="Type Herb" className="flex-1 px-6 py-4 rounded-2xl border-2 border-slate-50 focus:border-emerald-500 outline-none font-bold text-black" />
@@ -118,7 +142,7 @@ export default function InteractionCheckerPage() {
               </p>
            </div>
 
-           <div className="bg-white rounded-[4rem] border-2 border-slate-100 shadow-2xl overflow-hidden">
+           <div className="bg-white rounded-3xl sm:rounded-[4rem] border-2 border-slate-100 shadow-2xl overflow-x-auto">
               <table className="w-full text-left">
                  <thead>
                     <tr className="bg-slate-900 text-white">

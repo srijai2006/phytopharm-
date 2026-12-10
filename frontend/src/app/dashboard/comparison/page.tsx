@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from 'react';
+import React from 'react';
 import { Pill, Leaf, Utensils, Ban, ChevronRight, Info, Activity, ShieldCheck, Zap, Heart } from 'lucide-react';
 import { motion } from 'framer-motion';
 
@@ -32,8 +32,6 @@ const dietData = {
 };
 
 export default function ComparisonPage() {
-  const [selectedCategory, setSelectedCategory] = useState('general');
-
   return (
     <div className="max-w-6xl mx-auto space-y-12 pb-20">
       <header className="text-center space-y-4">
@@ -140,7 +138,7 @@ export default function ComparisonPage() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
             <h2 className="text-3xl font-bold text-sage-900">Siddha Dietary Regimen</h2>
-            <p className="text-sage-600">"Pathyam" - The essential discipline to maximize herbal efficacy.</p>
+            <p className="text-sage-600">&quot;Pathyam&quot; - The essential discipline to maximize herbal efficacy.</p>
           </div>
           <div className="flex gap-2">
             <button className="px-4 py-2 bg-mint-600 text-white rounded-xl text-sm font-bold shadow-md shadow-mint-500/20">General Pathyam</button>

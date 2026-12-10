@@ -1,24 +1,34 @@
 "use client";
 
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { 
   Search, 
-  Leaf, 
   FlaskConical, 
   Activity, 
   Dna, 
   Zap, 
-  Microscope,
-  Binary,
-  Database,
-  Globe,
   Utensils,
   Ban,
   CheckCircle2
 } from 'lucide-react';
 
-const initialHerbs = [
+type HerbEntry = {
+  id: number;
+  name: string;
+  scientific: string;
+  compounds: string[];
+  properties: string[];
+  structureName: string;
+  structureFormula: string;
+  description: string;
+  dietChart: {
+    recommend: string[];
+    avoid: string[];
+    timing: string;
+  };
+};
+
+const initialHerbs: HerbEntry[] = [
   {
     id: 1,
     name: "Tulsi (Holy Basil)",
@@ -82,9 +92,9 @@ const initialHerbs = [
 ];
 
 export default function DatabasePage() {
-  const [herbs, setHerbs] = useState<any[]>(initialHerbs);
+  const [herbs, setHerbs] = useState<HerbEntry[]>(initialHerbs);
   const [query, setQuery] = useState('');
-  const [selectedHerb, setSelectedHerb] = useState(initialHerbs[0]);
+  const [selectedHerb, setSelectedHerb] = useState<HerbEntry>(initialHerbs[0]);
   const [isGenerating, setIsGenerating] = useState(false);
 
   const filteredHerbs = herbs.filter(h => 
@@ -120,7 +130,7 @@ export default function DatabasePage() {
   };
 
   return (
-    <div className="p-8 max-w-7xl mx-auto space-y-10">
+    <div className="p-2 sm:p-6 max-w-7xl mx-auto space-y-8 pb-12">
       
       <div className="flex justify-between items-center border-b border-sage-200 pb-6">
         <div>
@@ -171,7 +181,7 @@ export default function DatabasePage() {
                    <div>
                       <h4 className="text-[10px] font-bold text-sage-400 uppercase tracking-widest mb-2 flex items-center gap-2"><Dna className="w-4 h-4" /> Molecular Markers</h4>
                       <div className="flex flex-wrap gap-2">
-                        {selectedHerb.compounds.map((c: any, i: number) => (
+                        {selectedHerb.compounds.map((c: string, i: number) => (
                           <span key={i} className="px-3 py-1 bg-sage-50 border border-sage-100 rounded-lg text-xs font-bold text-sage-600">{c}</span>
                         ))}
                       </div>
@@ -179,7 +189,7 @@ export default function DatabasePage() {
                    <div>
                       <h4 className="text-[10px] font-bold text-sage-400 uppercase tracking-widest mb-2 flex items-center gap-2"><Activity className="w-4 h-4" /> Properties</h4>
                       <div className="flex flex-wrap gap-2">
-                        {selectedHerb.properties.map((p: any, i: number) => (
+                        {selectedHerb.properties.map((p: string, i: number) => (
                           <span key={i} className="px-3 py-1 bg-mint-50 border border-mint-100 rounded-lg text-xs font-bold text-mint-700">{p}</span>
                         ))}
                       </div>

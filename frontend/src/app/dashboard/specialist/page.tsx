@@ -146,7 +146,7 @@ export default function SpecialistPage() {
             <User className="w-10 h-10" />
          </div>
          <div className="flex-grow">
-            <h4 className="text-2xl font-black text-black tracking-tight mb-1">Can't find a specialist?</h4>
+            <h4 className="text-2xl font-black text-black tracking-tight mb-1">Can&apos;t find a specialist?</h4>
             <p className="text-lg font-bold text-emerald-800 leading-tight">
                Our AI support team can help you find verified Siddha practitioners in your specific locality.
             </p>

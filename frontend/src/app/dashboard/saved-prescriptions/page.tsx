@@ -1,9 +1,10 @@
 "use client";
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from "react";
+import { Plus, Trash2, Download, X, FileText } from "lucide-react";
+import { getSupabaseClient, PrescriptionRecord } from "@/lib/supabase";
 
-// Mock data representing stored prescriptions
-const mockPrescriptions = [
+const defaultPrescriptions: PrescriptionRecord[] = [
   {
     id: "RX-10492",
     date: "Oct 12, 2023",
@@ -11,9 +12,9 @@ const mockPrescriptions = [
     condition: "Hypertension & Asthma",
     medicines: [
       { name: "Amlodipine 5mg", siddhaAlternative: "Sarpagandha", frequency: "1x Daily" },
-      { name: "Salbutamol Inhaler", siddhaAlternative: "Adathodai", frequency: "As needed" }
+      { name: "Salbutamol Inhaler", siddhaAlternative: "Adathodai", frequency: "As needed" },
     ],
-    status: "Active"
+    status: "Active",
   },
   {
     id: "RX-09281",
@@ -21,9 +22,9 @@ const mockPrescriptions = [
     doctor: "Dr. V. Kumar",
     condition: "Type 2 Diabetes",
     medicines: [
-      { name: "Metformin 500mg", siddhaAlternative: "Sirukurinjan", frequency: "2x Daily" }
+      { name: "Metformin 500mg", siddhaAlternative: "Sirukurinjan", frequency: "2x Daily" },
     ],
-    status: "Active"
+    status: "Active",
   },
   {
     id: "RX-07114",
@@ -32,119 +33,288 @@ const mockPrescriptions = [
     condition: "Viral Fever",
     medicines: [
       { name: "Paracetamol 650mg", siddhaAlternative: "Nilavembu", frequency: "SOS" },
-      { name: "Azithromycin 500mg", siddhaAlternative: "Thulasi", frequency: "1x Daily for 3 days" }
+      { name: "Azithromycin 500mg", siddhaAlternative: "Thulasi", frequency: "1x Daily for 3 days" },
     ],
-    status: "Completed"
-  }
+    status: "Completed",
+  },
 ];
 
 export default function SavedPrescriptionsPage() {
+  const [prescriptions, setPrescriptions] = useState<PrescriptionRecord[]>(defaultPrescriptions);
   const [downloadingId, setDownloadingId] = useState<string | null>(null);
+  const [showAddModal, setShowAddModal] = useState(false);
+  const [condition, setCondition] = useState("");
+  const [doctor, setDoctor] = useState("Dr. A. Rajkumar, BSMS");
+  const [medName, setMedName] = useState("");
+  const [siddhaAlt, setSiddhaAlt] = useState("");
+  const [toast, setToast] = useState<string | null>(null);
 
-  const handleDownload = (id: string) => {
-    setDownloadingId(id);
-    // Simulate download delay
+  useEffect(() => {
+    const loadData = async () => {
+      const localSaved = localStorage.getItem("siddha_saved_prescriptions");
+      if (localSaved) {
+        try {
+          setPrescriptions(JSON.parse(localSaved));
+        } catch {
+          // ignore
+        }
+      }
+
+      const supabase = getSupabaseClient();
+      if (supabase) {
+        const { data: userData } = await supabase.auth.getUser();
+        if (userData.user) {
+          const { data: rows } = await supabase
+            .from("prescriptions")
+            .select("*")
+            .eq("auth_user_id", userData.user.id)
+            .order("created_at", { ascending: false });
+          if (rows && rows.length > 0) {
+            const mapped: PrescriptionRecord[] = rows.map((r) => ({
+              id: r.rx_code || r.id,
+              date: new Date(r.created_at).toLocaleDateString(),
+              doctor: r.doctor_name,
+              condition: r.condition_name,
+              medicines: Array.isArray(r.medicines) ? r.medicines : [],
+              status: r.status || "Active",
+            }));
+            setPrescriptions(mapped);
+          }
+        }
+      }
+    };
+    loadData();
+  }, []);
+
+  const persist = (next: PrescriptionRecord[]) => {
+    setPrescriptions(next);
+    localStorage.setItem("siddha_saved_prescriptions", JSON.stringify(next));
+  };
+
+  const handleCreate = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!condition.trim() || !medName.trim()) return;
+
+    const newRx: PrescriptionRecord = {
+      id: `RX-${Math.floor(10000 + Math.random() * 90000)}`,
+      date: new Date().toLocaleDateString(),
+      doctor: doctor.trim() || "Dr. A. Rajkumar, BSMS",
+      condition: condition.trim(),
+      medicines: [
+        {
+          name: medName.trim(),
+          siddhaAlternative: siddhaAlt.trim() || "Thulasi",
+          frequency: "1x Daily",
+        },
+      ],
+      status: "Active",
+    };
+
+    const next = [newRx, ...prescriptions];
+    persist(next);
+
+    const supabase = getSupabaseClient();
+    if (supabase) {
+      const { data: userData } = await supabase.auth.getUser();
+      if (userData.user) {
+        await supabase.from("prescriptions").insert({
+          rx_code: newRx.id,
+          auth_user_id: userData.user.id,
+          doctor_name: newRx.doctor,
+          condition_name: newRx.condition,
+          status: newRx.status,
+          medicines: newRx.medicines,
+        });
+      }
+    }
+
+    setCondition("");
+    setMedName("");
+    setSiddhaAlt("");
+    setShowAddModal(false);
+    setToast(`Prescription ${newRx.id} saved.`);
+    setTimeout(() => setToast(null), 4000);
+  };
+
+  const handleDelete = (id: string) => {
+    const next = prescriptions.filter((p) => p.id !== id);
+    persist(next);
+    setToast(`Removed ${id}`);
+    setTimeout(() => setToast(null), 3000);
+  };
+
+  const handleDownload = (rx: PrescriptionRecord) => {
+    setDownloadingId(rx.id);
+    const content = JSON.stringify(rx, null, 2);
+    const blob = new Blob([content], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `${rx.id}-report.json`;
+    link.click();
+    URL.revokeObjectURL(url);
     setTimeout(() => {
       setDownloadingId(null);
-      alert(`Report for prescription ${id} has been successfully downloaded.`);
-    }, 1500);
+      setToast(`Downloaded report for ${rx.id}`);
+      setTimeout(() => setToast(null), 3000);
+    }, 500);
   };
 
   return (
-    <div className="p-8 max-w-7xl mx-auto min-h-[calc(100vh-4rem)]">
-      
-      {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
-        <div>
-          <h1 className="text-3xl font-bold text-sage-900 mb-2">Saved Prescriptions</h1>
-          <p className="text-sage-600">Securely store your scanned prescriptions, track your medicine history, and generate medical reports.</p>
+    <div className="p-2 sm:p-6 max-w-7xl mx-auto pb-12">
+      {toast && (
+        <div className="mb-4 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-bold">
+          {toast}
         </div>
-        <button className="flex items-center gap-2 px-6 py-3 bg-mint-600 hover:bg-mint-700 text-white rounded-xl font-bold transition-all shadow-sm">
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
-          Upload New Scan
+      )}
+
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
+        <div>
+          <h1 className="text-2xl sm:text-3xl font-bold text-sage-900 mb-2">Saved Prescriptions</h1>
+          <p className="text-sm sm:text-base text-sage-600">
+            Securely store scanned prescriptions, track medicine history, and export reports.
+          </p>
+        </div>
+        <button
+          type="button"
+          data-testid="add-prescription-btn"
+          onClick={() => setShowAddModal(true)}
+          className="flex items-center justify-center gap-2 px-5 py-3 bg-mint-600 hover:bg-mint-700 text-white rounded-xl font-bold transition-all shadow-sm text-sm sm:text-base"
+        >
+          <Plus className="w-5 h-5" />
+          Add Prescription
         </button>
       </div>
 
-      {/* Folders Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        {mockPrescriptions.map((rx) => (
-          <div key={rx.id} className="glass p-6 rounded-3xl border border-sage-200/50 shadow-sm bg-white/50 hover:shadow-md transition-all flex flex-col h-full relative overflow-hidden">
-            
-            {/* Status Indicator */}
-            <div className={`absolute top-0 right-0 px-4 py-1.5 rounded-bl-xl font-bold text-xs uppercase tracking-wider ${rx.status === 'Active' ? 'bg-green-100 text-green-700' : 'bg-sage-200 text-sage-600'}`}>
-              {rx.status}
-            </div>
-
-            {/* Folder Header */}
-            <div className="flex items-start gap-4 mb-6 border-b border-sage-200 pb-6">
-              <div className="w-14 h-14 bg-mint-100 text-mint-600 rounded-2xl flex items-center justify-center flex-shrink-0 shadow-sm">
-                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path><line x1="12" y1="11" x2="12" y2="17"></line><line x1="9" y1="14" x2="15" y2="14"></line></svg>
-              </div>
-              <div>
-                <h2 className="text-2xl font-bold text-sage-900 mb-1">{rx.condition}</h2>
-                <div className="flex flex-wrap items-center gap-4 text-sm font-medium text-sage-600">
-                  <span className="flex items-center gap-1">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-                    {rx.date}
-                  </span>
-                  <span className="flex items-center gap-1">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-                    {rx.doctor}
-                  </span>
-                  <span className="flex items-center gap-1">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
-                    {rx.id}
-                  </span>
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        {prescriptions.map((rx) => (
+          <div
+            key={rx.id}
+            className="glass p-5 sm:p-6 rounded-3xl border border-sage-200/60 shadow-sm bg-white/75 flex flex-col justify-between relative overflow-hidden"
+          >
+            <div>
+              <div className="flex items-center justify-between gap-2 mb-4 pb-4 border-b border-sage-200">
+                <div className="flex items-center gap-3">
+                  <div className="w-11 h-11 bg-mint-100 text-mint-600 rounded-xl flex items-center justify-center">
+                    <FileText className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <h2 className="font-bold text-sage-900 text-base sm:text-lg">{rx.condition}</h2>
+                    <p className="text-xs text-sage-500">
+                      {rx.id} • {rx.doctor} • {rx.date}
+                    </p>
+                  </div>
                 </div>
+                <span
+                  className={`px-3 py-1 rounded-full font-bold text-xs uppercase ${
+                    rx.status === "Active" ? "bg-green-100 text-green-700" : "bg-sage-200 text-sage-700"
+                  }`}
+                >
+                  {rx.status}
+                </span>
               </div>
-            </div>
 
-            {/* Medicine History */}
-            <div className="flex-grow space-y-4 mb-6">
-              <h3 className="text-sm font-bold text-sage-500 uppercase tracking-wider mb-3">Medicine History & Siddha Mapping</h3>
-              
-              <div className="space-y-3">
-                {rx.medicines.map((med, idx) => (
-                  <div key={idx} className="bg-white/60 p-4 rounded-xl border border-sage-100 flex flex-col sm:flex-row justify-between sm:items-center gap-3">
+              <div className="space-y-3 mb-5">
+                {rx.medicines.map((m, idx) => (
+                  <div
+                    key={idx}
+                    className="p-3 rounded-2xl bg-sage-50 border border-sage-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+                  >
                     <div>
-                      <h4 className="font-bold text-sage-800">{med.name}</h4>
-                      <p className="text-sm text-sage-500">{med.frequency}</p>
+                      <p className="font-bold text-sage-900 text-sm">{m.name}</p>
+                      <p className="text-xs text-sage-500">{m.frequency}</p>
                     </div>
-                    
-                    <div className="flex items-center gap-2 bg-mint-50 px-3 py-1.5 rounded-lg border border-mint-100">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-mint-600"><path d="M12 22v-7l-2-2"></path><path d="M17 8v.8A6 6 0 0 1 13.8 14H12l-2 2"></path><path d="M12 22H7a5 5 0 0 1-5-5c0-2 .5-4 2-5l4-3"></path><path d="M22 6.5A5.5 5.5 0 0 0 16.5 1c-1.3 0-2.5.5-3.4 1.4"></path><path d="M17 8c0-1.7-1.3-3-3-3h-1"></path><path d="m13 5 4-4"></path></svg>
-                      <span className="text-sm font-medium text-mint-800">{med.siddhaAlternative}</span>
-                    </div>
+                    <span className="px-3 py-1 rounded-lg bg-mint-100 text-mint-800 text-xs font-bold self-start sm:self-center">
+                      Siddha: {m.siddhaAlternative}
+                    </span>
                   </div>
                 ))}
               </div>
             </div>
 
-            {/* Download Report Button */}
-            <div className="mt-auto">
-              <button 
-                onClick={() => handleDownload(rx.id)}
-                disabled={downloadingId === rx.id}
-                className="w-full py-3 bg-white border border-sage-200 hover:border-mint-400 hover:bg-mint-50 hover:text-mint-700 disabled:bg-sage-100 disabled:text-sage-400 disabled:border-sage-200 text-sage-700 rounded-xl font-bold transition-all shadow-sm flex items-center justify-center gap-2"
+            <div className="flex items-center gap-3 pt-2">
+              <button
+                type="button"
+                onClick={() => handleDownload(rx)}
+                className="flex-1 flex items-center justify-center gap-2 py-2.5 px-4 bg-sage-800 hover:bg-sage-900 text-white rounded-xl text-sm font-semibold transition-colors"
               >
-                {downloadingId === rx.id ? (
-                  <>
-                    <svg className="animate-spin h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
-                    Generating Report...
-                  </>
-                ) : (
-                  <>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-                    Download Medical Report
-                  </>
-                )}
+                <Download className="w-4 h-4" />
+                {downloadingId === rx.id ? "Exporting..." : "Download Report"}
+              </button>
+              <button
+                type="button"
+                aria-label={`Delete ${rx.id}`}
+                onClick={() => handleDelete(rx.id)}
+                className="p-2.5 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-xl transition-colors"
+              >
+                <Trash2 className="w-4 h-4" />
               </button>
             </div>
-
           </div>
         ))}
       </div>
 
+      {showAddModal && (
+        <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
+            <div className="flex items-center justify-between">
+              <h3 className="text-xl font-bold text-sage-900">New Prescription Record</h3>
+              <button type="button" onClick={() => setShowAddModal(false)} className="p-1.5 rounded-lg hover:bg-sage-100">
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+            <form onSubmit={handleCreate} className="space-y-4">
+              <div>
+                <label className="block text-xs font-bold text-sage-600 uppercase mb-1">Condition</label>
+                <input
+                  type="text"
+                  required
+                  value={condition}
+                  onChange={(e) => setCondition(e.target.value)}
+                  placeholder="e.g., Type 2 Diabetes"
+                  className="w-full px-4 py-3 rounded-xl border border-sage-200"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-bold text-sage-600 uppercase mb-1">Doctor Name</label>
+                <input
+                  type="text"
+                  value={doctor}
+                  onChange={(e) => setDoctor(e.target.value)}
+                  className="w-full px-4 py-3 rounded-xl border border-sage-200"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-bold text-sage-600 uppercase mb-1">Allopathy Medicine</label>
+                <input
+                  type="text"
+                  required
+                  value={medName}
+                  onChange={(e) => setMedName(e.target.value)}
+                  placeholder="e.g., Metformin 500mg"
+                  className="w-full px-4 py-3 rounded-xl border border-sage-200"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-bold text-sage-600 uppercase mb-1">Siddha Alternative</label>
+                <input
+                  type="text"
+                  value={siddhaAlt}
+                  onChange={(e) => setSiddhaAlt(e.target.value)}
+                  placeholder="e.g., Sirukurinjan"
+                  className="w-full px-4 py-3 rounded-xl border border-sage-200"
+                />
+              </div>
+              <button
+                type="submit"
+                className="w-full py-3.5 bg-mint-600 hover:bg-mint-700 text-white rounded-xl font-bold"
+              >
+                Save Prescription
+              </button>
+            </form>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

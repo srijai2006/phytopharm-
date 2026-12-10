@@ -1,0 +1,10 @@
+{
+  "appId": "com.phytopharm.bridge",
+  "appName": "PhytoPharm",
+  "webDir": "out",
+  "bundledWebRuntime": false,
+  "android": {
+    "webContentsDebuggingEnabled": true
+  }
+}
+

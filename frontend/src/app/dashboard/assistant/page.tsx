@@ -19,6 +19,7 @@ export default function AssistantPage() {
   const [input, setInput] = useState('');
   const [isTyping, setIsTyping] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const nextIdRef = useRef(2);
 
   const quickOptions = [
     { 
@@ -49,7 +50,9 @@ export default function AssistantPage() {
   const handleSend = (userPrompt: string = input, aiResponse?: string) => {
     if (!userPrompt.trim()) return;
 
-    const userMessage: Message = { id: Date.now().toString(), role: 'user', content: userPrompt };
+    const userMsgId = String(nextIdRef.current++);
+    const aiMsgId = String(nextIdRef.current++);
+    const userMessage: Message = { id: userMsgId, role: 'user', content: userPrompt };
     setMessages(prev => [...prev, userMessage]);
     setInput('');
     setIsTyping(true);
@@ -59,7 +62,7 @@ export default function AssistantPage() {
       const defaultResponse = "As an AI, I am currently in demonstration mode. However, in the full version, I would query our extensive PhytoPharm database to provide a detailed, peer-reviewed Siddha medicine analysis for your specific query: '" + userPrompt + "'.";
       
       const responseMessage: Message = { 
-        id: (Date.now() + 1).toString(), 
+        id: aiMsgId, 
         role: 'ai', 
         content: aiResponse || defaultResponse 
       };
@@ -77,7 +80,7 @@ export default function AssistantPage() {
   };
 
   return (
-    <div className="p-8 max-w-5xl mx-auto h-[calc(100vh-4rem)] flex flex-col">
+    <div className="p-2 sm:p-6 max-w-5xl mx-auto h-[calc(100vh-9rem)] lg:h-[calc(100vh-6rem)] flex flex-col">
       <div className="mb-6 flex items-center gap-3">
         <div className="w-12 h-12 bg-mint-600 text-white rounded-full flex items-center justify-center shadow-md">
           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 8V4H8"></path><rect width="16" height="12" x="4" y="8" rx="2"></rect><path d="M2 14h2"></path><path d="M20 14h2"></path><path d="M15 13v2"></path><path d="M9 13v2"></path></svg>

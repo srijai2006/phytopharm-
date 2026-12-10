@@ -2,8 +2,18 @@
 
 import React, { useState } from 'react';
 
+type DiseaseHerb = { name: string; scientific: string; use: string };
+type DiseaseFormulation = { name: string; type: string; dosage: string };
+type DiseaseEntry = { herbs: DiseaseHerb[]; formulations: DiseaseFormulation[] };
+type DiseaseResult = {
+  diseaseName: string;
+  herbs: DiseaseHerb[];
+  formulations: DiseaseFormulation[];
+  preventive: string[];
+};
+
 // Real-world mapping for major diseases sourced from traditional Siddha archives
-const diseaseDatabase: any = {
+const diseaseDatabase: Record<string, DiseaseEntry> = {
   "asthma": {
     herbs: [
       { name: "Adhatoda (Aadathodai)", scientific: "Adhatoda vasica", use: "Acts as a potent bronchodilator and expectorant to clear respiratory passages." },
@@ -59,7 +69,7 @@ const diseaseDatabase: any = {
 export default function DiseaseRecommenderPage() {
   const [disease, setDisease] = useState('');
   const [isAnalyzing, setIsAnalyzing] = useState(false);
-  const [result, setResult] = useState<any>(null);
+  const [result, setResult] = useState<DiseaseResult | null>(null);
 
   const handleAnalyze = (e: React.FormEvent) => {
     e.preventDefault();
@@ -136,7 +146,7 @@ export default function DiseaseRecommenderPage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {result.herbs.map((herb: any, idx: number) => (
+            {result.herbs.map((herb: DiseaseHerb, idx: number) => (
               <div key={idx} className="p-8 bg-white rounded-[2.5rem] border-2 border-slate-100 shadow-lg hover:border-emerald-500 transition-all group">
                 <div className="flex items-center gap-4 mb-4">
                   <div className="w-12 h-12 bg-emerald-50 rounded-xl flex items-center justify-center text-emerald-600">
@@ -157,7 +167,7 @@ export default function DiseaseRecommenderPage() {
               <Activity className="w-6 h-6 text-emerald-400" /> Professional Formulations
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {result.formulations.map((form: any, idx: number) => (
+              {result.formulations.map((form: DiseaseFormulation, idx: number) => (
                 <div key={idx} className="p-6 bg-white/10 rounded-2xl border border-white/10">
                   <h4 className="font-black text-white text-lg">{form.name}</h4>
                   <p className="text-xs font-black uppercase text-emerald-400 mt-1 mb-4">{form.type}</p>

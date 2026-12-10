@@ -1,0 +1,93 @@
+name: k6 Load QA
+
+on:
+  push:
+    branches: [ main, master, develop ]
+  pull_request:
+    branches: [ main, master, develop ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  k6_baseline_load_test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Backend Dependencies
+        run: pip install -r backend/requirements.txt
+
+      - name: Start FastAPI Backend for Baseline Load Test
+        working-directory: backend
+        env:
+          DATABASE_URL: ""
+          DISABLE_AUTH_RATE_LIMIT: "1"
+        run: |
+          nohup uvicorn main:app --host 127.0.0.1 --port 8000 --workers 2 > /tmp/uvicorn.log 2>&1 &
+          for i in $(seq 1 20); do
+            if curl -sf http://127.0.0.1:8000/health; then
+              echo "Backend ready"
+              break
+            fi
+            sleep 1
+          done
+
+      - name: Setup Grafana k6
+        uses: grafana/setup-k6-action@v1
+
+      - name: Run k6 Baseline Load Test (100 Virtual Users / 1 Minute)
+        env:
+          API_BASE_URL: "http://127.0.0.1:8000"
+          SCENARIO: "baseline"
+        run: k6 run "Vulnerability Test Results/k6-load-test.js"
+
+      - name: Upload k6 Load Results Artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: k6-load-results-${{ github.run_number }}
+          path: |
+            Vulnerability Test Results/k6-summary.json
+            Vulnerability Test Results/k6-summary.md
+          retention-days: 30
+
+      - name: Publish k6 Summary
+        if: always()
+        run: |
+          if [ -f "Vulnerability Test Results/k6-summary.md" ]; then
+            cat "Vulnerability Test Results/k6-summary.md" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Archive k6 Results to qa-reports-data Branch
+        if: always() && github.event_name != 'pull_request'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          mkdir -p /tmp/k6_stage
+          cp "Vulnerability Test Results"/k6-summary.* /tmp/k6_stage/ || true
+          for attempt in 1 2 3; do
+            git fetch origin qa-reports-data || true
+            if git ls-remote --exit-code --heads origin qa-reports-data >/dev/null 2>&1; then
+              git checkout -B qa-reports-data origin/qa-reports-data
+            else
+              git checkout --orphan qa-reports-data
+              git rm -rf . >/dev/null 2>&1 || true
+            fi
+            mkdir -p "Vulnerability Test Results"
+            cp /tmp/k6_stage/* "Vulnerability Test Results"/ || true
+            git add "Vulnerability Test Results"
+            git commit -m "Update k6 Load QA results (run #${{ github.run_number }})" || echo "No changes"
+            if git push origin qa-reports-data; then
+              break
+            fi
+            echo "Push race detected (attempt $attempt), retrying..."
+            sleep 3
+          done
