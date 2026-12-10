@@ -58,7 +58,19 @@ jobs:
           ./gradlew assembleDebug --no-daemon
 
       - name: Stage 5b - Compile Appium Java Framework
-        run: mvn -B -f automation/mobile/pom.xml test-compile
+        run: |
+          mkdir -p "automation/mobile/Test Results/Logs"
+          EC=0
+          mvn -B -f automation/mobile/pom.xml test-compile > /tmp/mvn_compile.log 2>&1 || EC=$?
+          cat /tmp/mvn_compile.log
+          cp /tmp/mvn_compile.log "automation/mobile/Test Results/Logs/mvn_compile.log" || true
+          if [ "$EC" -ne 0 ]; then
+            echo "## Maven Compile Error" >> "$GITHUB_STEP_SUMMARY"
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+            tail -n 60 /tmp/mvn_compile.log >> "$GITHUB_STEP_SUMMARY"
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+          fi
+          exit $EC
 
       - name: Enable KVM for Android Emulator
         run: |
