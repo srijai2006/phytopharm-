@@ -1,0 +1,82 @@
+Environment: pwd=/home/runner/work/phytopharm-/phytopharm-, node=v24.23.0, apk=-rw-r--r-- 1 runner runner 5334380 Dec 11 07:59 frontend/android/app/build/outputs/apk/debug/app-debug.apk
+Verifying emulator and package manager readiness...
+Emulator and PackageManager ready!
+List of devices attached
+emulator-5554	device
+
+Installing Android Debug APK...
+Performing Streamed Install
+Success
+Installing Appium 2.19.0 and UiAutomator2 4.2.9 driver (APPIUM_HOME=/home/runner/.appium)...
+npm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.
+npm warn deprecated rimraf@2.4.5: Rimraf versions prior to v4 are no longer supported
+npm warn deprecated glob@6.0.4: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+npm warn deprecated lodash.get@4.4.2: This package is deprecated. Use the optional chaining (?.) operator instead.
+npm warn deprecated glob@10.4.5: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+
+added 399 packages in 10s
+npm warn install-scripts 2 packages have install scripts not yet covered by allowScripts:
+npm warn install-scripts   appium@2.19.0 (postinstall: node ./scripts/autoinstall-extensions.js)
+npm warn install-scripts   sharp@0.34.2 (install: node install/check)
+npm warn install-scripts
+npm warn install-scripts Run `npm install -g --allow-scripts=appium,sharp` to allow these scripts once, or `npm config set allow-scripts=appium,sharp --location=user` to allow them for all global installs.
+2.19.0
+- Checking if 'appium-uiautomator2-driver' is compatible
+✔ Checking if 'appium-uiautomator2-driver' is compatible
+- Installing 'uiautomator2@4.2.9'
+✔ Installing 'uiautomator2@4.2.9'
+ℹ [32mDriver uiautomator2@4.2.9 successfully installed
+[39m- automationName: [32mUiAutomator2[39m
+- platformNames: [32m["Android"][39m
+- Listing installed drivers
+✔ Listing installed drivers
+- [33muiautomator2[39m@[33m4.2.9[39m [32m[installed (npm)][39m
+Starting Appium 2 server...
+Verifying Appium health...
+Appium server is ready!
+Running 510 Appium E2E Test Cases...
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------< com.phytopharm:phytopharm-mobile-automation >-------------
+[INFO] Building phytopharm-mobile-automation 2.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ phytopharm-mobile-automation ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ phytopharm-mobile-automation ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ phytopharm-mobile-automation ---
+[INFO] Copying 1 resource from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ phytopharm-mobile-automation ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ phytopharm-mobile-automation ---
+[INFO] Using auto detected provider org.apache.maven.surefire.testng.TestNGProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running TestSuite
+SLF4J(W): No SLF4J providers were found.
+SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+[AppiumSuite] Starting: Android E2E 510 Test Cases
+ERROR StatusLogger Log4j2 could not find a logging implementation. Please add log4j-core to the classpath. Using SimpleLogger to log to the console...
+[AppiumSuite] Finished: Android E2E 510 Test Cases
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 69.76 s -- in TestSuite
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  01:12 min
+[INFO] Finished at: 2026-12-11T08:03:19Z
+[INFO] ------------------------------------------------------------------------
+[run_appium_ci.sh] Exiting with status 0
