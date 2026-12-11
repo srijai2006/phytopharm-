@@ -2,7 +2,7 @@ name: Deploy Master QA & Security Portal to GitHub Pages
 
 on:
   workflow_run:
-    workflows: ["Selenium QA", "k6 Load QA", "Passive Security QA"]
+    workflows: ["Selenium QA", "k6 Load QA", "Passive Security QA", "Expo Android APK & QR Code"]
     types: [completed]
   workflow_dispatch:
 
@@ -51,7 +51,7 @@ jobs:
 
       - name: Build Master QA & Security Portal with All 4 Test Categories
         run: |
-          pip install openpyxl
+          pip install openpyxl qrcode
           mkdir -p _qa_tmp
           cp -r "Vulnerability Test Results" _qa_tmp/ 2>/dev/null || true
           git fetch origin qa-reports-data:qa-reports-data || true

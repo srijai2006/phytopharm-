@@ -51,7 +51,7 @@ jobs:
 
       - name: Merge Latest & Historical Mobile Reports
         run: |
-          pip install openpyxl
+          pip install openpyxl qrcode
           mkdir -p _qa_tmp
           cp -r "Vulnerability Test Results" _qa_tmp/ 2>/dev/null || true
           git fetch origin qa-reports-data:qa-reports-data || true

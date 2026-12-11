@@ -1,0 +1,120 @@
+name: Expo Android APK & QR Code
+
+on:
+  push:
+    branches: [ main, master ]
+    paths:
+      - 'mobile/**'
+      - '.github/workflows/expo-android-apk.yml'
+      - 'automation/portal/build_portal.py'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build_expo_android_apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+          cache-dependency-path: mobile/package-lock.json
+
+      - name: Install Mobile Dependencies & Typecheck
+        working-directory: mobile
+        run: |
+          npm install --no-audit --no-fund
+          npx tsc --noEmit
+
+      - name: Accept Android SDK Licenses
+        run: |
+          SDK_ROOT="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          yes | "${SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
+
+      - name: Expo Prebuild Android Project
+        working-directory: mobile
+        env:
+          EXPO_NO_TELEMETRY: "1"
+          EXPO_PUBLIC_API_URL: ${{ vars.NEXT_PUBLIC_API_URL || 'http://localhost:8000' }}
+          EXPO_PUBLIC_SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL || secrets.SUPABASE_URL || '' }}
+          EXPO_PUBLIC_SUPABASE_ANON_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_ANON_KEY || secrets.SUPABASE_ANON_KEY || '' }}
+        run: |
+          npx expo prebuild --platform android --non-interactive --no-install
+
+      - name: Build Standalone Expo Android Release APK
+        working-directory: mobile/android
+        env:
+          EXPO_NO_TELEMETRY: "1"
+          EXPO_PUBLIC_API_URL: ${{ vars.NEXT_PUBLIC_API_URL || 'http://localhost:8000' }}
+          EXPO_PUBLIC_SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL || secrets.SUPABASE_URL || '' }}
+          EXPO_PUBLIC_SUPABASE_ANON_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_ANON_KEY || secrets.SUPABASE_ANON_KEY || '' }}
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon
+          ls -lh app/build/outputs/apk/release/app-release.apk
+
+      - name: Upload Expo Android APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: phytopharm-expo-android-apk-${{ github.run_number }}
+          path: mobile/android/app/build/outputs/apk/release/app-release.apk
+          retention-days: 30
+
+      - name: Archive Standalone APK in qa-reports-data
+        if: github.event_name != 'pull_request'
+        run: |
+          APK_PATH="mobile/android/app/build/outputs/apk/release/app-release.apk"
+          if [ ! -f "$APK_PATH" ]; then
+            echo "APK not found at $APK_PATH"
+            exit 1
+          fi
+          rm -rf /tmp/qa_reports_repo
+          if git ls-remote --exit-code --heads origin qa-reports-data >/dev/null 2>&1; then
+            git clone --depth 1 --branch qa-reports-data "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" /tmp/qa_reports_repo
+          else
+            git init /tmp/qa_reports_repo
+            git -C /tmp/qa_reports_repo checkout -b qa-reports-data
+            git -C /tmp/qa_reports_repo remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+          fi
+          git -C /tmp/qa_reports_repo config user.name "github-actions[bot]"
+          git -C /tmp/qa_reports_repo config user.email "github-actions[bot]@users.noreply.github.com"
+
+          APK_BYTES="$(wc -c < "$APK_PATH" | tr -d ' ')"
+          BUILT_AT="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+
+          for attempt in 1 2 3 4 5; do
+            git -C /tmp/qa_reports_repo pull --rebase origin qa-reports-data || true
+            mkdir -p /tmp/qa_reports_repo/mobile-app
+            cp "$APK_PATH" /tmp/qa_reports_repo/mobile-app/phytopharm-bridge.apk
+            cat > /tmp/qa_reports_repo/mobile-app/build-info.json <<EOF
+          {
+            "app_name": "PhytoPharm Bridge",
+            "package": "com.phytopharm.mobile",
+            "version": "1.0.0",
+            "build_number": "${{ github.run_number }}",
+            "commit": "${{ github.sha }}",
+            "built_at": "${BUILT_AT}",
+            "apk_size_bytes": ${APK_BYTES}
+          }
+          EOF
+            git -C /tmp/qa_reports_repo add mobile-app
+            git -C /tmp/qa_reports_repo commit -m "Publish Expo Android APK build #${{ github.run_number }}" || echo "No changes"
+            if git -C /tmp/qa_reports_repo push -u origin qa-reports-data; then
+              break
+            fi
+            echo "Push race detected (attempt $attempt), retrying..."
+            sleep 3
+          done

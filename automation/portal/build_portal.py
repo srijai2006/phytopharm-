@@ -11,6 +11,13 @@ try:
 except ImportError:
     HAS_OPENPYXL = False
 
+try:
+    import qrcode
+    import qrcode.image.svg
+    HAS_QRCODE = True
+except ImportError:
+    HAS_QRCODE = False
+
 
 def _read_json(path: Path, default: dict) -> dict:
     if path.exists():
@@ -304,12 +311,110 @@ def _write_secondary_html_reports(site_root: Path, sec: dict, k6: dict) -> None:
     (vuln_dir / "k6-report.html").write_text(k6_html, encoding="utf-8")
 
 
+def _write_mobile_app_qr_page(site_root: Path) -> None:
+    mobile_dir = site_root / "mobile-app"
+    mobile_dir.mkdir(parents=True, exist_ok=True)
+    apk_file = mobile_dir / "phytopharm-bridge.apk"
+    apk_ready = apk_file.exists()
+    info = _read_json(mobile_dir / "build-info.json", {})
+
+    apk_url = "https://srijai2006.github.io/phytopharm-/mobile-app/phytopharm-bridge.apk"
+    page_url = "https://srijai2006.github.io/phytopharm-/mobile-app/"
+    qr_target = apk_url if apk_ready else page_url
+
+    qr_svg = "<p style='color:#475569;font-size:13px;'>QR preview unavailable (install Python qrcode package).</p>"
+    if HAS_QRCODE:
+        qr = qrcode.QRCode(version=None, error_correction=qrcode.constants.ERROR_CORRECT_M, box_size=8, border=2)
+        qr.add_data(qr_target)
+        qr.make(fit=True)
+        img = qr.make_image(image_factory=qrcode.image.svg.SvgPathImage)
+        qr_svg = img.to_string(encoding="unicode")
+
+    size_bytes = int(info.get("apk_size_bytes") or (apk_file.stat().st_size if apk_ready else 0))
+    size_mb = f"{size_bytes / (1024 * 1024):.1f} MB" if size_bytes else "Building in CI..."
+    build_num = html_lib.escape(str(info.get("build_number", "Pending")))
+    built_at = html_lib.escape(str(info.get("built_at", "Pending Expo Android build")))
+    commit_sha = html_lib.escape(str(info.get("commit", ""))[:7] or "main")
+
+    download_btn = (
+        '<a class="btn primary" href="phytopharm-bridge.apk" download>Download Android APK (phytopharm-bridge.apk)</a>'
+        if apk_ready
+        else '<span class="btn disabled">APK Build Running on GitHub Actions...</span>'
+    )
+
+    mobile_html = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PhytoPharm Bridge — React Native Expo Android App &amp; QR Code</title>
+  <style>
+    * {{ box-sizing: border-box; }}
+    body {{ margin: 0; font-family: Inter, system-ui, sans-serif; background: #f4f7f4; color: #1e3a2b; padding: 24px; }}
+    .wrap {{ max-width: 900px; margin: 0 auto; }}
+    .hero {{ background: linear-gradient(135deg, #065f46, #059669); color: #fff; padding: 28px; border-radius: 22px; margin-bottom: 20px; }}
+    .hero h1 {{ margin: 0 0 8px; font-size: 26px; }}
+    .hero p {{ margin: 0; opacity: 0.92; font-size: 14px; }}
+    .card {{ background: #fff; border-radius: 20px; padding: 24px; border: 1px solid #e3ebe3; margin-bottom: 18px; box-shadow: 0 8px 24px rgba(0,0,0,0.05); }}
+    .qr-grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; align-items: center; }}
+    .qr-box {{ background: #fff; border: 2px solid #d1fae5; border-radius: 18px; padding: 18px; text-align: center; }}
+    .qr-box svg {{ width: 220px; height: 220px; max-width: 100%; }}
+    .btn {{ display: inline-block; padding: 12px 18px; border-radius: 12px; font-weight: 800; font-size: 14px; text-decoration: none; margin: 6px 8px 6px 0; background: #e2e8f0; color: #1e3a2b; }}
+    .btn.primary {{ background: #059669; color: #fff; }}
+    .btn.disabled {{ background: #cbd5e1; color: #475569; }}
+    .meta {{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 14px 0; font-size: 13px; }}
+    .meta div {{ background: #f8fafc; padding: 10px 12px; border-radius: 10px; border: 1px solid #e2e8f0; }}
+    pre {{ background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 12px; overflow-x: auto; font-size: 13px; }}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <h1>PhytoPharm Bridge — React Native &amp; Expo Android App</h1>
+      <p>Scan the QR code below with your Android phone to install the native APK directly, or launch live in Expo Go.</p>
+    </div>
+
+    <div class="card">
+      <div class="qr-grid">
+        <div class="qr-box">
+          {qr_svg}
+          <div style="margin-top:8px;font-size:12px;font-weight:700;color:#065f46;">Scan with Android Camera / Google Lens</div>
+        </div>
+        <div>
+          <h2 style="margin-top:0;">Option 1: Install Standalone Android APK</h2>
+          <p style="font-size:14px;color:#475569;">Built with <strong>React Native + Expo SDK 58</strong> and connected to your live Supabase database so accounts, profiles, prescriptions, and consultations sync with the website.</p>
+          <div class="meta">
+            <div><strong>Package:</strong><br/>com.phytopharm.mobile</div>
+            <div><strong>APK Size:</strong><br/>{size_mb}</div>
+            <div><strong>Build #:</strong><br/>{build_num} ({commit_sha})</div>
+            <div><strong>Built At:</strong><br/>{built_at}</div>
+          </div>
+          {download_btn}
+          <a class="btn" href="../">Open Web App</a>
+          <a class="btn" href="../qa-portal/">QA &amp; Security Portal</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0;">Option 2: Live Developer QR in Expo Go</h2>
+      <p style="font-size:14px;color:#475569;">Install <strong>Expo Go</strong> from Google Play Store on your Android device, then run on your computer and scan the terminal QR code:</p>
+      <pre>cd mobile
+npm install
+npx expo start --tunnel</pre>
+    </div>
+  </div>
+</body>
+</html>"""
+    (mobile_dir / "index.html").write_text(mobile_html, encoding="utf-8")
+
+
 def build_portal(site_root: Path, reports_root: Path):
     portal_dir = site_root / "qa-portal"
     portal_dir.mkdir(parents=True, exist_ok=True)
 
     # Copy available report directories into site_root so links work on GitHub Pages
-    for folder in ("Test Results", "Vulnerability Test Results", "reports"):
+    for folder in ("Test Results", "Vulnerability Test Results", "reports", "mobile-app"):
         src = reports_root / folder
         dst = site_root / folder
         if src.exists():
@@ -337,6 +442,7 @@ def build_portal(site_root: Path, reports_root: Path):
     })
 
     _write_secondary_html_reports(site_root, sec, k6)
+    _write_mobile_app_qr_page(site_root)
     master_excel = _generate_master_excel(site_root, sel, app, sec, k6)
 
     history_root = site_root / "reports" / "history"
@@ -385,6 +491,7 @@ def build_portal(site_root: Path, reports_root: Path):
       <p>Unified CI/CD Quality, Security, Load &amp; Mobile Automation Evidence • Updated {now}</p>
       <div class="nav-links">
         <a class="btn" href="../">Open Live Web App</a>
+        <a class="btn" href="../mobile-app/">Android Expo APK &amp; QR Code</a>
         {master_btn}
         <a class="btn" href="../Test%20Results/HTML/execution-report.html">Selenium Live Report</a>
         <a class="btn" href="../reports/latest/execution-report.html">Appium Android Report</a>
