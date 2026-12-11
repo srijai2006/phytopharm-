@@ -25,6 +25,48 @@ type Props = {
   colors: ThemeColors;
 };
 
+function inferMedicationFromLabel(label: string) {
+  const q = label.toLowerCase();
+  if (q.includes('metformin')) {
+    return {
+      allopathy: 'Metformin (500mg)',
+      dosage: '2x Daily',
+      disease: 'Type 2 Diabetes',
+      siddha: 'Sirukurinjan',
+      plant: 'Gymnema sylvestre',
+      confidence: 97,
+    };
+  }
+  if (q.includes('paracetamol') || q.includes('dolo')) {
+    return {
+      allopathy: 'Paracetamol (650mg)',
+      dosage: 'SOS',
+      disease: 'Viral Fever',
+      siddha: 'Nilavembu',
+      plant: 'Andrographis paniculata',
+      confidence: 96,
+    };
+  }
+  if (q.includes('aspirin')) {
+    return {
+      allopathy: 'Aspirin (75mg)',
+      dosage: '1x Daily',
+      disease: 'Vascular Pain',
+      siddha: 'Vellai Karisalanganni',
+      plant: 'Eclipta prostrata',
+      confidence: 95,
+    };
+  }
+  return {
+    allopathy: 'Amlodipine (5mg)',
+    dosage: '1 tablet daily',
+    disease: 'Hypertension',
+    siddha: 'Marudham Pattai',
+    plant: 'Terminalia arjuna',
+    confidence: 96,
+  };
+}
+
 export function ScannerScreen({ user, colors }: Props) {
   const [scanning, setScanning] = useState(false);
   const [previewUri, setPreviewUri] = useState<string | null>(null);
@@ -56,16 +98,7 @@ export function ScannerScreen({ user, colors }: Props) {
         time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
         source: sourceLabel,
         imageUri: uri,
-        medicines: [
-          {
-            allopathy: 'Amlodipine (5mg)',
-            dosage: '1 tablet daily',
-            disease: 'Hypertension',
-            siddha: 'Marudham Pattai',
-            plant: 'Terminalia arjuna',
-            confidence: 96,
-          },
-        ],
+        medicines: [inferMedicationFromLabel(sourceLabel)],
       });
     }, 800);
   };
@@ -73,12 +106,12 @@ export function ScannerScreen({ user, colors }: Props) {
   const handleCamera = async () => {
     const perm = await ImagePicker.requestCameraPermissionsAsync();
     if (!perm.granted) {
-      Alert.alert('Camera Permission', 'Please allow camera permission in settings to capture prescriptions.');
+      Alert.alert('Camera Permission', 'Please allow camera access in settings to capture prescriptions.');
       return;
     }
     const res = await ImagePicker.launchCameraAsync({ quality: 0.7 });
     if (!res.canceled && res.assets?.[0]?.uri) {
-      runAnalysis('Mobile Camera Capture', res.assets[0].uri);
+      runAnalysis('Live Camera Scan', res.assets[0].uri);
     }
   };
 
@@ -110,37 +143,54 @@ export function ScannerScreen({ user, colors }: Props) {
 
   return (
     <ScrollView style={{ flex: 1, backgroundColor: colors.bg }} contentContainerStyle={styles.content}>
-      <Text style={[styles.heading, { color: colors.text }]}>AI Prescription Scanner</Text>
+      <Text style={[styles.heading, { color: colors.text }]}>
+        AI Prescription <Text style={{ color: colors.primary }}>Scanner</Text>
+      </Text>
       <Text style={[styles.sub, { color: colors.muted }]}>
-        Capture with camera or upload a photo to extract Siddha botanical alternatives.
+        Camera scanning, prescription upload, and persistent medical history.
       </Text>
 
-      <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
+      <TextInput
+        style={[styles.input, { backgroundColor: colors.card, borderColor: colors.border, color: colors.text }]}
+        placeholder="Search scans..."
+        placeholderTextColor={colors.muted}
+        value={searchQuery}
+        onChangeText={setSearchQuery}
+      />
+
+      <View style={[styles.dropCard, { backgroundColor: colors.card, borderColor: colors.border }]}>
         <View style={styles.btnGrid}>
           <TouchableOpacity
-            style={[styles.actionTile, { backgroundColor: colors.primary }]}
-            onPress={handleCamera}
-          >
-            <Ionicons name="camera" size={24} color="#FFFFFF" />
-            <Text style={styles.tileWhiteText}>CAMERA</Text>
-          </TouchableOpacity>
-
-          <TouchableOpacity
             style={[styles.actionTile, { backgroundColor: colors.inputBg, borderColor: colors.border, borderWidth: 1 }]}
-            onPress={handleUpload}
+            onPress={() => void handleUpload()}
           >
-            <Ionicons name="cloud-upload" size={24} color={colors.text} />
+            <Ionicons name="cloud-upload-outline" size={24} color={colors.text} />
             <Text style={[styles.tileDarkText, { color: colors.text }]}>UPLOAD</Text>
           </TouchableOpacity>
 
           <TouchableOpacity
-            style={[styles.actionTile, { backgroundColor: '#2563EB' }]}
-            onPress={() => runAnalysis('Sample Rx Scan')}
+            style={[styles.actionTile, { backgroundColor: colors.primary }]}
+            onPress={() => void handleCamera()}
           >
-            <Ionicons name="sparkles" size={24} color="#FFFFFF" />
+            <Ionicons name="camera-outline" size={24} color="#FFFFFF" />
+            <Text style={styles.tileWhiteText}>CAMERA</Text>
+          </TouchableOpacity>
+
+          <TouchableOpacity
+            style={[styles.actionTile, { backgroundColor: '#2563EB' }]}
+            onPress={() => runAnalysis('Sample Metformin Rx')}
+          >
+            <Ionicons name="phone-portrait-outline" size={24} color="#FFFFFF" />
             <Text style={styles.tileWhiteText}>SAMPLE</Text>
           </TouchableOpacity>
         </View>
+
+        <Text style={{ fontWeight: '800', color: colors.text, marginTop: 14, fontSize: 15 }}>
+          Scan Prescription
+        </Text>
+        <Text style={{ color: colors.muted, fontSize: 12, textAlign: 'center', marginTop: 4 }}>
+          Point your camera or upload a photo to find Siddha alternatives.
+        </Text>
 
         {previewUri && (
           <Image source={{ uri: previewUri }} style={styles.previewImg} resizeMode="cover" />
@@ -149,67 +199,79 @@ export function ScannerScreen({ user, colors }: Props) {
         {scanning && (
           <View style={styles.scanningBox}>
             <ActivityIndicator size="large" color={colors.primary} />
-            <Text style={[styles.scanText, { color: colors.text }]}>AI Analysis in Progress...</Text>
+            <Text style={[styles.scanText, { color: colors.text }]}>AI Analysis in Progress</Text>
           </View>
         )}
       </View>
 
-      {result && (
-        <View style={[styles.card, { backgroundColor: colors.primarySoft, borderColor: colors.primary }]}>
-          <Text style={[styles.tinyLabel, { color: colors.primaryDark }]}>
-            {`${result.id} • ${result.source} • ${result.date}`}
-          </Text>
+      {result && !scanning && (
+        <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
+          <View style={styles.resHead}>
+            <Text style={[styles.sectionTitle, { color: colors.text, marginBottom: 0 }]}>Scan Results</Text>
+            <TouchableOpacity
+              style={[
+                styles.savePill,
+                { backgroundColor: savedFlag ? colors.safeSoft : colors.darkSurface },
+              ]}
+              onPress={() => void handleSaveScan()}
+              disabled={savedFlag}
+            >
+              <Text style={{ fontSize: 12, fontWeight: '800', color: savedFlag ? colors.primary : '#FFFFFF' }}>
+                {savedFlag ? 'Saved' : 'Save Analysis'}
+              </Text>
+            </TouchableOpacity>
+          </View>
+
           {result.medicines.map((m, idx) => (
-            <View key={idx} style={{ marginTop: 8 }}>
-              <Text style={[styles.medTitle, { color: colors.text }]}>{`${m.allopathy} (${m.dosage})`}</Text>
-              <Text style={{ color: colors.primaryDark, fontWeight: '800', marginTop: 4 }}>
-                {`Siddha Match: ${m.siddha} (${m.plant})`}
-              </Text>
-              <Text style={{ color: colors.muted, fontSize: 12, marginTop: 2 }}>
-                {`Condition: ${m.disease} • Confidence: ${m.confidence}%`}
-              </Text>
+            <View key={idx} style={[styles.splitCard, { borderColor: colors.border }]}>
+              <View style={styles.splitTop}>
+                <Text style={{ fontSize: 10, fontWeight: '800', color: colors.danger, textTransform: 'uppercase' }}>
+                  Detected Drug
+                </Text>
+                <Text style={{ fontSize: 18, fontWeight: '900', color: colors.text, marginTop: 2 }}>{m.allopathy}</Text>
+                <Text style={{ fontSize: 12, color: colors.muted, marginTop: 2 }}>Condition: {m.disease}</Text>
+              </View>
+              <View style={[styles.splitBottom, { backgroundColor: colors.primarySoft }]}>
+                <Text style={{ fontSize: 10, fontWeight: '800', color: colors.primaryDark, textTransform: 'uppercase' }}>
+                  Siddha Alternative
+                </Text>
+                <Text style={{ fontSize: 18, fontWeight: '900', color: colors.primaryDark, marginTop: 2 }}>{m.siddha}</Text>
+                <Text style={{ fontSize: 12, fontStyle: 'italic', color: colors.muted, marginTop: 2 }}>{m.plant}</Text>
+              </View>
             </View>
           ))}
-          <TouchableOpacity
-            style={[styles.saveBtn, { backgroundColor: savedFlag ? '#065F46' : colors.primary }]}
-            onPress={handleSaveScan}
-            disabled={savedFlag}
-          >
-            <Ionicons name={savedFlag ? 'checkmark-circle' : 'bookmark'} size={18} color="#FFFFFF" />
-            <Text style={styles.tileWhiteText}>
-              {savedFlag ? 'Saved to Cloud History' : 'Save Scan to History'}
-            </Text>
-          </TouchableOpacity>
         </View>
       )}
 
       <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
-        <Text style={[styles.sectionTitle, { color: colors.text }]}>{`Scan History (${filtered.length})`}</Text>
-        <TextInput
-          style={[
-            styles.input,
-            { backgroundColor: colors.inputBg, borderColor: colors.border, color: colors.text },
-          ]}
-          placeholder="Search scans by ID or medicine..."
-          placeholderTextColor={colors.muted}
-          value={searchQuery}
-          onChangeText={setSearchQuery}
-        />
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 12 }}>
+          <Ionicons name="time-outline" size={18} color={colors.primary} />
+          <Text style={[styles.sectionTitle, { color: colors.text, marginBottom: 0 }]}>
+            {`Recent Vault (${filtered.length})`}
+          </Text>
+        </View>
         {filtered.length === 0 ? (
-          <Text style={{ color: colors.muted, fontSize: 13 }}>No scan history recorded yet.</Text>
+          <Text style={{ color: colors.muted, fontSize: 12, textAlign: 'center', paddingVertical: 14 }}>
+            No scans saved yet
+          </Text>
         ) : (
           filtered.map((item) => (
-            <View key={item.id} style={[styles.historyRow, { borderColor: colors.border }]}>
-              <Text style={{ color: colors.primaryDark, fontSize: 12, fontWeight: '800' }}>
-                {`${item.id} • ${item.date} ${item.time}`}
+            <TouchableOpacity
+              key={item.id}
+              style={[styles.vaultItem, { borderColor: colors.border, backgroundColor: colors.inputBg }]}
+              onPress={() => {
+                setResult(item);
+                setSavedFlag(true);
+              }}
+            >
+              <Text style={{ color: colors.primary, fontSize: 10, fontWeight: '900' }}>{item.id}</Text>
+              <Text style={{ color: colors.text, fontWeight: '800', fontSize: 14, marginTop: 2 }}>
+                {item.medicines[0]?.allopathy || item.source}
               </Text>
-              <Text style={{ color: colors.text, fontWeight: '700', marginTop: 2 }}>{item.source}</Text>
-              {item.medicines.map((m, idx) => (
-                <Text key={idx} style={{ color: colors.muted, fontSize: 12, marginTop: 2 }}>
-                  {`${m.allopathy} -> ${m.siddha}`}
-                </Text>
-              ))}
-            </View>
+              <Text style={{ color: colors.muted, fontSize: 11, marginTop: 2 }}>
+                {`${item.source} • Tap to view full results`}
+              </Text>
+            </TouchableOpacity>
           ))
         )}
       </View>
@@ -219,35 +281,30 @@ export function ScannerScreen({ user, colors }: Props) {
 
 const styles = StyleSheet.create({
   content: { padding: 16, paddingBottom: 32 },
-  heading: { fontSize: 24, fontWeight: '900' },
-  sub: { fontSize: 13, marginTop: 4, marginBottom: 14 },
-  card: { borderRadius: 18, padding: 16, borderWidth: 1, marginBottom: 14 },
-  btnGrid: { flexDirection: 'row', gap: 10 },
-  actionTile: {
-    flex: 1,
-    paddingVertical: 18,
-    borderRadius: 14,
+  heading: { fontSize: 25, fontWeight: '900' },
+  sub: { fontSize: 13, marginTop: 4, marginBottom: 12 },
+  input: { borderRadius: 14, borderWidth: 1, paddingHorizontal: 14, paddingVertical: 11, marginBottom: 14, fontSize: 14 },
+  dropCard: {
+    borderRadius: 24,
+    padding: 20,
+    borderWidth: 2,
+    borderStyle: 'dashed',
     alignItems: 'center',
-    justifyContent: 'center',
-    gap: 6,
+    marginBottom: 14,
   },
-  tileWhiteText: { color: '#FFFFFF', fontWeight: '800', fontSize: 12 },
-  tileDarkText: { fontWeight: '800', fontSize: 12 },
-  previewImg: { width: '100%', height: 180, borderRadius: 12, marginTop: 14 },
-  scanningBox: { alignItems: 'center', paddingVertical: 18 },
+  btnGrid: { flexDirection: 'row', gap: 10, width: '100%' },
+  actionTile: { flex: 1, paddingVertical: 18, borderRadius: 18, alignItems: 'center', justifyContent: 'center', gap: 6 },
+  tileWhiteText: { color: '#FFFFFF', fontWeight: '800', fontSize: 11 },
+  tileDarkText: { fontWeight: '800', fontSize: 11 },
+  previewImg: { width: '100%', height: 180, borderRadius: 14, marginTop: 14 },
+  scanningBox: { alignItems: 'center', paddingVertical: 16 },
   scanText: { marginTop: 8, fontWeight: '800', fontSize: 14 },
-  tinyLabel: { fontSize: 11, fontWeight: '800' },
-  medTitle: { fontSize: 17, fontWeight: '900' },
-  saveBtn: {
-    marginTop: 14,
-    borderRadius: 12,
-    paddingVertical: 12,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 8,
-  },
-  sectionTitle: { fontSize: 16, fontWeight: '800', marginBottom: 10 },
-  input: { borderRadius: 12, borderWidth: 1, paddingHorizontal: 14, paddingVertical: 10, marginBottom: 10 },
-  historyRow: { paddingVertical: 10, borderTopWidth: 1 },
+  card: { borderRadius: 24, padding: 18, borderWidth: 1, marginBottom: 14 },
+  resHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 },
+  savePill: { paddingHorizontal: 14, paddingVertical: 8, borderRadius: 12 },
+  splitCard: { borderRadius: 18, borderWidth: 1, overflow: 'hidden', marginBottom: 8 },
+  splitTop: { padding: 14 },
+  splitBottom: { padding: 14 },
+  sectionTitle: { fontSize: 17, fontWeight: '900', marginBottom: 10 },
+  vaultItem: { padding: 14, borderRadius: 16, borderWidth: 1, marginBottom: 8 },
 });

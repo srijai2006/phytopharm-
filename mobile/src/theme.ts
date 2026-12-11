@@ -16,42 +16,45 @@ export type ThemeColors = {
   warningSoft: string;
   safe: string;
   safeSoft: string;
+  darkSurface: string;
 };
 
 export const LIGHT_COLORS: ThemeColors = {
-  primary: '#059669',
-  primaryDark: '#065F46',
-  primarySoft: '#ECFDF5',
-  bg: '#F8FAFC',
+  primary: '#1E7D5A',     // mint-600
+  primaryDark: '#134232', // mint-900
+  primarySoft: '#EFFAF5', // mint-50
+  bg: '#F4F7F4',          // sage-50
   card: '#FFFFFF',
-  text: '#0F172A',
-  muted: '#475569',
-  border: '#E2E8F0',
-  inputBg: '#F1F5F9',
+  text: '#263826',        // sage-900
+  muted: '#558055',       // sage-500
+  border: '#C7D9C7',      // sage-200
+  inputBg: '#F4F7F4',     // sage-50
   danger: '#DC2626',
   dangerSoft: '#FEF2F2',
   warning: '#D97706',
   warningSoft: '#FFFBEB',
-  safe: '#059669',
-  safeSoft: '#ECFDF5',
+  safe: '#19644A',        // mint-700
+  safeSoft: '#D8F4E6',    // mint-100
+  darkSurface: '#0F172A', // slate-900
 };
 
 export const DARK_COLORS: ThemeColors = {
-  primary: '#10B981',
-  primaryDark: '#34D399',
-  primarySoft: '#064E3B',
-  bg: '#0B1120',
-  card: '#111827',
-  text: '#F8FAFC',
-  muted: '#94A3B8',
-  border: '#1E293B',
-  inputBg: '#1E293B',
+  primary: '#2C9C72',     // mint-500
+  primaryDark: '#81D4B2', // mint-300
+  primarySoft: '#16503C', // mint-800
+  bg: '#0F1C14',          // globals.css .dark --background
+  card: '#142319',        // globals.css .glass-dark
+  text: '#E3EBE3',        // globals.css .dark --foreground
+  muted: '#A0BFA0',       // sage-300
+  border: '#2D432D',      // sage-800
+  inputBg: '#1E3326',
   danger: '#F87171',
   dangerSoft: '#450A0A',
   warning: '#FBBF24',
   warningSoft: '#451A03',
-  safe: '#34D399',
-  safeSoft: '#064E3B',
+  safe: '#4DB98F',
+  safeSoft: '#134232',
+  darkSurface: '#09110C',
 };
 
 export const COLORS = LIGHT_COLORS;
@@ -63,28 +66,28 @@ export function getThemeColors(darkMode: boolean): ThemeColors {
 export const sharedStyles = StyleSheet.create({
   card: {
     backgroundColor: COLORS.card,
-    borderRadius: 18,
-    padding: 16,
+    borderRadius: 24,
+    padding: 18,
     borderWidth: 1,
     borderColor: COLORS.border,
     marginBottom: 14,
-    shadowColor: '#0F172A',
-    shadowOpacity: 0.04,
-    shadowRadius: 8,
-    shadowOffset: { width: 0, height: 2 },
+    shadowColor: '#2D432D',
+    shadowOpacity: 0.06,
+    shadowRadius: 12,
+    shadowOffset: { width: 0, height: 4 },
     elevation: 2,
   },
   label: {
-    fontSize: 12,
-    fontWeight: '700',
+    fontSize: 11,
+    fontWeight: '800',
     color: COLORS.muted,
     textTransform: 'uppercase',
-    letterSpacing: 0.6,
+    letterSpacing: 0.8,
     marginBottom: 6,
   },
   input: {
-    backgroundColor: '#F1F5F9',
-    borderRadius: 12,
+    backgroundColor: COLORS.inputBg,
+    borderRadius: 14,
     borderWidth: 1,
     borderColor: COLORS.border,
     paddingHorizontal: 14,
@@ -95,7 +98,7 @@ export const sharedStyles = StyleSheet.create({
   },
   primaryBtn: {
     backgroundColor: COLORS.primary,
-    borderRadius: 14,
+    borderRadius: 16,
     paddingVertical: 14,
     paddingHorizontal: 18,
     alignItems: 'center',
@@ -107,18 +110,5 @@ export const sharedStyles = StyleSheet.create({
     color: '#FFFFFF',
     fontSize: 15,
     fontWeight: '800',
-  },
-  chip: {
-    paddingHorizontal: 12,
-    paddingVertical: 7,
-    borderRadius: 999,
-    backgroundColor: COLORS.primarySoft,
-    marginRight: 8,
-    marginBottom: 8,
-  },
-  chipText: {
-    fontSize: 12,
-    fontWeight: '700',
-    color: COLORS.primaryDark,
   },
 });

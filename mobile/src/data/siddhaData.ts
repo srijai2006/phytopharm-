@@ -97,6 +97,27 @@ export const MEDICINE_DATABASE: Record<string, ConverterEntry> = {
       'Natural bronchodilator and expectorant that relaxes airway smooth muscle and clears mucus.',
     constituents: 'Vasicine, Vasicinone',
   },
+  ibuprofen: {
+    herb: 'Turmeric / Manjal',
+    scientific: 'Curcuma longa',
+    action:
+      'Downregulates inflammatory cytokines and COX pathways with low gastric irritation.',
+    constituents: 'Curcumin, Demethoxycurcumin',
+  },
+  diclofenac: {
+    herb: 'Turmeric / Manjal',
+    scientific: 'Curcuma longa',
+    action:
+      'Anti-inflammatory analgesic phytocomplex supporting joint comfort and tissue recovery.',
+    constituents: 'Curcumin, Turmerone',
+  },
+  ondansetron: {
+    herb: 'Inji (Ginger)',
+    scientific: 'Zingiber officinale',
+    action:
+      'Modulates 5-HT3 gastric receptors and settles nausea and digestive motility naturally.',
+    constituents: 'Gingerol, Shogaol',
+  },
 };
 
 export const HERB_DATABASE: HerbEntry[] = [
@@ -248,6 +269,22 @@ export const INTERACTION_DATABASE: Record<string, DrugComparisonEntry> = {
       },
     },
   },
+  paracetamol: {
+    compound: 'Acetaminophen',
+    action: 'Central COX Inhibition',
+    target: 'Hypothalamic Thermoregulation',
+    sideEffect: 'Hepatic Strain (High Dose)',
+    herbMatch: {
+      nilavembu: {
+        bioactive: 'Andrographolide',
+        herbAction: 'Antipyretic & Antiviral',
+        herbTarget: 'NF-kB / Cytokines',
+        herbSide: 'Bitter Aftertaste',
+        verdict: 'SAFE: SUPPORTIVE (Fever recovery)',
+        severity: 'safe',
+      },
+    },
+  },
 };
 
 export const DISEASE_PROTOCOLS: Record<string, DiseaseProtocol> = {
@@ -299,6 +336,29 @@ export const DISEASE_PROTOCOLS: Record<string, DiseaseProtocol> = {
       { time: '01:30 PM', meal: 'Lunch', item: 'Rice & Goat Soup', benefit: 'Respiratory strength' },
       { time: '07:30 PM', meal: 'Dinner', item: 'Cumin Porridge', benefit: 'Mucus prevention' },
       { time: '09:30 PM', meal: 'Bedtime', item: 'Dry Ginger Jaggery', benefit: 'Throat soothing' },
+    ],
+  },
+  fever: {
+    key: 'fever',
+    label: 'Viral Fever (Suram)',
+    herbs: [
+      { name: 'Nilavembu', scientific: 'Andrographis paniculata', action: 'Potent antipyretic & immune modulator.' },
+      { name: 'Thulasi', scientific: 'Ocimum tenuiflorum', action: 'Clears fever & upper respiratory load.' },
+    ],
+    recommend: [
+      { category: 'Vegetarian', item: 'Milagu Rasam & Steamed Rice', timing: 'Lunch', suitability: 'Easy digestion' },
+      { category: 'Fluids', item: 'Nilavembu Kudineer & Warm Water', timing: 'Morning / Evening', suitability: 'All' },
+    ],
+    restrict: [
+      { category: 'Dairy', item: 'Chilled Curd / Ice Water', reason: 'Worsens chills & phlegm', who: 'All' },
+      { category: 'Processed', item: 'Heavy Fried Snacks', reason: 'Slows metabolic recovery', who: 'All' },
+    ],
+    schedule: [
+      { time: '06:30 AM', meal: 'Early Morning', item: 'Nilavembu Decoction', benefit: 'Temperature regulation' },
+      { time: '08:30 AM', meal: 'Breakfast', item: 'Soft Rice Kanji', benefit: 'Hydration & gentle fuel' },
+      { time: '01:00 PM', meal: 'Lunch', item: 'Pepper Rasam Rice', benefit: 'Clear sinuses' },
+      { time: '07:00 PM', meal: 'Dinner', item: 'Warm Idli', benefit: 'Light recovery meal' },
+      { time: '09:00 PM', meal: 'Bedtime', item: 'Tulsi Ginger Infusion', benefit: 'Restorative sleep' },
     ],
   },
 };

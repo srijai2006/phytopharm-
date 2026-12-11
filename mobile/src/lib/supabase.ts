@@ -28,6 +28,20 @@ export function getApiBaseUrl(): string {
   return apiBaseUrl;
 }
 
+export async function fetchWithTimeout(
+  url: string,
+  options: RequestInit = {},
+  timeoutMs = 2200
+): Promise<Response> {
+  const controller = new AbortController();
+  const id = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetch(url, { ...options, signal: controller.signal });
+  } finally {
+    clearTimeout(id);
+  }
+}
+
 export type SessionUser = {
   id: string;
   email: string;
@@ -348,10 +362,10 @@ export async function sendSmsReminder(
   username: string
 ): Promise<string> {
   if (!apiBaseUrl) {
-    return 'Saved reminder locally (API offline)';
+    return 'Saved reminder locally (Static portal mode)';
   }
   try {
-    const response = await fetch(`${apiBaseUrl}/api/v1/notifications/send`, {
+    const response = await fetchWithTimeout(`${apiBaseUrl}/api/v1/notifications/send`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -364,21 +378,49 @@ export async function sendSmsReminder(
     const result = await response.json();
     return result.status === 'dispatched'
       ? `SMS DISPATCHED: Delivering to ${phone}`
-      : `SMS status: ${result.message || 'Queued locally'}`;
+      : `SMS ERROR: ${result.message || 'Unknown Error'}`;
   } catch {
-    return 'Saved reminder locally (Backend unreachable from device)';
+    return 'Saved reminder locally (API offline)';
   }
 }
 
 export async function searchHerbsApi(token: string): Promise<string | null> {
   if (!apiBaseUrl || token.length < 2) return null;
   try {
-    const resp = await fetch(`${apiBaseUrl}/api/v1/herbs/search?q=${encodeURIComponent(token)}`);
+    const resp = await fetchWithTimeout(`${apiBaseUrl}/api/v1/herbs/search?q=${encodeURIComponent(token)}`);
     if (!resp.ok) return null;
     const data = await resp.json();
     if (Array.isArray(data.items) && data.items.length > 0) {
       const top = data.items[0];
       return `Live PhytoPharm Database Match: ${top.common_name} (${top.plant_name}, Siddha: ${top.siddha_name}) — Phytochemicals: ${(top.phytochemicals || []).join(', ')}.`;
+    }
+  } catch {
+    // Offline fallback
+  }
+  return null;
+}
+
+export async function analyzeDrugApi(drugQuery: string): Promise<{
+  herb: string;
+  scientific: string;
+  action: string;
+  constituents: string;
+} | null> {
+  if (!apiBaseUrl) return null;
+  try {
+    const resp = await fetchWithTimeout(
+      `${apiBaseUrl}/api/v1/intelligence/analyze-drug/${encodeURIComponent(drugQuery)}`
+    );
+    if (!resp.ok) return null;
+    const apiData = await resp.json();
+    if (Array.isArray(apiData.siddha_alternatives) && apiData.siddha_alternatives.length > 0) {
+      const alt = apiData.siddha_alternatives[0];
+      return {
+        herb: `${alt.siddha_name} (${alt.common_name})`,
+        scientific: alt.plant_name,
+        action: `Therapeutic uses: ${(alt.therapeutic_uses || []).join(', ')}.`,
+        constituents: (alt.phytochemicals || []).join(', '),
+      };
     }
   } catch {
     // Offline fallback
@@ -581,8 +623,22 @@ export async function bookConsultation(
       .select()
       .single();
     if (data) {
+      const current = await loadConsultations(user);
+      await AsyncStorage.setItem(KEYS.CONSULT, JSON.stringify(current));
       return data as ConsultationRecord;
     }
   }
+  const current = await loadConsultations(user);
+  await AsyncStorage.setItem(KEYS.CONSULT, JSON.stringify([localRecord, ...current]));
   return localRecord;
+}
+
+export async function cancelConsultation(user: SessionUser, id: string): Promise<void> {
+  const current = await loadConsultations(user);
+  const next = current.filter((c) => c.id !== id);
+  await AsyncStorage.setItem(KEYS.CONSULT, JSON.stringify(next));
+  const supabase = getSupabaseClient();
+  if (supabase && user.provider === 'supabase') {
+    await supabase.from('consultations').delete().eq('auth_user_id', user.id).eq('id', id);
+  }
 }

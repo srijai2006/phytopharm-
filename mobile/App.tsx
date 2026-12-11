@@ -3,24 +3,23 @@ import { ActivityIndicator, StyleSheet, Text, TouchableOpacity, View } from 'rea
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
-import { loadProfile, restoreSession, SessionUser } from './src/lib/supabase';
+import { AppRoute, DESKTOP_NAVIGATION, DrawerMenu } from './src/components/DrawerMenu';
+import { loadProfile, restoreSession, SessionUser, signOutUser } from './src/lib/supabase';
 import { AuthScreen } from './src/screens/AuthScreen';
 import { BridgeTab, BridgeToolsScreen } from './src/screens/BridgeToolsScreen';
-import { AppRoute, DashboardHomeScreen } from './src/screens/DashboardHomeScreen';
+import { DashboardHomeScreen } from './src/screens/DashboardHomeScreen';
 import { HerbsExplorerScreen, HerbsTab } from './src/screens/HerbsExplorerScreen';
 import { ProfileScreen } from './src/screens/ProfileScreen';
 import { CareTab, RecordsScreen } from './src/screens/RecordsScreen';
 import { ScannerScreen } from './src/screens/ScannerScreen';
 import { getThemeColors } from './src/theme';
 
-type BottomTab = 'home' | 'bridge' | 'scanner' | 'herbs' | 'care';
-
-const BOTTOM_TABS: { key: BottomTab; label: string; icon: keyof typeof Ionicons.glyphMap }[] = [
-  { key: 'home', label: 'Home', icon: 'grid' },
-  { key: 'bridge', label: 'Bridge', icon: 'swap-horizontal' },
-  { key: 'scanner', label: 'Scan', icon: 'camera' },
-  { key: 'herbs', label: 'Herbs & AI', icon: 'leaf' },
-  { key: 'care', label: 'Care', icon: 'medkit' },
+const MOBILE_QUICK_TABS: { route: AppRoute; label: string; icon: keyof typeof Ionicons.glyphMap }[] = [
+  { route: 'home', label: 'Home', icon: 'grid-outline' },
+  { route: 'converter', label: 'Convert', icon: 'search-outline' },
+  { route: 'scanner', label: 'Scan', icon: 'scan-outline' },
+  { route: 'database', label: 'Herbs', icon: 'leaf-outline' },
+  { route: 'profile', label: 'Profile', icon: 'person-outline' },
 ];
 
 export default function App() {
@@ -28,6 +27,7 @@ export default function App() {
   const [user, setUser] = useState<SessionUser | null>(null);
   const [darkMode, setDarkMode] = useState(false);
   const [route, setRoute] = useState<AppRoute>('home');
+  const [drawerOpen, setDrawerOpen] = useState(false);
 
   const colors = getThemeColors(darkMode);
 
@@ -55,20 +55,12 @@ export default function App() {
     );
   }
 
-  const activeBottomTab: BottomTab | null =
-    route === 'home'
-      ? 'home'
-      : route === 'converter' || route === 'interactions' || route === 'disease' || route === 'comparison'
-      ? 'bridge'
-      : route === 'scanner'
-      ? 'scanner'
-      : route === 'database' || route === 'assistant' || route === 'research'
-      ? 'herbs'
-      : route === 'prescriptions' || route === 'consult' || route === 'specialists'
-      ? 'care'
-      : null;
+  const activeTitle = DESKTOP_NAVIGATION.find((n) => n.route === route)?.title || 'Dashboard';
+  const avatarInitial = (user?.username?.[0] || 'U').toUpperCase();
 
-  const bridgeSubTab: BridgeTab =
+  const isBridgeRoute =
+    route === 'converter' || route === 'interactions' || route === 'disease' || route === 'comparison';
+  const bridgeTab: BridgeTab =
     route === 'interactions'
       ? 'interactions'
       : route === 'disease'
@@ -77,18 +69,18 @@ export default function App() {
       ? 'comparison'
       : 'converter';
 
-  const herbsSubTab: HerbsTab =
+  const isHerbsRoute = route === 'database' || route === 'assistant' || route === 'research';
+  const herbsTab: HerbsTab =
     route === 'assistant' ? 'assistant' : route === 'research' ? 'research' : 'herbs';
 
-  const careSubTab: CareTab =
+  const isCareRoute = route === 'prescriptions' || route === 'consult' || route === 'specialists';
+  const careTab: CareTab =
     route === 'consult' ? 'consults' : route === 'specialists' ? 'specialists' : 'rx';
 
-  const handleBottomTab = (key: BottomTab) => {
-    if (key === 'home') setRoute('home');
-    else if (key === 'bridge') setRoute('converter');
-    else if (key === 'scanner') setRoute('scanner');
-    else if (key === 'herbs') setRoute('database');
-    else if (key === 'care') setRoute('prescriptions');
+  const handleLogout = async () => {
+    await signOutUser();
+    setDarkMode(false);
+    setUser(null);
   };
 
   return (
@@ -106,17 +98,31 @@ export default function App() {
           />
         ) : (
           <View style={styles.main}>
+            {/* Desktop Header Bar */}
             <View style={[styles.topBar, { backgroundColor: colors.card, borderColor: colors.border }]}>
-              <TouchableOpacity style={styles.brandRow} onPress={() => setRoute('home')}>
-                <Ionicons name="leaf" size={20} color={colors.primary} />
-                <Text style={[styles.brandTitle, { color: colors.text }]}>PhytoPharm</Text>
-              </TouchableOpacity>
+              <View style={styles.leftHeader}>
+                <TouchableOpacity
+                  style={[styles.menuBtn, { backgroundColor: colors.inputBg }]}
+                  onPress={() => setDrawerOpen(true)}
+                >
+                  <Ionicons name="menu" size={20} color={colors.text} />
+                </TouchableOpacity>
+                <Text style={[styles.headerTitle, { color: colors.text }]} numberOfLines={1}>
+                  {activeTitle}
+                </Text>
+              </View>
+
               <TouchableOpacity
                 onPress={() => setRoute('profile')}
-                style={[styles.userPill, { backgroundColor: colors.primarySoft }]}
+                style={[styles.accountPill, { backgroundColor: colors.inputBg, borderColor: colors.border }]}
               >
-                <Ionicons name="person-circle" size={16} color={colors.primaryDark} />
-                <Text style={[styles.userBadge, { color: colors.primaryDark }]}>{user.username}</Text>
+                <View style={{ alignItems: 'flex-end' }}>
+                  <Text style={[styles.accountLabel, { color: colors.text }]}>MY ACCOUNT</Text>
+                  <Text style={[styles.editLabel, { color: colors.primary }]}>EDIT PROFILE</Text>
+                </View>
+                <View style={[styles.avatarCircle, { backgroundColor: colors.primary }]}>
+                  <Text style={styles.avatarText}>{avatarInitial}</Text>
+                </View>
               </TouchableOpacity>
             </View>
 
@@ -124,15 +130,16 @@ export default function App() {
               {route === 'home' && (
                 <DashboardHomeScreen user={user} colors={colors} onNavigate={setRoute} />
               )}
-              {activeBottomTab === 'bridge' && (
-                <BridgeToolsScreen colors={colors} initialTab={bridgeSubTab} />
-              )}
+              {isBridgeRoute && <BridgeToolsScreen colors={colors} activeTab={bridgeTab} />}
               {route === 'scanner' && <ScannerScreen user={user} colors={colors} />}
-              {activeBottomTab === 'herbs' && (
-                <HerbsExplorerScreen colors={colors} initialTab={herbsSubTab} />
-              )}
-              {activeBottomTab === 'care' && (
-                <RecordsScreen user={user} colors={colors} initialTab={careSubTab} />
+              {isHerbsRoute && <HerbsExplorerScreen colors={colors} activeTab={herbsTab} />}
+              {isCareRoute && (
+                <RecordsScreen
+                  user={user}
+                  colors={colors}
+                  activeTab={careTab}
+                  onNavigate={setRoute}
+                />
               )}
               {route === 'profile' && (
                 <ProfileScreen
@@ -147,14 +154,15 @@ export default function App() {
               )}
             </View>
 
+            {/* Desktop mobileQuickTabs Bottom Bar */}
             <View style={[styles.tabBar, { backgroundColor: colors.card, borderColor: colors.border }]}>
-              {BOTTOM_TABS.map((item) => {
-                const active = activeBottomTab === item.key;
+              {MOBILE_QUICK_TABS.map((item) => {
+                const active = route === item.route;
                 return (
                   <TouchableOpacity
-                    key={item.key}
+                    key={item.route}
                     style={styles.tabItem}
-                    onPress={() => handleBottomTab(item.key)}
+                    onPress={() => setRoute(item.route)}
                   >
                     <Ionicons
                       name={item.icon}
@@ -173,6 +181,15 @@ export default function App() {
                 );
               })}
             </View>
+
+            <DrawerMenu
+              visible={drawerOpen}
+              activeRoute={route}
+              colors={colors}
+              onSelect={setRoute}
+              onClose={() => setDrawerOpen(false)}
+              onLogout={() => void handleLogout()}
+            />
           </View>
         )}
       </SafeAreaView>
@@ -189,21 +206,27 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    paddingHorizontal: 16,
+    paddingHorizontal: 14,
     paddingVertical: 10,
     borderBottomWidth: 1,
   },
-  brandRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  brandTitle: { fontSize: 17, fontWeight: '900' },
-  userPill: {
+  leftHeader: { flexDirection: 'row', alignItems: 'center', gap: 10, flex: 1, marginRight: 8 },
+  menuBtn: { padding: 8, borderRadius: 12 },
+  headerTitle: { fontSize: 17, fontWeight: '800', flex: 1 },
+  accountPill: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 5,
-    paddingHorizontal: 10,
-    paddingVertical: 5,
-    borderRadius: 999,
+    gap: 8,
+    paddingLeft: 10,
+    paddingRight: 5,
+    paddingVertical: 4,
+    borderRadius: 16,
+    borderWidth: 1,
   },
-  userBadge: { fontSize: 12, fontWeight: '800' },
+  accountLabel: { fontSize: 10, fontWeight: '900' },
+  editLabel: { fontSize: 9, fontWeight: '800' },
+  avatarCircle: { width: 32, height: 32, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
+  avatarText: { color: '#FFFFFF', fontWeight: '900', fontSize: 13 },
   content: { flex: 1 },
   tabBar: {
     flexDirection: 'row',

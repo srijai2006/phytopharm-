@@ -1,23 +1,9 @@
 import React from 'react';
 import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { AppRoute } from '../components/DrawerMenu';
 import { SessionUser } from '../lib/supabase';
 import { ThemeColors } from '../theme';
-
-export type AppRoute =
-  | 'home'
-  | 'converter'
-  | 'scanner'
-  | 'interactions'
-  | 'disease'
-  | 'database'
-  | 'assistant'
-  | 'comparison'
-  | 'prescriptions'
-  | 'consult'
-  | 'specialists'
-  | 'research'
-  | 'profile';
 
 type Props = {
   user: SessionUser;
@@ -25,78 +11,157 @@ type Props = {
   onNavigate: (route: AppRoute) => void;
 };
 
-const MODULES: {
+const CORE_MODULES: {
   route: AppRoute;
   title: string;
-  desc: string;
+  description: string;
   icon: keyof typeof Ionicons.glyphMap;
-  accent: string;
+  tint: string;
+  bgTint: string;
 }[] = [
-  { route: 'converter', title: 'Allopathy Converter', desc: 'Find Siddha alternatives for modern drugs.', icon: 'swap-horizontal', accent: '#059669' },
-  { route: 'scanner', title: 'Prescription Scanner', desc: 'Camera & photo scan with Supabase history.', icon: 'camera', accent: '#E11D48' },
-  { route: 'interactions', title: 'Interaction Checker', desc: 'Safety analysis for drug-herb protocols.', icon: 'shield-checkmark', accent: '#D97706' },
-  { route: 'disease', title: 'Disease Recommender', desc: 'Botanical mapping & Pathyam schedules.', icon: 'medkit', accent: '#0D9488' },
-  { route: 'database', title: 'Phyto Database', desc: 'Medicinal plants, compounds & diet charts.', icon: 'flask', accent: '#4F46E5' },
-  { route: 'assistant', title: 'AI Herbal Assistant', desc: 'Interactive Siddha botanical intelligence.', icon: 'chatbubbles', accent: '#0284C7' },
-  { route: 'comparison', title: 'Medicine Comparison', desc: 'Modern vs Siddha index & Pathyam care.', icon: 'analytics', accent: '#7C3AED' },
-  { route: 'prescriptions', title: 'Saved Prescriptions', desc: 'Manage, export & sync Rx records.', icon: 'document-text', accent: '#059669' },
-  { route: 'consult', title: 'Doctor Consultation', desc: 'Book Appointment, Chat or Video visits.', icon: 'calendar', accent: '#EA580C' },
-  { route: 'specialists', title: 'Siddha Specialists', desc: 'Verified BSMS practitioners directory.', icon: 'people', accent: '#0F766E' },
-  { route: 'research', title: 'Research Archive', desc: 'Phytochemical targets & herbal pathways.', icon: 'library', accent: '#334155' },
-  { route: 'profile', title: 'Account Profile', desc: 'Language (EN/TA), Dark Mode & SMS alerts.', icon: 'person', accent: '#2563EB' },
+  {
+    route: 'profile',
+    title: 'User Profile',
+    description: 'Manage clinical data and Siddha history.',
+    icon: 'person-outline',
+    tint: '#2563EB',
+    bgTint: '#EFF6FF',
+  },
+  {
+    route: 'converter',
+    title: 'Allopathy Converter',
+    description: 'Find natural alternatives for modern drugs.',
+    icon: 'medkit-outline',
+    tint: '#059669',
+    bgTint: '#ECFDF5',
+  },
+  {
+    route: 'scanner',
+    title: 'Prescription Scanner',
+    description: 'AI-powered botanical extraction from reports.',
+    icon: 'scan-outline',
+    tint: '#E11D48',
+    bgTint: '#FFF1F2',
+  },
+  {
+    route: 'interactions',
+    title: 'Interaction Checker',
+    description: 'Safety analysis for drug-herb protocols.',
+    icon: 'shield-checkmark-outline',
+    tint: '#D97706',
+    bgTint: '#FFFBEB',
+  },
+  {
+    route: 'disease',
+    title: 'Disease Recommender',
+    description: 'Botanical mapping for health conditions.',
+    icon: 'pulse-outline',
+    tint: '#059669',
+    bgTint: '#ECFDF5',
+  },
+  {
+    route: 'database',
+    title: 'Phyto Database',
+    description: 'Comprehensive medicinal plant archives.',
+    icon: 'server-outline',
+    tint: '#4F46E5',
+    bgTint: '#EEF2FF',
+  },
+];
+
+const MORE_LINKS: { route: AppRoute; label: string; icon: keyof typeof Ionicons.glyphMap }[] = [
+  { route: 'assistant', label: 'AI Assistant', icon: 'chatbubbles-outline' },
+  { route: 'consult', label: 'Doctor Consultation', icon: 'calendar-outline' },
+  { route: 'comparison', label: 'Medicine Comparison', icon: 'scale-outline' },
+  { route: 'prescriptions', label: 'Saved Prescriptions', icon: 'archive-outline' },
+  { route: 'specialists', label: 'Siddha Specialist', icon: 'people-outline' },
 ];
 
 export function DashboardHomeScreen({ user, colors, onNavigate }: Props) {
   return (
     <ScrollView style={{ flex: 1, backgroundColor: colors.bg }} contentContainerStyle={styles.content}>
-      <View style={styles.hero}>
+      {/* Desktop Welcome Banner */}
+      <View style={[styles.welcomeWrap, { borderColor: colors.border }]}>
         <Text style={[styles.hello, { color: colors.text }]}>
           Hello, <Text style={{ color: colors.primary }}>{user.username}</Text>
         </Text>
-        <Text style={[styles.sub, { color: colors.muted }]}>
-          Welcome back to the PhytoPharm Intelligence Portal.
+        <Text style={[styles.subtitle, { color: colors.muted }]}>
+          Welcome back to the{' '}
+          <Text style={{ color: colors.text, fontWeight: '900', textDecorationLine: 'underline' }}>
+            PhytoPharm Intelligence Portal.
+          </Text>
         </Text>
 
-        <View
-          style={[
-            styles.sessionCard,
-            { backgroundColor: colors.card, borderColor: colors.border },
-          ]}
-        >
-          <View style={[styles.iconCircle, { backgroundColor: colors.primarySoft }]}>
-            <Ionicons name="pulse" size={22} color={colors.primary} />
+        <View style={[styles.sessionCard, { backgroundColor: colors.card, borderColor: colors.border }]}>
+          <View style={[styles.sessionIcon, { backgroundColor: colors.primarySoft }]}>
+            <Ionicons name="time-outline" size={24} color={colors.primary} />
           </View>
           <View style={{ flex: 1 }}>
-            <Text style={[styles.tinyLabel, { color: colors.muted }]}>CURRENT SESSION</Text>
-            <Text style={[styles.sessionTitle, { color: colors.text }]}>
-              Live Analysis Active • {user.provider === 'supabase' ? 'Cloud Synced' : 'Local Mode'}
-            </Text>
+            <Text style={[styles.sessionLabel, { color: colors.muted }]}>CURRENT SESSION</Text>
+            <Text style={[styles.sessionStatus, { color: colors.text }]}>Live Analysis Active</Text>
           </View>
         </View>
       </View>
 
+      {/* Desktop 6-Module Grid */}
       <View style={styles.grid}>
-        {MODULES.map((m) => (
+        {CORE_MODULES.map((mod) => (
           <TouchableOpacity
-            key={m.route}
+            key={mod.route}
             activeOpacity={0.85}
-            onPress={() => onNavigate(m.route)}
-            style={[
-              styles.card,
-              { backgroundColor: colors.card, borderColor: colors.border },
-            ]}
+            onPress={() => onNavigate(mod.route)}
+            style={[styles.moduleCard, { backgroundColor: colors.card, borderColor: colors.border }]}
           >
-            <View style={[styles.modIcon, { backgroundColor: `${m.accent}18` }]}>
-              <Ionicons name={m.icon} size={22} color={m.accent} />
+            <View>
+              <View style={[styles.modIconBox, { backgroundColor: mod.bgTint }]}>
+                <Ionicons name={mod.icon} size={24} color={mod.tint} />
+              </View>
+              <Text style={[styles.modTitle, { color: colors.text }]}>{mod.title}</Text>
+              <Text style={[styles.modDesc, { color: colors.muted }]}>{mod.description}</Text>
             </View>
-            <Text style={[styles.modTitle, { color: colors.text }]}>{m.title}</Text>
-            <Text style={[styles.modDesc, { color: colors.muted }]} numberOfLines={2}>
-              {m.desc}
-            </Text>
             <View style={styles.openRow}>
-              <Text style={[styles.openText, { color: colors.primary }]}>Open</Text>
+              <Text style={[styles.openText, { color: colors.primary }]}>OPEN MODULE</Text>
               <Ionicons name="chevron-forward" size={14} color={colors.primary} />
             </View>
+          </TouchableOpacity>
+        ))}
+      </View>
+
+      {/* Desktop Bottom Insights Section */}
+      <View style={[styles.researchCard, { backgroundColor: colors.darkSurface }]}>
+        <View style={{ flex: 1 }}>
+          <Text style={styles.researchTitle}>Research Archive</Text>
+          <Text style={styles.researchDesc}>Global botanical intelligence and clinical datasets.</Text>
+          <TouchableOpacity style={styles.researchBtn} onPress={() => onNavigate('research')}>
+            <Text style={styles.researchBtnText}>Explore Insights</Text>
+          </TouchableOpacity>
+        </View>
+        <Ionicons name="trending-up" size={56} color="rgba(30,125,90,0.35)" />
+      </View>
+
+      <View style={[styles.vaultCard, { backgroundColor: colors.card, borderColor: colors.border }]}>
+        <View style={styles.vaultIcon}>
+          <Ionicons name="shield-checkmark" size={28} color="#F59E0B" />
+        </View>
+        <View style={{ flex: 1 }}>
+          <Text style={[styles.vaultTitle, { color: colors.text }]}>Clinical Safety Vault</Text>
+          <Text style={[styles.vaultDesc, { color: colors.muted }]}>
+            IMPPAT and DrugBank protocols are protecting your herbal medicine interactions.
+          </Text>
+        </View>
+      </View>
+
+      {/* Quick Access to Full Sidebar Tools */}
+      <Text style={[styles.moreLabel, { color: colors.muted }]}>ALL PORTAL MODULES</Text>
+      <View style={styles.moreRow}>
+        {MORE_LINKS.map((lnk) => (
+          <TouchableOpacity
+            key={lnk.route}
+            style={[styles.moreChip, { backgroundColor: colors.card, borderColor: colors.border }]}
+            onPress={() => onNavigate(lnk.route)}
+          >
+            <Ionicons name={lnk.icon} size={15} color={colors.primary} />
+            <Text style={[styles.moreText, { color: colors.text }]}>{lnk.label}</Text>
           </TouchableOpacity>
         ))}
       </View>
@@ -106,32 +171,81 @@ export function DashboardHomeScreen({ user, colors, onNavigate }: Props) {
 
 const styles = StyleSheet.create({
   content: { padding: 16, paddingBottom: 32 },
-  hero: { marginBottom: 18 },
-  hello: { fontSize: 28, fontWeight: '900', letterSpacing: -0.5 },
-  sub: { fontSize: 13, fontWeight: '600', marginTop: 4, marginBottom: 14 },
+  welcomeWrap: { paddingBottom: 18, borderBottomWidth: 1, marginBottom: 18 },
+  hello: { fontSize: 30, fontWeight: '900', letterSpacing: -0.6 },
+  subtitle: { fontSize: 15, fontWeight: '700', marginTop: 6, marginBottom: 16 },
   sessionCard: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 12,
     padding: 14,
-    borderRadius: 16,
+    borderRadius: 20,
     borderWidth: 1,
   },
-  iconCircle: { width: 42, height: 42, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
-  tinyLabel: { fontSize: 10, fontWeight: '800', letterSpacing: 0.7 },
-  sessionTitle: { fontSize: 14, fontWeight: '800', marginTop: 2 },
-  grid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', gap: 10 },
-  card: {
-    width: '48.5%',
-    borderRadius: 18,
-    padding: 14,
+  sessionIcon: { width: 46, height: 46, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
+  sessionLabel: { fontSize: 10, fontWeight: '900', letterSpacing: 0.9 },
+  sessionStatus: { fontSize: 16, fontWeight: '900', marginTop: 2 },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', gap: 12, marginBottom: 16 },
+  moduleCard: {
+    width: '48%',
+    borderRadius: 24,
+    padding: 16,
     borderWidth: 1,
-    marginBottom: 4,
     justifyContent: 'space-between',
+    minHeight: 168,
   },
-  modIcon: { width: 42, height: 42, borderRadius: 12, alignItems: 'center', justifyContent: 'center', marginBottom: 10 },
-  modTitle: { fontSize: 15, fontWeight: '800', marginBottom: 4 },
-  modDesc: { fontSize: 12, lineHeight: 16, marginBottom: 10 },
+  modIconBox: { width: 48, height: 48, borderRadius: 14, alignItems: 'center', justifyContent: 'center', marginBottom: 12 },
+  modTitle: { fontSize: 16, fontWeight: '900', marginBottom: 4 },
+  modDesc: { fontSize: 12, fontWeight: '600', lineHeight: 16, marginBottom: 12 },
   openRow: { flexDirection: 'row', alignItems: 'center', gap: 4 },
-  openText: { fontSize: 12, fontWeight: '800' },
+  openText: { fontSize: 11, fontWeight: '900', letterSpacing: 0.7 },
+  researchCard: {
+    borderRadius: 26,
+    padding: 22,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 14,
+    marginBottom: 14,
+  },
+  researchTitle: { fontSize: 22, fontWeight: '900', color: '#FFFFFF', marginBottom: 4 },
+  researchDesc: { fontSize: 13, fontWeight: '600', color: '#94A3B8', marginBottom: 14 },
+  researchBtn: {
+    alignSelf: 'flex-start',
+    backgroundColor: '#FFFFFF',
+    paddingHorizontal: 18,
+    paddingVertical: 11,
+    borderRadius: 14,
+  },
+  researchBtnText: { fontSize: 13, fontWeight: '900', color: '#0F172A' },
+  vaultCard: {
+    borderRadius: 26,
+    padding: 20,
+    borderWidth: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 14,
+    marginBottom: 18,
+  },
+  vaultIcon: {
+    width: 58,
+    height: 58,
+    borderRadius: 18,
+    backgroundColor: '#FFFBEB',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  vaultTitle: { fontSize: 18, fontWeight: '900', marginBottom: 4 },
+  vaultDesc: { fontSize: 13, fontWeight: '600', lineHeight: 18 },
+  moreLabel: { fontSize: 10, fontWeight: '900', letterSpacing: 1.2, marginBottom: 10 },
+  moreRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  moreChip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+    borderRadius: 12,
+    borderWidth: 1,
+  },
+  moreText: { fontSize: 12, fontWeight: '700' },
 });

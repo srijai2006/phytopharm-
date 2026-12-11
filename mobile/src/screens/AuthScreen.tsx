@@ -25,6 +25,7 @@ type Props = {
 };
 
 export function AuthScreen({ onAuthenticated }: Props) {
+  const [showLogin, setShowLogin] = useState(false);
   const [mode, setMode] = useState<'login' | 'register'>('login');
   const [username, setUsername] = useState('');
   const [email, setEmail] = useState('');
@@ -32,10 +33,15 @@ export function AuthScreen({ onAuthenticated }: Props) {
   const [loading, setLoading] = useState(false);
   const [notice, setNotice] = useState<{ type: 'error' | 'success'; text: string } | null>(null);
 
+  const handleEnterPlatform = async () => {
+    const guest = await enterGuestPreview();
+    onAuthenticated(guest);
+  };
+
   const handleSubmit = async () => {
     setNotice(null);
     if (!email.trim() || !password.trim()) {
-      setNotice({ type: 'error', text: 'Enter both email and password.' });
+      setNotice({ type: 'error', text: 'Please enter both email and password.' });
       return;
     }
     if (mode === 'register' && (!username.trim() || password.length < 6)) {
@@ -48,7 +54,7 @@ export function AuthScreen({ onAuthenticated }: Props) {
       if (mode === 'login') {
         const res = await signInUser(email, password);
         if (!res.ok || !res.user) {
-          setNotice({ type: 'error', text: res.error || 'Sign in failed.' });
+          setNotice({ type: 'error', text: res.error || 'Invalid credentials.' });
           return;
         }
         onAuthenticated(res.user);
@@ -61,7 +67,7 @@ export function AuthScreen({ onAuthenticated }: Props) {
         if (res.needsConfirmation) {
           setNotice({
             type: 'success',
-            text: 'Account created! Check your inbox to confirm, or explore via Enter Platform below.',
+            text: 'Account created! Check your email to confirm, or click Enter Platform to explore now.',
           });
           return;
         }
@@ -72,128 +78,139 @@ export function AuthScreen({ onAuthenticated }: Props) {
     }
   };
 
-  const handleEnterPlatform = async () => {
-    const guest = await enterGuestPreview();
-    onAuthenticated(guest);
-  };
-
   return (
     <KeyboardAvoidingView
       style={styles.root}
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
     >
       <ScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
-        <View style={styles.brandBox}>
-          <View style={styles.logoBadge}>
-            <Ionicons name="leaf" size={32} color="#FFFFFF" />
-          </View>
-          <Text style={styles.title}>PhytoPharm Bridge</Text>
-          <Text style={styles.subtitle}>
-            Allopathy-to-Siddha Intelligence & Cross-Device Patient Portal
-          </Text>
-        </View>
-
         <View style={sharedStyles.card}>
-          <View style={styles.segment}>
-            <TouchableOpacity
-              style={[styles.segBtn, mode === 'login' && styles.segBtnActive]}
-              onPress={() => {
-                setMode('login');
-                setNotice(null);
-              }}
-            >
-              <Text style={[styles.segText, mode === 'login' && styles.segTextActive]}>Sign In</Text>
-            </TouchableOpacity>
-            <TouchableOpacity
-              style={[styles.segBtn, mode === 'register' && styles.segBtnActive]}
-              onPress={() => {
-                setMode('register');
-                setNotice(null);
-              }}
-            >
-              <Text style={[styles.segText, mode === 'register' && styles.segTextActive]}>Register</Text>
-            </TouchableOpacity>
+          <View style={styles.brandBox}>
+            <View style={styles.logoBadge}>
+              <Ionicons name="leaf" size={28} color={COLORS.primary} />
+            </View>
+            <Text style={styles.title}>Siddha Botanical Intelligence</Text>
+            <Text style={styles.subtitle}>Ancient Siddha Wisdom Powered by Modern AI.</Text>
           </View>
 
-          {mode === 'register' && (
-            <View>
-              <Text style={sharedStyles.label}>Full Name / Username</Text>
-              <TextInput
-                style={sharedStyles.input}
-                placeholder="e.g. Ananya Krishnan"
-                value={username}
-                onChangeText={setUsername}
-                autoCapitalize="words"
-              />
-            </View>
-          )}
+          <TouchableOpacity style={sharedStyles.primaryBtn} onPress={() => void handleEnterPlatform()}>
+            <Ionicons name="leaf" size={18} color="#FFFFFF" />
+            <Text style={sharedStyles.primaryBtnText}>Enter Platform</Text>
+            <Ionicons name="arrow-forward" size={18} color="#FFFFFF" />
+          </TouchableOpacity>
 
-          <Text style={sharedStyles.label}>Email Address</Text>
-          <TextInput
-            style={sharedStyles.input}
-            placeholder="you@example.com"
-            value={email}
-            onChangeText={setEmail}
-            autoCapitalize="none"
-            keyboardType="email-address"
-          />
-
-          <Text style={sharedStyles.label}>Password</Text>
-          <TextInput
-            style={sharedStyles.input}
-            placeholder="Minimum 6 characters"
-            value={password}
-            onChangeText={setPassword}
-            secureTextEntry
-          />
-
-          {notice && (
-            <View
-              style={[
-                styles.noticeBox,
-                {
-                  backgroundColor: notice.type === 'error' ? COLORS.dangerSoft : COLORS.safeSoft,
-                  borderColor: notice.type === 'error' ? '#FECACA' : '#A7F3D0',
-                },
-              ]}
-            >
-              <Text
-                style={{
-                  color: notice.type === 'error' ? COLORS.danger : COLORS.primaryDark,
-                  fontWeight: '600',
-                  fontSize: 13,
-                }}
-              >
-                {notice.text}
-              </Text>
-            </View>
-          )}
+          <Text style={styles.noAccountNote}>
+            No account required — explore the full platform instantly
+          </Text>
 
           <TouchableOpacity
-            style={[sharedStyles.primaryBtn, loading && { opacity: 0.7 }]}
-            onPress={handleSubmit}
-            disabled={loading}
+            style={styles.toggleAuthBtn}
+            onPress={() => setShowLogin((v) => !v)}
           >
-            {loading ? (
-              <ActivityIndicator color="#FFFFFF" />
-            ) : (
-              <>
-                <Text style={sharedStyles.primaryBtnText}>
-                  {mode === 'login' ? 'Sign In to PhytoPharm' : 'Create Account'}
-                </Text>
-                <Ionicons name="arrow-forward" size={18} color="#FFFFFF" />
-              </>
-            )}
+            <Text style={styles.toggleAuthText}>
+              {showLogin ? 'Hide Account Form' : 'Sign in or Register to sync data'}
+            </Text>
           </TouchableOpacity>
 
-          <TouchableOpacity style={styles.guestBtn} onPress={handleEnterPlatform}>
-            <Text style={styles.guestBtnText}>Enter Platform (Explore All Modules)</Text>
-          </TouchableOpacity>
+          {showLogin && (
+            <View style={{ marginTop: 14 }}>
+              <View style={styles.segment}>
+                <TouchableOpacity
+                  style={[styles.segBtn, mode === 'login' && styles.segBtnActive]}
+                  onPress={() => {
+                    setMode('login');
+                    setNotice(null);
+                  }}
+                >
+                  <Text style={[styles.segText, mode === 'login' && styles.segTextActive]}>Sign In</Text>
+                </TouchableOpacity>
+                <TouchableOpacity
+                  style={[styles.segBtn, mode === 'register' && styles.segBtnActive]}
+                  onPress={() => {
+                    setMode('register');
+                    setNotice(null);
+                  }}
+                >
+                  <Text style={[styles.segText, mode === 'register' && styles.segTextActive]}>
+                    Create Account
+                  </Text>
+                </TouchableOpacity>
+              </View>
+
+              {mode === 'register' && (
+                <View>
+                  <Text style={sharedStyles.label}>Full Name</Text>
+                  <TextInput
+                    style={sharedStyles.input}
+                    placeholder="Enter your name"
+                    value={username}
+                    onChangeText={setUsername}
+                    autoCapitalize="words"
+                  />
+                </View>
+              )}
+
+              <Text style={sharedStyles.label}>Email Address</Text>
+              <TextInput
+                style={sharedStyles.input}
+                placeholder="you@example.com"
+                value={email}
+                onChangeText={setEmail}
+                autoCapitalize="none"
+                keyboardType="email-address"
+              />
+
+              <Text style={sharedStyles.label}>Password</Text>
+              <TextInput
+                style={sharedStyles.input}
+                placeholder="Enter your password"
+                value={password}
+                onChangeText={setPassword}
+                secureTextEntry
+              />
+
+              {notice && (
+                <View
+                  style={[
+                    styles.noticeBox,
+                    {
+                      backgroundColor: notice.type === 'error' ? COLORS.dangerSoft : COLORS.safeSoft,
+                      borderColor: notice.type === 'error' ? '#FECACA' : COLORS.border,
+                    },
+                  ]}
+                >
+                  <Text
+                    style={{
+                      color: notice.type === 'error' ? COLORS.danger : COLORS.primaryDark,
+                      fontWeight: '700',
+                      fontSize: 12,
+                    }}
+                  >
+                    {notice.text}
+                  </Text>
+                </View>
+              )}
+
+              <TouchableOpacity
+                style={[styles.darkSubmitBtn, loading && { opacity: 0.7 }]}
+                onPress={() => void handleSubmit()}
+                disabled={loading}
+              >
+                {loading ? (
+                  <ActivityIndicator color="#FFFFFF" />
+                ) : (
+                  <Text style={sharedStyles.primaryBtnText}>
+                    {mode === 'login' ? 'Login & Enter' : 'Create Account & Enter'}
+                  </Text>
+                )}
+              </TouchableOpacity>
+            </View>
+          )}
 
           <Text style={styles.syncHint}>
             {isSupabaseConfigured
-              ? 'Supabase Cloud Sync Active — Same account works on Web & Mobile.'
-              : 'Offline Storage Mode — Set EXPO_PUBLIC_SUPABASE_URL to enable cloud sync.'}
+              ? 'Supabase Cross-Device Cloud Sync Active'
+              : 'Local Storage Mode'}
           </Text>
         </View>
       </ScrollView>
@@ -203,39 +220,44 @@ export function AuthScreen({ onAuthenticated }: Props) {
 
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: COLORS.bg },
-  scroll: { flexGrow: 1, justifyContent: 'center', padding: 20 },
-  brandBox: { alignItems: 'center', marginBottom: 24 },
+  scroll: { flexGrow: 1, justifyContent: 'center', padding: 18 },
+  brandBox: { alignItems: 'center', marginBottom: 22 },
   logoBadge: {
-    width: 64,
-    height: 64,
-    borderRadius: 20,
-    backgroundColor: COLORS.primary,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: 12,
-  },
-  title: { fontSize: 28, fontWeight: '900', color: COLORS.text },
-  subtitle: { fontSize: 13, color: COLORS.muted, textAlign: 'center', marginTop: 4 },
-  segment: {
-    flexDirection: 'row',
-    backgroundColor: '#F1F5F9',
-    borderRadius: 12,
-    padding: 4,
-    marginBottom: 16,
-  },
-  segBtn: { flex: 1, paddingVertical: 10, borderRadius: 9, alignItems: 'center' },
-  segBtnActive: { backgroundColor: '#FFFFFF' },
-  segText: { fontSize: 14, fontWeight: '700', color: COLORS.muted },
-  segTextActive: { color: COLORS.primaryDark },
-  noticeBox: { padding: 12, borderRadius: 12, borderWidth: 1, marginBottom: 12 },
-  guestBtn: {
-    marginTop: 10,
-    paddingVertical: 12,
-    borderRadius: 12,
+    width: 56,
+    height: 56,
+    borderRadius: 28,
+    backgroundColor: COLORS.safeSoft,
     borderWidth: 1,
     borderColor: COLORS.border,
     alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 14,
   },
-  guestBtnText: { fontSize: 13, fontWeight: '800', color: COLORS.primaryDark },
-  syncHint: { fontSize: 11, color: COLORS.muted, textAlign: 'center', marginTop: 14 },
+  title: { fontSize: 24, fontWeight: '900', color: COLORS.text, textAlign: 'center' },
+  subtitle: { fontSize: 13, color: COLORS.muted, textAlign: 'center', marginTop: 6, fontWeight: '600' },
+  noAccountNote: { fontSize: 12, color: COLORS.muted, textAlign: 'center', marginTop: 12, marginBottom: 16 },
+  toggleAuthBtn: {
+    alignSelf: 'center',
+    paddingHorizontal: 16,
+    paddingVertical: 8,
+    borderRadius: 999,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    backgroundColor: '#FFFFFF',
+  },
+  toggleAuthText: { fontSize: 13, fontWeight: '700', color: COLORS.text },
+  segment: { flexDirection: 'row', backgroundColor: '#E3EBE3', borderRadius: 12, padding: 4, marginBottom: 14 },
+  segBtn: { flex: 1, paddingVertical: 9, borderRadius: 9, alignItems: 'center' },
+  segBtnActive: { backgroundColor: '#FFFFFF' },
+  segText: { fontSize: 13, fontWeight: '700', color: COLORS.muted },
+  segTextActive: { color: COLORS.text },
+  noticeBox: { padding: 12, borderRadius: 12, borderWidth: 1, marginBottom: 12 },
+  darkSubmitBtn: {
+    backgroundColor: '#2D432D',
+    borderRadius: 14,
+    paddingVertical: 14,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  syncHint: { fontSize: 11, color: COLORS.muted, textAlign: 'center', marginTop: 16 },
 });

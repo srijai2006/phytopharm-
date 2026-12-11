@@ -1,5 +1,13 @@
-import React, { useEffect, useState } from 'react';
-import { ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import React, { useState } from 'react';
+import {
+  ActivityIndicator,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
+} from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import {
   COMPARISON_METRICS,
@@ -10,14 +18,14 @@ import {
   InteractionMatch,
   MEDICINE_DATABASE,
 } from '../data/siddhaData';
-import { getApiBaseUrl } from '../lib/supabase';
+import { analyzeDrugApi } from '../lib/supabase';
 import { ThemeColors } from '../theme';
 
 export type BridgeTab = 'converter' | 'interactions' | 'disease' | 'comparison';
 
 type Props = {
   colors: ThemeColors;
-  initialTab?: BridgeTab;
+  activeTab: BridgeTab;
 };
 
 type ConverterResult = {
@@ -37,165 +45,157 @@ type InteractionResult = InteractionMatch & {
   sideEffect: string;
 };
 
-export function BridgeToolsScreen({ colors, initialTab = 'converter' }: Props) {
-  const [tab, setTab] = useState<BridgeTab>(initialTab);
-
-  useEffect(() => {
-    setTab(initialTab);
-  }, [initialTab]);
-
-  const [drugQuery, setDrugQuery] = useState('Metformin');
+export function BridgeToolsScreen({ colors, activeTab }: Props) {
+  const [drugQuery, setDrugQuery] = useState('');
+  const [isSearching, setIsSearching] = useState(false);
   const [convResult, setConvResult] = useState<ConverterResult | null>(null);
 
-  const [intDrug, setIntDrug] = useState('Metformin');
-  const [intHerb, setIntHerb] = useState('Sirukurinjan');
+  const [intDrug, setIntDrug] = useState('');
+  const [intHerb, setIntHerb] = useState('');
   const [intResult, setIntResult] = useState<InteractionResult | null>(null);
 
-  const [diseaseInput, setDiseaseInput] = useState('Diabetes');
-  const [protocol, setProtocol] = useState<DiseaseProtocol>(DISEASE_PROTOCOLS.diabetes);
+  const [diseaseInput, setDiseaseInput] = useState('');
+  const [protocol, setProtocol] = useState<DiseaseProtocol | null>(null);
 
   const runConverter = async (overrideQuery?: string) => {
     const raw = (overrideQuery ?? drugQuery).trim();
     if (!raw) return;
     setDrugQuery(raw);
+    setIsSearching(true);
+    setConvResult(null);
+
     const q = raw.toLowerCase();
     const cap = q.charAt(0).toUpperCase() + q.slice(1);
 
-    const apiBase = getApiBaseUrl();
-    if (apiBase) {
-      try {
-        const resp = await fetch(`${apiBase}/api/v1/intelligence/analyze-drug/${encodeURIComponent(q)}`);
-        if (resp.ok) {
-          const json = await resp.json();
-          const alt = json?.siddha_alternatives?.[0];
-          if (alt) {
-            setConvResult({
-              drug: cap,
-              herb: `${alt.siddha_name} (${alt.common_name})`,
-              scientific: alt.plant_name,
-              action: `Therapeutic uses: ${(alt.therapeutic_uses || []).join(', ')}.`,
-              constituents: (alt.phytochemicals || []).join(', '),
-            });
-            return;
-          }
-        }
-      } catch {
-        // Offline dataset fallback below
+    try {
+      const apiMatch = await analyzeDrugApi(q);
+      if (apiMatch) {
+        setConvResult({ drug: cap, ...apiMatch });
+        return;
       }
-    }
 
-    const match = MEDICINE_DATABASE[q] || {
-      herb: `${cap}-Equivalent Phyto-Complex`,
-      scientific: 'Botanica universalis',
-      action: `Traditional Siddha botanical bridge matching therapeutic markers for ${cap}.`,
-      constituents: 'Alkaloids, Terpenoids',
-    };
-    setConvResult({ drug: cap, ...match });
+      const match = MEDICINE_DATABASE[q] || {
+        herb: `${cap}-Equivalent Phyto-Complex`,
+        scientific: 'Botanica universalis',
+        action: `Traditional Siddha alternative with similar therapeutic markers for ${cap} management.`,
+        constituents: 'Alkaloids, Terpenoids',
+      };
+      setConvResult({ drug: cap, ...match });
+    } finally {
+      setIsSearching(false);
+    }
   };
 
-  const runInteraction = () => {
-    const d = intDrug.trim().toLowerCase();
-    const h = intHerb.trim().toLowerCase();
-    if (!d || !h) return;
+  const runInteraction = (overrideDrug?: string, overrideHerb?: string) => {
+    const rawD = (overrideDrug ?? intDrug).trim();
+    const rawH = (overrideHerb ?? intHerb).trim();
+    if (!rawD || !rawH) return;
+    setIntDrug(rawD);
+    setIntHerb(rawH);
 
+    const d = rawD.toLowerCase();
+    const h = rawH.toLowerCase();
     const entry = INTERACTION_DATABASE[d];
     const match: InteractionMatch = entry?.herbMatch?.[h] || {
       bioactive: 'Botanical Alkaloid',
       herbAction: 'Natural Modulation',
       herbTarget: 'Cellular Receptors',
       herbSide: 'Low / Safe',
-      verdict: 'MONITOR: No documented severe clash found.',
+      verdict: 'MONITOR: No documented clash found.',
       severity: 'safe',
     };
 
     setIntResult({
-      drug: intDrug.trim().toUpperCase(),
-      herb: intHerb.trim().toUpperCase(),
+      drug: rawD.toUpperCase(),
+      herb: rawH.toUpperCase(),
       compound: entry?.compound || 'Synthetic Compound',
-      action: entry?.action || 'Targeted Mechanism',
-      target: entry?.target || 'Primary Receptor',
-      sideEffect: entry?.sideEffect || 'Standard Metabolic Stress',
+      action: entry?.action || 'Specific Mechanism',
+      target: entry?.target || 'Targeted Receptor',
+      sideEffect: entry?.sideEffect || 'Chemical Stress',
       ...match,
     });
   };
 
   const runDisease = (overrideKey?: string) => {
-    const q = (overrideKey ?? diseaseInput).trim().toLowerCase();
-    if (!q) return;
-    setDiseaseInput(q.charAt(0).toUpperCase() + q.slice(1));
-    setProtocol(DISEASE_PROTOCOLS[q] || DISEASE_PROTOCOLS.diabetes);
+    const raw = (overrideKey ?? diseaseInput).trim();
+    if (!raw) return;
+    const q = raw.toLowerCase();
+    setDiseaseInput(raw);
+    const data = DISEASE_PROTOCOLS[q] || DISEASE_PROTOCOLS.diabetes;
+    setProtocol({ ...data, label: raw.toUpperCase() });
   };
 
   return (
     <ScrollView style={{ flex: 1, backgroundColor: colors.bg }} contentContainerStyle={styles.content}>
-      <Text style={[styles.heading, { color: colors.text }]}>Clinical Bridge</Text>
-      <Text style={[styles.sub, { color: colors.muted }]}>
-        Allopathy converter, molecular safety, disease pathyam, and system comparison.
-      </Text>
-
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginBottom: 14 }}>
-        <View style={styles.pillRow}>
-          {(
-            [
-              ['converter', 'Converter'],
-              ['interactions', 'Interactions'],
-              ['disease', 'Disease Pathyam'],
-              ['comparison', 'Comparison'],
-            ] as [BridgeTab, string][]
-          ).map(([key, label]) => (
-            <TouchableOpacity
-              key={key}
-              style={[
-                styles.pill,
-                { backgroundColor: tab === key ? colors.primaryDark : colors.inputBg },
-              ]}
-              onPress={() => setTab(key)}
-            >
-              <Text style={[styles.pillText, { color: tab === key ? '#FFFFFF' : colors.muted }]}>
-                {label}
-              </Text>
-            </TouchableOpacity>
-          ))}
-        </View>
-      </ScrollView>
-
-      {tab === 'converter' && (
+      {activeTab === 'converter' && (
         <View>
+          <View style={styles.centerHeader}>
+            <Text style={[styles.heading, { color: colors.text }]}>
+              Allopathy → <Text style={{ color: colors.primary }}>Siddha</Text>
+            </Text>
+            <Text style={[styles.subCenter, { color: colors.muted }]}>
+              Discover natural herbal alternatives with matched therapeutic actions.
+            </Text>
+          </View>
+
           <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
-            <Text style={[styles.label, { color: colors.muted }]}>Allopathy Drug Name</Text>
             <TextInput
               style={[styles.input, { backgroundColor: colors.inputBg, borderColor: colors.border, color: colors.text }]}
-              placeholder="e.g. Metformin, Paracetamol, Aspirin..."
+              placeholder="Enter Allopathy Drug (e.g., Metformin, Aspirin...)"
               placeholderTextColor={colors.muted}
               value={drugQuery}
               onChangeText={setDrugQuery}
+              onSubmitEditing={() => void runConverter()}
             />
             <View style={styles.chipWrap}>
-              {['Metformin', 'Paracetamol', 'Aspirin', 'Amlodipine', 'Omeprazole', 'Salbutamol'].map((item) => (
+              {['Metformin', 'Paracetamol', 'Aspirin', 'Amlodipine', 'Omeprazole'].map((item) => (
                 <TouchableOpacity
                   key={item}
-                  style={[styles.chip, { backgroundColor: colors.primarySoft }]}
-                  onPress={() => runConverter(item)}
+                  style={[styles.chip, { backgroundColor: colors.safeSoft }]}
+                  onPress={() => void runConverter(item)}
                 >
                   <Text style={[styles.chipText, { color: colors.primaryDark }]}>{item}</Text>
                 </TouchableOpacity>
               ))}
             </View>
-            <TouchableOpacity style={[styles.btn, { backgroundColor: colors.primary }]} onPress={() => runConverter()}>
-              <Ionicons name="swap-horizontal" size={18} color="#FFFFFF" />
-              <Text style={styles.btnText}>Find Siddha Alternative</Text>
+            <TouchableOpacity
+              style={[styles.btn, { backgroundColor: colors.primary }]}
+              onPress={() => void runConverter()}
+              disabled={isSearching || !drugQuery.trim()}
+            >
+              {isSearching ? (
+                <ActivityIndicator color="#FFFFFF" />
+              ) : (
+                <Text style={styles.btnText}>Convert Now</Text>
+              )}
             </TouchableOpacity>
           </View>
 
-          {convResult && (
-            <View style={[styles.card, { backgroundColor: colors.primarySoft, borderColor: colors.primary }]}>
-              <Text style={[styles.label, { color: colors.primaryDark }]}>Matched Siddha Botanical</Text>
-              <Text style={[styles.resultTitle, { color: colors.text }]}>{convResult.herb}</Text>
-              <Text style={[styles.scientific, { color: colors.primaryDark }]}>{convResult.scientific}</Text>
-              <Text style={[styles.bodyText, { color: colors.text }]}>{convResult.action}</Text>
-              <View style={[styles.metaPill, { backgroundColor: colors.card }]}>
-                <Text style={{ fontSize: 12, fontWeight: '700', color: colors.primaryDark }}>
-                  Active Constituents: {convResult.constituents}
+          {convResult && !isSearching && (
+            <View>
+              <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
+                <Text style={[styles.label, { color: colors.muted }]}>
+                  {`MATCHED ALTERNATIVE FOR ${convResult.drug.toUpperCase()}`}
+                </Text>
+                <Text style={[styles.resultTitle, { color: colors.text }]}>{convResult.herb}</Text>
+                <Text style={[styles.scientific, { color: colors.primary }]}>{convResult.scientific}</Text>
+
+                <Text style={[styles.label, { color: colors.muted, marginTop: 12 }]}>THERAPEUTIC MATCHING</Text>
+                <Text style={[styles.bodyText, { color: colors.text }]}>{convResult.action}</Text>
+
+                <Text style={[styles.label, { color: colors.muted, marginTop: 12 }]}>CHEMICAL CONSTITUENTS</Text>
+                <View style={styles.chipWrap}>
+                  {convResult.constituents.split(', ').map((c) => (
+                    <View key={c} style={[styles.constituentPill, { backgroundColor: colors.inputBg, borderColor: colors.border }]}>
+                      <Text style={{ fontSize: 12, fontWeight: '800', color: colors.text }}>{c}</Text>
+                    </View>
+                  ))}
+                </View>
+              </View>
+
+              <View style={[styles.disclaimerCard, { backgroundColor: colors.warningSoft, borderColor: '#FDE68A' }]}>
+                <Text style={{ fontSize: 12, fontWeight: '700', color: colors.warning }}>
+                  Herbal alternatives should be integrated under clinical supervision. Do not discontinue modern medication without consulting your physician.
                 </Text>
               </View>
             </View>
@@ -203,18 +203,29 @@ export function BridgeToolsScreen({ colors, initialTab = 'converter' }: Props) {
         </View>
       )}
 
-      {tab === 'interactions' && (
+      {activeTab === 'interactions' && (
         <View>
+          <View style={styles.centerHeader}>
+            <Text style={[styles.heading, { color: colors.text }]}>
+              Molecular <Text style={{ color: colors.primary }}>Comparison Table</Text>
+            </Text>
+            <Text style={[styles.subCenter, { color: colors.muted }]}>
+              Instant side-by-side contrast for Drug Compounds & Herb Power.
+            </Text>
+          </View>
+
           <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
-            <Text style={[styles.label, { color: colors.muted }]}>Allopathy Drug</Text>
             <TextInput
               style={[styles.input, { backgroundColor: colors.inputBg, borderColor: colors.border, color: colors.text }]}
+              placeholder="Type Drug (e.g., Metformin, Aspirin)"
+              placeholderTextColor={colors.muted}
               value={intDrug}
               onChangeText={setIntDrug}
             />
-            <Text style={[styles.label, { color: colors.muted }]}>Siddha Herb</Text>
             <TextInput
               style={[styles.input, { backgroundColor: colors.inputBg, borderColor: colors.border, color: colors.text }]}
+              placeholder="Type Herb (e.g., Sirukurinjan, Ginger)"
+              placeholderTextColor={colors.muted}
               value={intHerb}
               onChangeText={setIntHerb}
             />
@@ -226,127 +237,195 @@ export function BridgeToolsScreen({ colors, initialTab = 'converter' }: Props) {
               ].map(([d, h]) => (
                 <TouchableOpacity
                   key={d}
-                  style={[styles.chip, { backgroundColor: colors.primarySoft }]}
-                  onPress={() => {
-                    setIntDrug(d);
-                    setIntHerb(h);
-                  }}
+                  style={[styles.chip, { backgroundColor: colors.safeSoft }]}
+                  onPress={() => runInteraction(d, h)}
                 >
                   <Text style={[styles.chipText, { color: colors.primaryDark }]}>{`${d} + ${h}`}</Text>
                 </TouchableOpacity>
               ))}
             </View>
-            <TouchableOpacity style={[styles.btn, { backgroundColor: colors.primary }]} onPress={runInteraction}>
-              <Ionicons name="shield-checkmark" size={18} color="#FFFFFF" />
-              <Text style={styles.btnText}>Analyze Molecular Safety</Text>
+            <TouchableOpacity style={[styles.btn, { backgroundColor: colors.darkSurface }]} onPress={() => runInteraction()}>
+              <Text style={styles.btnText}>COMPARE</Text>
             </TouchableOpacity>
           </View>
 
           {intResult && (
-            <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
+            <View>
               <View
                 style={[
-                  styles.verdictBanner,
+                  styles.verdictCard,
                   {
-                    backgroundColor:
-                      intResult.severity === 'danger'
-                        ? colors.dangerSoft
-                        : intResult.severity === 'caution'
-                        ? colors.warningSoft
-                        : colors.safeSoft,
+                    backgroundColor: intResult.severity === 'danger' ? colors.dangerSoft : colors.safeSoft,
+                    borderColor: intResult.severity === 'danger' ? '#FECACA' : colors.border,
                   },
                 ]}
               >
+                <Text style={[styles.label, { color: colors.muted, textAlign: 'center' }]}>CLINICAL VERDICT</Text>
                 <Text
                   style={{
-                    fontWeight: '800',
-                    color:
-                      intResult.severity === 'danger'
-                        ? colors.danger
-                        : intResult.severity === 'caution'
-                        ? colors.warning
-                        : colors.primaryDark,
+                    fontSize: 16,
+                    fontWeight: '900',
+                    textAlign: 'center',
+                    color: intResult.severity === 'danger' ? colors.danger : colors.primaryDark,
                   }}
                 >
                   {intResult.verdict}
                 </Text>
               </View>
-              <Text style={[styles.compareRow, { color: colors.text }]}>{`Drug: ${intResult.drug} (${intResult.compound})`}</Text>
-              <Text style={[styles.compareRow, { color: colors.text }]}>{`Drug Target: ${intResult.action} -> ${intResult.target}`}</Text>
-              <Text style={[styles.compareRow, { color: colors.text }]}>{`Herb: ${intResult.herb} (${intResult.bioactive})`}</Text>
-              <Text style={[styles.compareRow, { color: colors.text }]}>{`Herb Target: ${intResult.herbAction} -> ${intResult.herbTarget}`}</Text>
+
+              <View style={[styles.tableWrap, { backgroundColor: colors.card, borderColor: colors.border }]}>
+                <View style={[styles.tableHead, { backgroundColor: colors.darkSurface }]}>
+                  <Text style={[styles.thCell, { flex: 1, color: '#94A3B8' }]}>CATEGORY</Text>
+                  <Text style={[styles.thCell, { flex: 1.3, color: '#FDA4AF' }]}>{intResult.drug}</Text>
+                  <Text style={[styles.thCell, { flex: 1.3, color: '#6EE7B7' }]}>{intResult.herb}</Text>
+                </View>
+                {[
+                  ['Molecular Power', intResult.compound, intResult.bioactive],
+                  ['Core Action', intResult.action, intResult.herbAction],
+                  ['Clinical Target', intResult.target, intResult.herbTarget],
+                  ['Side Effects', intResult.sideEffect, intResult.herbSide],
+                ].map(([cat, leftVal, rightVal]) => (
+                  <View key={cat} style={[styles.tableRow, { borderColor: colors.border }]}>
+                    <Text style={[styles.tdCat, { flex: 1, color: colors.muted }]}>{cat}</Text>
+                    <Text style={[styles.tdVal, { flex: 1.3, color: cat === 'Side Effects' ? colors.danger : colors.text }]}>
+                      {leftVal}
+                    </Text>
+                    <Text
+                      style={[
+                        styles.tdVal,
+                        { flex: 1.3, color: cat === 'Side Effects' ? colors.warning : colors.primaryDark },
+                      ]}
+                    >
+                      {rightVal}
+                    </Text>
+                  </View>
+                ))}
+              </View>
             </View>
           )}
         </View>
       )}
 
-      {tab === 'disease' && (
+      {activeTab === 'disease' && (
         <View>
+          <View style={styles.centerHeader}>
+            <Text style={[styles.heading, { color: colors.text }]}>
+              Clinical <Text style={{ color: colors.primary }}>Recovery Intelligence</Text>
+            </Text>
+            <Text style={[styles.subCenter, { color: colors.muted }]}>
+              Combined Herb, Diet Group & 24-Hour Schedule mapping.
+            </Text>
+          </View>
+
           <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
-            <Text style={[styles.label, { color: colors.muted }]}>Condition / Diagnosis</Text>
             <TextInput
               style={[styles.input, { backgroundColor: colors.inputBg, borderColor: colors.border, color: colors.text }]}
+              placeholder="Type Disease (e.g., Asthma, Diabetes, Fever)"
+              placeholderTextColor={colors.muted}
               value={diseaseInput}
               onChangeText={setDiseaseInput}
             />
             <View style={styles.chipWrap}>
-              {['diabetes', 'asthma'].map((key) => (
+              {['Diabetes', 'Asthma', 'Fever'].map((d) => (
                 <TouchableOpacity
-                  key={key}
-                  style={[styles.chip, { backgroundColor: colors.primarySoft }]}
-                  onPress={() => runDisease(key)}
+                  key={d}
+                  style={[styles.chip, { backgroundColor: colors.safeSoft }]}
+                  onPress={() => runDisease(d)}
                 >
-                  <Text style={[styles.chipText, { color: colors.primaryDark }]}>{DISEASE_PROTOCOLS[key].label}</Text>
+                  <Text style={[styles.chipText, { color: colors.primaryDark }]}>{d}</Text>
                 </TouchableOpacity>
               ))}
             </View>
-            <TouchableOpacity style={[styles.btn, { backgroundColor: colors.primary }]} onPress={() => runDisease()}>
-              <Ionicons name="nutrition" size={18} color="#FFFFFF" />
-              <Text style={styles.btnText}>Load Pathyam & Schedule</Text>
+            <TouchableOpacity style={[styles.btn, { backgroundColor: colors.darkSurface }]} onPress={() => runDisease()}>
+              <Text style={styles.btnText}>Analyze</Text>
             </TouchableOpacity>
           </View>
 
-          <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
-            <Text style={[styles.resultTitle, { color: colors.text }]}>{protocol.label}</Text>
-            <Text style={[styles.label, { color: colors.muted, marginTop: 10 }]}>Recommended Herbs</Text>
-            {protocol.herbs.map((h) => (
-              <Text key={h.name} style={[styles.bodyText, { color: colors.text }]}>
-                {`• ${h.name} (${h.scientific}): ${h.action}`}
-              </Text>
-            ))}
-
-            <Text style={[styles.label, { color: colors.muted, marginTop: 12 }]}>Pathyam (Recommended)</Text>
-            {protocol.recommend.map((r) => (
-              <Text key={r.item} style={{ color: colors.primaryDark, fontWeight: '600', marginBottom: 4 }}>
-                {`✓ ${r.item} (${r.category}) — ${r.timing} • ${r.suitability}`}
-              </Text>
-            ))}
-
-            <Text style={[styles.label, { color: colors.muted, marginTop: 12 }]}>Apathyam (Avoid)</Text>
-            {protocol.restrict.map((r) => (
-              <Text key={r.item} style={{ color: colors.danger, fontWeight: '600', marginBottom: 4 }}>
-                {`✕ ${r.item} (${r.category}) — ${r.reason} (${r.who})`}
-              </Text>
-            ))}
-
-            <Text style={[styles.label, { color: colors.muted, marginTop: 12 }]}>Daily Schedule</Text>
-            {protocol.schedule.map((slot) => (
-              <View key={slot.time} style={[styles.scheduleRow, { borderColor: colors.border }]}>
-                <Text style={{ width: 70, fontSize: 12, fontWeight: '800', color: colors.primaryDark }}>{slot.time}</Text>
-                <View style={{ flex: 1 }}>
-                  <Text style={{ fontSize: 13, fontWeight: '700', color: colors.text }}>{`${slot.meal}: ${slot.item}`}</Text>
-                  <Text style={{ fontSize: 12, color: colors.muted }}>{slot.benefit}</Text>
+          {protocol && (
+            <View>
+              <View style={[styles.tableWrap, { backgroundColor: colors.card, borderColor: colors.border, marginBottom: 14 }]}>
+                <View style={[styles.chartBanner, { backgroundColor: colors.primary }]}>
+                  <Text style={styles.chartBannerText}>{`24-HOUR DIET CHART: ${protocol.label}`}</Text>
+                  <Ionicons name="time-outline" size={22} color="#FFFFFF" />
+                </View>
+                <View style={{ padding: 14 }}>
+                  {protocol.schedule.map((slot) => (
+                    <View key={slot.time} style={[styles.slotBox, { backgroundColor: colors.inputBg, borderColor: colors.border }]}>
+                      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 4 }}>
+                        <Ionicons
+                          name={slot.time.includes('AM') ? 'sunny' : 'moon'}
+                          size={15}
+                          color={slot.time.includes('AM') ? '#F59E0B' : '#6366F1'}
+                        />
+                        <Text style={{ fontWeight: '900', color: colors.text }}>{slot.time}</Text>
+                        <Text style={{ fontSize: 12, fontWeight: '800', color: colors.primary }}>{slot.meal}</Text>
+                      </View>
+                      <Text style={{ fontWeight: '800', color: colors.text }}>{slot.item}</Text>
+                    </View>
+                  ))}
                 </View>
               </View>
-            ))}
-          </View>
+
+              <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
+                <Text style={[styles.sectionHead, { color: colors.primary }]}>✅ ALLOWED (VEG/NON-VEG/SEA)</Text>
+                {protocol.recommend.map((d) => (
+                  <View key={d.item} style={[styles.dietRow, { backgroundColor: colors.safeSoft }]}>
+                    <View>
+                      <Text style={{ fontSize: 10, fontWeight: '900', color: colors.primary }}>{d.category.toUpperCase()}</Text>
+                      <Text style={{ fontWeight: '900', color: colors.text }}>{d.item}</Text>
+                    </View>
+                    <View style={{ alignItems: 'flex-end' }}>
+                      <Text style={{ fontSize: 10, fontWeight: '700', color: colors.muted }}>WHEN</Text>
+                      <Text style={{ fontSize: 12, fontWeight: '800', color: colors.primary }}>{d.timing}</Text>
+                    </View>
+                  </View>
+                ))}
+              </View>
+
+              <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
+                <Text style={[styles.sectionHead, { color: colors.danger }]}>❌ RESTRICTED (AVOID)</Text>
+                {protocol.restrict.map((d) => (
+                  <View key={d.item} style={[styles.dietRow, { backgroundColor: colors.dangerSoft }]}>
+                    <View style={{ flex: 1 }}>
+                      <Text style={{ fontSize: 10, fontWeight: '900', color: colors.danger }}>{d.category.toUpperCase()}</Text>
+                      <Text style={{ fontWeight: '900', color: colors.text }}>{d.item}</Text>
+                    </View>
+                    <View style={{ alignItems: 'flex-end' }}>
+                      <Text style={{ fontSize: 10, fontWeight: '700', color: colors.muted }}>REASON</Text>
+                      <Text style={{ fontSize: 12, fontWeight: '800', color: colors.danger }}>{d.reason}</Text>
+                    </View>
+                  </View>
+                ))}
+              </View>
+
+              <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
+                <Text style={[styles.sectionHead, { color: colors.text }]}>BOTANICAL SUPPORT</Text>
+                {protocol.herbs.map((h) => (
+                  <View key={h.name} style={[styles.slotBox, { backgroundColor: colors.inputBg, borderColor: colors.border }]}>
+                    <Text style={{ fontSize: 16, fontWeight: '900', color: colors.text }}>{h.name}</Text>
+                    <Text style={{ fontSize: 12, fontStyle: 'italic', color: colors.primary, marginBottom: 4 }}>{h.scientific}</Text>
+                    <Text style={{ fontSize: 12, fontWeight: '700', color: colors.muted }}>{h.action}</Text>
+                  </View>
+                ))}
+              </View>
+            </View>
+          )}
         </View>
       )}
 
-      {tab === 'comparison' && (
+      {activeTab === 'comparison' && (
         <View>
+          <View style={styles.centerHeader}>
+            <Text style={[styles.heading, { color: colors.text }]}>
+              Medicine Comparison & <Text style={{ color: colors.primary }}>Dietary Care</Text>
+            </Text>
+            <Text style={[styles.subCenter, { color: colors.muted }]}>
+              Synergistic differences between modern pharmacology and traditional Siddha medicine.
+            </Text>
+          </View>
+
           <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
-            <Text style={[styles.resultTitle, { color: colors.text }]}>Therapeutic Index Comparison</Text>
+            <Text style={[styles.resultTitle, { color: colors.text, fontSize: 19 }]}>Therapeutic Index Comparison</Text>
             <Text style={[styles.sub, { color: colors.muted }]}>Modern (Allopathy) vs Herbal (Siddha)</Text>
 
             {COMPARISON_METRICS.map((m) => (
@@ -355,7 +434,7 @@ export function BridgeToolsScreen({ colors, initialTab = 'converter' }: Props) {
                 <View style={styles.barRow}>
                   <Text style={{ width: 65, fontSize: 11, color: '#2563EB', fontWeight: '700' }}>Allopathy</Text>
                   <View style={[styles.track, { backgroundColor: colors.inputBg }]}>
-                    <View style={[styles.fill, { width: `${m.modern}%`, backgroundColor: '#2563EB' }]} />
+                    <View style={[styles.fill, { width: `${m.modern}%`, backgroundColor: '#3B82F6' }]} />
                   </View>
                   <Text style={{ width: 34, fontSize: 11, textAlign: 'right', color: colors.text }}>{m.modern}%</Text>
                 </View>
@@ -368,10 +447,25 @@ export function BridgeToolsScreen({ colors, initialTab = 'converter' }: Props) {
                 </View>
               </View>
             ))}
+
+            <View style={[styles.slotBox, { backgroundColor: colors.inputBg, borderColor: colors.border, marginTop: 6 }]}>
+              <Text style={{ fontWeight: '800', color: '#1D4ED8', marginBottom: 4 }}>Modern Medicine</Text>
+              <Text style={{ fontSize: 13, color: colors.text }}>
+                Focuses on symptomatic relief and receptor targeting with rapid action and potential drug dependency.
+              </Text>
+            </View>
+            <View style={[styles.slotBox, { backgroundColor: colors.inputBg, borderColor: colors.border }]}>
+              <Text style={{ fontWeight: '800', color: colors.primaryDark, marginBottom: 4 }}>Siddha Medicine</Text>
+              <Text style={{ fontSize: 13, color: colors.text }}>
+                Holistic 96-principle system balancing Vadham, Pitham, and Kapham with high long-term biocompatibility.
+              </Text>
+            </View>
           </View>
 
           <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
-            <Text style={[styles.resultTitle, { color: colors.text, marginBottom: 8 }]}>General Siddha Pathyam</Text>
+            <Text style={[styles.resultTitle, { color: colors.text, fontSize: 19, marginBottom: 8 }]}>
+              Siddha Dietary Regimen ("Pathyam")
+            </Text>
             <Text style={[styles.label, { color: colors.primaryDark }]}>What to Eat</Text>
             {GENERAL_PATHYAM.eat.map((e) => (
               <Text key={e.item} style={{ color: colors.text, fontSize: 13, marginBottom: 6 }}>
@@ -393,26 +487,35 @@ export function BridgeToolsScreen({ colors, initialTab = 'converter' }: Props) {
 
 const styles = StyleSheet.create({
   content: { padding: 16, paddingBottom: 32 },
-  heading: { fontSize: 24, fontWeight: '900' },
+  centerHeader: { alignItems: 'center', marginBottom: 16 },
+  heading: { fontSize: 25, fontWeight: '900', textAlign: 'center' },
+  subCenter: { fontSize: 13, textAlign: 'center', fontWeight: '600', marginTop: 4 },
   sub: { fontSize: 13, marginTop: 4, marginBottom: 12 },
-  pillRow: { flexDirection: 'row', gap: 8 },
-  pill: { paddingHorizontal: 14, paddingVertical: 10, borderRadius: 12 },
-  pillText: { fontSize: 13, fontWeight: '700' },
-  card: { borderRadius: 18, padding: 16, borderWidth: 1, marginBottom: 14 },
-  label: { fontSize: 11, fontWeight: '800', textTransform: 'uppercase', letterSpacing: 0.6, marginBottom: 6 },
-  input: { borderRadius: 12, borderWidth: 1, paddingHorizontal: 14, paddingVertical: 11, fontSize: 15, marginBottom: 12 },
-  chipWrap: { flexDirection: 'row', flexWrap: 'wrap', marginBottom: 6 },
+  card: { borderRadius: 24, padding: 18, borderWidth: 1, marginBottom: 14 },
+  label: { fontSize: 10, fontWeight: '900', textTransform: 'uppercase', letterSpacing: 0.9, marginBottom: 6 },
+  input: { borderRadius: 14, borderWidth: 1, paddingHorizontal: 14, paddingVertical: 12, fontSize: 15, marginBottom: 12 },
+  chipWrap: { flexDirection: 'row', flexWrap: 'wrap', marginBottom: 8 },
   chip: { paddingHorizontal: 12, paddingVertical: 7, borderRadius: 999, marginRight: 8, marginBottom: 8 },
   chipText: { fontSize: 12, fontWeight: '700' },
-  btn: { borderRadius: 14, paddingVertical: 14, alignItems: 'center', justifyContent: 'center', flexDirection: 'row', gap: 8 },
-  btnText: { color: '#FFFFFF', fontSize: 15, fontWeight: '800' },
-  resultTitle: { fontSize: 20, fontWeight: '900' },
-  scientific: { fontSize: 13, fontStyle: 'italic', marginBottom: 8 },
-  bodyText: { fontSize: 14, lineHeight: 20, marginBottom: 4 },
-  metaPill: { marginTop: 10, padding: 10, borderRadius: 10 },
-  verdictBanner: { padding: 12, borderRadius: 12, marginBottom: 10 },
-  compareRow: { fontSize: 14, marginBottom: 6, fontWeight: '600' },
-  scheduleRow: { flexDirection: 'row', gap: 10, paddingVertical: 6, borderBottomWidth: 1 },
+  btn: { borderRadius: 14, paddingVertical: 14, alignItems: 'center', justifyContent: 'center' },
+  btnText: { color: '#FFFFFF', fontSize: 15, fontWeight: '900' },
+  resultTitle: { fontSize: 22, fontWeight: '900' },
+  scientific: { fontSize: 14, fontStyle: 'italic', fontWeight: '700', marginTop: 2 },
+  bodyText: { fontSize: 14, fontWeight: '600', lineHeight: 20 },
+  constituentPill: { paddingHorizontal: 12, paddingVertical: 7, borderRadius: 10, borderWidth: 1, marginRight: 8, marginBottom: 8 },
+  disclaimerCard: { padding: 14, borderRadius: 16, borderWidth: 1, marginBottom: 14 },
+  verdictCard: { padding: 18, borderRadius: 24, borderWidth: 1, marginBottom: 14 },
+  tableWrap: { borderRadius: 24, borderWidth: 1, overflow: 'hidden', marginBottom: 14 },
+  tableHead: { flexDirection: 'row', padding: 12 },
+  thCell: { fontSize: 11, fontWeight: '900', letterSpacing: 0.6 },
+  tableRow: { flexDirection: 'row', padding: 12, borderTopWidth: 1, alignItems: 'center' },
+  tdCat: { fontSize: 10, fontWeight: '900', textTransform: 'uppercase' },
+  tdVal: { fontSize: 12, fontWeight: '700', paddingRight: 4 },
+  chartBanner: { padding: 16, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+  chartBannerText: { color: '#FFFFFF', fontSize: 14, fontWeight: '900', flex: 1 },
+  slotBox: { padding: 12, borderRadius: 14, borderWidth: 1, marginBottom: 8 },
+  sectionHead: { fontSize: 15, fontWeight: '900', marginBottom: 10 },
+  dietRow: { padding: 12, borderRadius: 14, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 },
   barRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 4 },
   track: { flex: 1, height: 10, borderRadius: 99, overflow: 'hidden' },
   fill: { height: '100%', borderRadius: 99 },
