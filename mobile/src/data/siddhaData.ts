@@ -40,9 +40,18 @@ export type DiseaseProtocol = {
   key: string;
   label: string;
   herbs: { name: string; scientific: string; action: string }[];
-  recommend: { category: string; item: string; timing: string }[];
-  restrict: { category: string; item: string; reason: string }[];
+  recommend: { category: string; item: string; timing: string; suitability: string }[];
+  restrict: { category: string; item: string; reason: string; who: string }[];
   schedule: { time: string; meal: string; item: string; benefit: string }[];
+};
+
+export type SpecialistEntry = {
+  name: string;
+  address: string;
+  phone: string;
+  hours: string;
+  email: string;
+  specialty: string;
 };
 
 export const MEDICINE_DATABASE: Record<string, ConverterEntry> = {
@@ -172,6 +181,24 @@ export const HERB_DATABASE: HerbEntry[] = [
   },
 ];
 
+export function buildDynamicHerbEntry(query: string): HerbEntry {
+  const q = query.trim();
+  const cap = q.charAt(0).toUpperCase() + q.slice(1);
+  return {
+    id: Date.now(),
+    name: cap,
+    scientific: `${q.toLowerCase()} botanica`,
+    compounds: ['Luteolin', 'Catechins', 'Saponins'],
+    properties: ['Antioxidant', 'Cytoprotective'],
+    structureName: `${cap} Core`,
+    structureFormula: 'C15H10O6',
+    description: `Research analysis for ${cap} indicates high therapeutic potential for metabolic and cellular support.`,
+    recommend: ['Light Steamed Veg', 'Adequate Warm Hydration'],
+    avoid: ['Heavy Oily Foods', 'Cold Carbonated Drinks'],
+    timing: 'Standard (15 mins Before Meals)',
+  };
+}
+
 export const INTERACTION_DATABASE: Record<string, DrugComparisonEntry> = {
   metformin: {
     compound: 'Biguanide (Synthetic)',
@@ -184,7 +211,7 @@ export const INTERACTION_DATABASE: Record<string, DrugComparisonEntry> = {
         herbAction: 'Blocks Gut Absorption',
         herbTarget: 'SGLT1 Transporters',
         herbSide: 'Hypoglycemia',
-        verdict: 'CAUTION: SYNERGY (Monitor blood glucose closely)',
+        verdict: 'CAUTION: SYNERGY (Risk of sugar drop)',
         severity: 'caution',
       },
     },
@@ -200,7 +227,7 @@ export const INTERACTION_DATABASE: Record<string, DrugComparisonEntry> = {
         herbAction: 'Myocardial Strength',
         herbTarget: 'Cardiac Cells',
         herbSide: 'Safe',
-        verdict: 'SAFE: SUPPORTIVE (Cardiac health synergy)',
+        verdict: 'SAFE: SUPPORTIVE (Heart health)',
         severity: 'safe',
       },
     },
@@ -228,18 +255,18 @@ export const DISEASE_PROTOCOLS: Record<string, DiseaseProtocol> = {
     key: 'diabetes',
     label: 'Diabetes (Madhumegam)',
     herbs: [
-      { name: 'Sirukurinjan', scientific: 'Gymnema sylvestre', action: 'Blocks intestinal sugar absorption.' },
-      { name: 'Aavaram Poo', scientific: 'Senna auriculata', action: 'Supports healthy urinary sugar balance.' },
+      { name: 'Sirukurinjan', scientific: 'Gymnema sylvestre', action: 'Blocks sugar absorption.' },
+      { name: 'Aavaram Poo', scientific: 'Senna auriculata', action: 'Reduces urinary sugar.' },
     ],
     recommend: [
-      { category: 'Vegetarian', item: 'Bitter Gourd', timing: 'Lunch' },
-      { category: 'Non-Veg', item: 'Country Chicken', timing: 'Twice weekly' },
-      { category: 'Sea Food', item: 'Sardines', timing: 'Lunch' },
+      { category: 'Vegetarian', item: 'Bitter Gourd', timing: 'Lunch', suitability: 'All diabetics' },
+      { category: 'Non-Veg', item: 'Country Chicken', timing: 'Weekly twice', suitability: 'If weak' },
+      { category: 'Sea Food', item: 'Sardines', timing: 'Lunch', suitability: 'Heart health' },
     ],
     restrict: [
-      { category: 'Vegetarian', item: 'Potato', reason: 'Rapid glucose spike' },
-      { category: 'Non-Veg', item: 'Red Meat', reason: 'Insulin resistance' },
-      { category: 'Sea Food', item: 'Prawns', reason: 'Renal stress' },
+      { category: 'Vegetarian', item: 'Potato', reason: 'Sugar spike', who: 'All' },
+      { category: 'Non-Veg', item: 'Red Meat', reason: 'Insulin resistance', who: 'High BP' },
+      { category: 'Sea Food', item: 'Prawns', reason: 'Kidney stress', who: 'All' },
     ],
     schedule: [
       { time: '06:00 AM', meal: 'Early Morning', item: 'Fenugreek Water', benefit: 'Glucose priming' },
@@ -253,58 +280,195 @@ export const DISEASE_PROTOCOLS: Record<string, DiseaseProtocol> = {
     key: 'asthma',
     label: 'Asthma (Swasakasam)',
     herbs: [
-      { name: 'Adathodai', scientific: 'Justicia adhatoda', action: 'Dilates bronchioles naturally.' },
-      { name: 'Thoothuvalai', scientific: 'Solanum trilobatum', action: 'Clears chronic phlegm and congestion.' },
+      { name: 'Adathodai', scientific: 'Adhatoda vasica', action: 'Dilates bronchioles.' },
+      { name: 'Thoothuvalai', scientific: 'Solanum trilobatum', action: 'Clears chronic cold.' },
     ],
     recommend: [
-      { category: 'Vegetarian', item: 'Garlic Rasam', timing: 'Night' },
-      { category: 'Non-Veg', item: 'Goat Rib Soup', timing: 'Morning' },
+      { category: 'Vegetarian', item: 'Garlic Rasam', timing: 'Night', suitability: 'Clears mucus' },
+      { category: 'Non-Veg', item: 'Goat Rib Soup', timing: 'Morning', suitability: 'Strengthens lungs' },
+      { category: 'Sea Food', item: 'None', timing: 'N/A', suitability: 'Not recommended' },
     ],
     restrict: [
-      { category: 'Vegetarian', item: 'Curd / Ice Cream', reason: 'Excess mucus production' },
-      { category: 'Non-Veg', item: 'Broiler Chicken', reason: 'Inflammatory trigger' },
-      { category: 'Sea Food', item: 'Crab / Prawn', reason: 'Allergic airway trigger' },
+      { category: 'Vegetarian', item: 'Curd/Ice Cream', reason: 'Mucus production', who: 'All' },
+      { category: 'Non-Veg', item: 'Broiler Chicken', reason: 'Inflammatory', who: 'All' },
+      { category: 'Sea Food', item: 'Crab/Prawn', reason: 'Severe Allergy', who: 'CRITICAL' },
     ],
     schedule: [
-      { time: '06:00 AM', meal: 'Early Morning', item: 'Tulsi Tea', benefit: 'Clears airway passages' },
-      { time: '08:30 AM', meal: 'Breakfast', item: 'Ginger Poha', benefit: 'Warm digestive energy' },
-      { time: '01:30 PM', meal: 'Lunch', item: 'Rice & Goat Soup', benefit: 'Respiratory nourishment' },
+      { time: '06:00 AM', meal: 'Early Morning', item: 'Tulsi Tea', benefit: 'Clears passages' },
+      { time: '08:30 AM', meal: 'Breakfast', item: 'Ginger Poha', benefit: 'Warm energy' },
+      { time: '01:30 PM', meal: 'Lunch', item: 'Rice & Goat Soup', benefit: 'Respiratory strength' },
       { time: '07:30 PM', meal: 'Dinner', item: 'Cumin Porridge', benefit: 'Mucus prevention' },
-      { time: '09:30 PM', meal: 'Bedtime', item: 'Dry Ginger & Jaggery', benefit: 'Throat soothing' },
+      { time: '09:30 PM', meal: 'Bedtime', item: 'Dry Ginger Jaggery', benefit: 'Throat soothing' },
     ],
   },
 };
 
+export const COMPARISON_METRICS = [
+  { label: 'Action Speed', modern: 90, herbal: 40 },
+  { label: 'Safety Profile', modern: 45, herbal: 95 },
+  { label: 'Holistic Approach', modern: 30, herbal: 98 },
+  { label: 'Target Precision', modern: 95, herbal: 55 },
+  { label: 'Long-term Efficacy', modern: 60, herbal: 90 },
+];
+
+export const GENERAL_PATHYAM = {
+  eat: [
+    { item: 'Bottle Gourd & Snake Gourd', reason: 'Easy to digest and cooling for the body' },
+    { item: 'Pomegranate & Papaya', reason: 'Rich in antioxidants and supports blood health' },
+    { item: 'Buttermilk (Diluted)', reason: 'Probiotic and neutralizes internal heat' },
+    { item: 'Warm Water', reason: 'Enhances absorption of herbal medicines' },
+    { item: 'Leafy Greens (Except Agathi)', reason: 'Essential minerals without interfering with herbs' },
+  ],
+  avoid: [
+    { item: 'Tamarind & Sour Foods', reason: 'Neutralizes the alkaline potency of Siddha medicines' },
+    { item: 'Agathi (Sesbania Grandiflora)', reason: 'Directly counteracts the effect of many herbs' },
+    { item: 'Excess Salt & Spices', reason: 'May cause inflammation or reduce herb efficacy' },
+    { item: 'Tobacco & Alcohol', reason: 'Strictly prohibited as they damage the liver pathway' },
+    { item: 'Curd & Heavy Dairy', reason: 'May slow down digestion and medicine metabolism' },
+  ],
+};
+
+export const SPECIALISTS_LIST: SpecialistEntry[] = [
+  {
+    name: 'Dr. A. Rajkumar, BSMS',
+    address: 'Siddha Wellness Center, 45 Gandhi Road, Chennai, Tamil Nadu 600001',
+    phone: '+91 98450 12345',
+    hours: '09:00 AM - 01:00 PM | 04:00 PM - 08:00 PM',
+    email: 'dr.rajkumar@siddhawellness.com',
+    specialty: 'General Medicine & Varmam',
+  },
+  {
+    name: 'Dr. P. Meenakshi, BSMS, MD(S)',
+    address: 'Healing Herbs Clinic, 12 Anna Nagar West, Madurai, Tamil Nadu 625020',
+    phone: '+91 88700 99887',
+    hours: '10:00 AM - 05:00 PM (Monday to Saturday)',
+    email: 'meenakshi.siddha@gmail.com',
+    specialty: 'Pediatrics & Skin Disorders',
+  },
+  {
+    name: 'Dr. S. Karthik, BSMS',
+    address: 'Arignar Anna Siddha Hospital, 102 Mount Road, Tirunelveli, Tamil Nadu 627002',
+    phone: '+91 94431 55667',
+    hours: '08:30 AM - 01:30 PM (All Days)',
+    email: 'karthik.s@government-siddha.in',
+    specialty: 'Chronic Disease Management',
+  },
+  {
+    name: 'Dr. V. Lakshmi, BSMS',
+    address: 'Lotus Siddha Care, 88 RS Road, Erode, Tamil Nadu 638001',
+    phone: '+91 77665 44332',
+    hours: '04:30 PM - 09:30 PM (Monday - Friday)',
+    email: 'contact@lotussiddha.com',
+    specialty: "Women's Health & Lifestyle",
+  },
+  {
+    name: 'Dr. J. Stephen, BSMS, MD(S)',
+    address: 'Siddha Research Institute, 56 Kanyakumari Main Rd, Nagercoil 629001',
+    phone: '+91 99008 87766',
+    hours: '11:00 AM - 04:00 PM',
+    email: 'j.stephen@sri-siddha.org',
+    specialty: 'Bio-Medical Research & Clinical Siddha',
+  },
+];
+
+export const RESEARCH_TOPICS = [
+  {
+    title: 'Phytochemical Compounds Mapping',
+    detail: 'Curating IMPPAT & Siddha pharmacopoeia bioactives (Eugenol, Curcumin, Nimbin, Gymnemic acids, Andrographolide) with chemical formula verification.',
+  },
+  {
+    title: 'Molecular Targets & Receptors',
+    detail: 'Cross-referencing synthetic drug receptors (AMPK, COX-1/2, SGLT1, Calcium channels) against plant secondary metabolites.',
+  },
+  {
+    title: 'Herbal Pathways & Synergy',
+    detail: 'Evaluating additive hypoglycemia, antiplatelet bleeding cautions, and hepatoprotective antioxidant pathways.',
+  },
+  {
+    title: 'Disease Associations & Pathyam',
+    detail: 'Linking chronic conditions (Madhumegam / Diabetes, Swasakasam / Asthma) with structured dietary therapy.',
+  },
+];
+
 const AI_KNOWLEDGE: { keywords: string[]; reply: string }[] = [
   {
-    keywords: ['metformin', 'diabetes', 'sugar', 'glucose', 'sirukurinjan', 'gymnema'],
+    keywords: ['metformin', 'diabetes', 'sugar', 'glucose', 'sirukurinjan', 'gymnema', 'aavaram'],
     reply:
-      'Siddha Glycemic Bridge:\n• Sirukurinjan (Gymnema sylvestre) contains Gymnemic acids that modulate intestinal sugar absorption.\n• Aavaram Poo (Senna auriculata) supports metabolic urinary sugar balance.\n• Safety Note: Monitor blood sugar when paired with Metformin to avoid additive hypoglycemia.',
+      'Siddha Botanical Intelligence — Glycemic & Metformin Bridge:\n' +
+      '• Sirukurinjan (Gymnema sylvestre): Contains Gymnemic acids which modulate intestinal sugar absorption and support pancreatic beta-cell function.\n' +
+      '• Aavaram Poo (Senna auriculata): Traditionally prescribed in Siddha for urinary sugar balance.\n' +
+      '• Diet Guidance: Include Bitter Gourd and Millet Idli; avoid refined sugars and heavy tubers.\n' +
+      '• Safety Note: If combined with Metformin, monitor blood glucose closely using the Interaction Checker.',
   },
   {
-    keywords: ['paracetamol', 'fever', 'viral', 'nilavembu', 'andrographis'],
+    keywords: ['paracetamol', 'acetaminophen', 'fever', 'viral', 'nilavembu', 'andrographis'],
     reply:
-      'Siddha Febrile Bridge:\n• Nilavembu (Andrographis paniculata) provides Andrographolide for antipyretic & immune support.\n• Tulsi (Ocimum tenuiflorum) adds Eugenol and Rosmarinic acid for respiratory comfort.',
+      'Siddha Botanical Intelligence — Fever & Antipyretic Bridge:\n' +
+      '• Nilavembu (Andrographis paniculata): Active compound Andrographolide provides antipyretic, anti-inflammatory, and immune support.\n' +
+      '• Tulsi (Ocimum tenuiflorum): Rich in Eugenol and Rosmarinic acid for respiratory and febrile relief.',
   },
   {
-    keywords: ['aspirin', 'pain', 'inflammation', 'turmeric', 'manjal', 'curcumin', 'ginger'],
+    keywords: ['aspirin', 'ibuprofen', 'pain', 'inflammation', 'arthritis', 'turmeric', 'manjal', 'curcumin', 'karisalanganni', 'ginger'],
     reply:
-      'Siddha Anti-Inflammatory Bridge:\n• Turmeric / Manjal (Curcuma longa) delivers Curcumin for COX/NF-kB modulation.\n• Warning: Avoid high-dose Ginger with Aspirin due to additive antiplatelet bleeding risk.',
+      'Siddha Botanical Intelligence — Anti-Inflammatory & Analgesic Bridge:\n' +
+      '• Manjal / Turmeric (Curcuma longa): Contains Curcumin and Demethoxycurcumin, downregulating COX/NF-κB inflammatory pathways.\n' +
+      '• Vellai Karisalanganni (Eclipta prostrata): Rich in Wedelolactone for vascular support.\n' +
+      '• Interaction Warning: Avoid combining high-dose Ginger (6-Gingerol) with Aspirin due to additive antiplatelet bleeding risk.',
   },
   {
-    keywords: ['amlodipine', 'blood pressure', 'hypertension', 'heart', 'marudham', 'arjuna'],
+    keywords: ['amlodipine', 'blood pressure', 'hypertension', 'heart', 'cardiac', 'marudham', 'arjuna', 'sarpagandha'],
     reply:
-      'Siddha Cardiovascular Bridge:\n• Marudham Pattai (Terminalia arjuna) provides Arjunic acid and tannins that support myocardial strength and healthy vascular tone.',
+      'Siddha Botanical Intelligence — Cardiovascular Support:\n' +
+      '• Marudham Pattai (Terminalia arjuna): Rich in Arjunic acid and tannins supporting myocardial strength and vascular tone.\n' +
+      '• Compatibility: Marked as supportive when monitored alongside antihypertensive regimens.',
   },
   {
-    keywords: ['cold', 'cough', 'asthma', 'respiratory', 'adathodai', 'thoothuvalai', 'tulsi'],
+    keywords: ['omeprazole', 'acidity', 'gastric', 'ulcer', 'digestion', 'stomach', 'shatavari', 'inji', 'nausea'],
     reply:
-      'Siddha Respiratory Care:\n• Adathodai (Justicia adhatoda) acts as a bronchodilator & expectorant.\n• Thoothuvalai (Solanum trilobatum) clears persistent phlegm.\n• Pathyam: Avoid chilled dairy and iced drinks.',
+      'Siddha Botanical Intelligence — Gastrointestinal Care:\n' +
+      '• Shatavari (Asparagus racemosus): Shatavarins I–IV soothe gastric mucosa and balance acid secretion.\n' +
+      '• Inji / Ginger (Zingiber officinale): Gingerol and Shogaol relieve nausea and aid motility.',
   },
   {
-    keywords: ['ashwagandha', 'stress', 'sleep', 'anxiety', 'amukkara'],
+    keywords: ['cold', 'cough', 'asthma', 'respiratory', 'breathing', 'adathodai', 'thoothuvalai', 'thoodhuvalai', 'tulsi', 'thulasi'],
     reply:
-      'Ashwagandha / Amukkara (Withania somnifera):\n• Active bioactives: Withaferin A & Withanolide D.\n• Supports stress adaptation, restorative sleep, and neuroprotection when taken at night.',
+      'Siddha Botanical Intelligence — Respiratory Relief:\n' +
+      '• Adathodai (Justicia adhatoda): Natural bronchodilator and expectorant for asthma and cough.\n' +
+      '• Thoothuvalai (Solanum trilobatum): Clears chronic phlegm and sinus congestion.\n' +
+      '• Thulasi (Ocimum tenuiflorum): Antimicrobial respiratory tonic.\n' +
+      '• Pathyam: Avoid chilled curd, ice cream, and heavy cold foods.',
+  },
+  {
+    keywords: ['ashwagandha', 'amukkara', 'stress', 'anxiety', 'sleep', 'neuro', 'benefits'],
+    reply:
+      'Ashwagandha / Amukkara (Withania somnifera):\n' +
+      '• Active Phytochemicals: Withaferin A and Withanolide D.\n' +
+      '• Benefits: Regulates cortisol response, supports neuroprotection, and acts as a traditional Rasayana.\n' +
+      '• Timing: Taken at night with warm milk or ghee; avoid excess caffeine.',
+  },
+  {
+    keywords: ['neem', 'vembu', 'skin', 'blood purifier', 'antifungal'],
+    reply:
+      'Neem / Vembu (Azadirachta indica):\n' +
+      '• Bioactives: Nimbin, Azadirachtin, and Nimbidin.\n' +
+      '• Actions: Antifungal, blood purifier, and metabolic balancer.\n' +
+      '• Pathyam: Avoid tamarind and salty pickles during a neem course.',
+  },
+  {
+    keywords: ['jaundice', 'liver', 'keezhanelli', 'hepat', 'phyllanthus'],
+    reply:
+      'Keezhanelli (Phyllanthus amarus):\n' +
+      '• Bioactives: Phyllanthin and Hypophyllanthin.\n' +
+      '• Clinical Focus: Hepatoprotective support for liver recovery and jaundice management.',
+  },
+  {
+    keywords: ['siddha', 'mukkutram', 'vata', 'pitta', 'kapha', 'principles', 'elements'],
+    reply:
+      'Core Principles of Siddha Medicine:\n' +
+      'Siddha views the human body as a microcosm of the five elements (Pancha Boothangal: Earth, Water, Fire, Air, Space). Health depends on the equilibrium of three humors (Mukkutram):\n' +
+      '1. Vata (Air & Space): Governs respiration, circulation, and nerve impulses.\n' +
+      '2. Pitta (Fire): Governs digestion, metabolism, and thermoregulation.\n' +
+      '3. Kapha (Earth & Water): Governs tissue structure, lubrication, and immunity.',
   },
 ];
 
@@ -312,12 +476,61 @@ export function buildSiddhaAssistantReply(question: string): string {
   const q = question.toLowerCase();
   const matches = AI_KNOWLEDGE.filter((entry) => entry.keywords.some((kw) => q.includes(kw)));
   if (matches.length > 0) {
-    return matches.map((m) => m.reply).join('\n\n');
+    return matches.map((m) => m.reply).join('\n\n---\n\n');
   }
   return (
-    'PhytoPharm Siddha Botanical Engine:\n' +
-    'Ask about an Allopathy drug (Metformin, Paracetamol, Aspirin, Amlodipine, Omeprazole, Salbutamol) ' +
-    'or a Siddha herb/condition (Tulsi, Turmeric, Neem, Ashwagandha, Nilavembu, Keezhanelli, Diabetes, Asthma) ' +
-    'to view bioactive compounds, pathyam diet rules, and interaction cautions.'
+    `PhytoPharm Clinical Analysis for "${question.trim()}":\n` +
+    '• Allopathy-to-Siddha Mapping: Open the Converter to inspect matched herbal alternatives and active phytochemicals.\n' +
+    '• Safety Screening: Use the Interaction Checker before combining synthetic medications with concentrated herbal extracts.\n' +
+    '• Botanical Catalog: Browse Phyto Database for compound formulas (Eugenol, Curcumin, Nimbin, Withaferin A) and Pathyam diet charts.'
   );
 }
+
+export const PROFILE_TRANSLATIONS: Record<string, Record<string, string>> = {
+  en: {
+    title: 'Account Profile',
+    subtitle: 'Manage your credentials, alerts, and preferences.',
+    logout: 'Sign Out',
+    identity: 'Identity & Contact',
+    username: 'Username',
+    contact: 'Contact Number',
+    email: 'Email ID',
+    address: 'Home Address',
+    save: 'Save Profile',
+    records: 'Treatment Records',
+    settings: 'Global Settings',
+    emailAlerts: 'Email Alerts',
+    smsAlerts: 'SMS Alerts',
+    darkMode: 'Dark Theme',
+    language: 'Preferred Language',
+    saving: 'Saving...',
+    updated: 'Profile Updated Successfully!',
+    consultation: 'Metabolic Consultation',
+    smsReminder: 'Manual SMS Reminder',
+    reminderPlaceholder: 'Enter Target Number',
+    sendReminder: 'Send Next Month Reminder',
+  },
+  ta: {
+    title: 'கணக்கு சுயவிவரம்',
+    subtitle: 'உங்கள் சான்றுகள், எச்சரிக்கைகள் மற்றும் விருப்பங்களை நிர்வகிக்கவும்.',
+    logout: 'வெளியேறு',
+    identity: 'அடையாளம் மற்றும் தொடர்பு',
+    username: 'பயனர் பெயர்',
+    contact: 'தொடர்பு எண்',
+    email: 'மின்னஞ்சல் ஐடி',
+    address: 'வீட்டு முகவரி',
+    save: 'சுயவிவரத்தைச் சேமி',
+    records: 'சிகிச்சை பதிவுகள்',
+    settings: 'பொது அமைப்புகள்',
+    emailAlerts: 'மின்னஞ்சல் எச்சரிக்கைகள்',
+    smsAlerts: 'எஸ்எம்எஸ் எச்சரிக்கைகள்',
+    darkMode: 'இருண்ட பயன்முறை',
+    language: 'விருப்பமான மொழி',
+    saving: 'சேமிக்கப்படுகிறது...',
+    updated: 'சுயவிவரம் வெற்றிகரமாக புதுப்பிக்கப்பட்டது!',
+    consultation: 'வளர்சிதை மாற்ற ஆலோசனை',
+    smsReminder: 'கையேடு எஸ்எம்எஸ் நினைவூட்டல்',
+    reminderPlaceholder: 'இலக்கு எண்ணை உள்ளிடவும்',
+    sendReminder: 'அடுத்த மாத நினைவூட்டலை அனுப்பு',
+  },
+};

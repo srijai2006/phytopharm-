@@ -11,17 +11,29 @@ import {
   View,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { loadProfile, saveProfile, SessionUser, signOutUser, UserProfile } from '../lib/supabase';
-import { COLORS, sharedStyles } from '../theme';
+import { PROFILE_TRANSLATIONS } from '../data/siddhaData';
+import {
+  loadProfile,
+  saveProfile,
+  sendSmsReminder,
+  SessionUser,
+  signOutUser,
+  UserProfile,
+} from '../lib/supabase';
+import { ThemeColors } from '../theme';
 
 type Props = {
   user: SessionUser;
+  colors: ThemeColors;
+  onDarkModeChange: (dark: boolean) => void;
   onSignedOut: () => void;
 };
 
-export function ProfileScreen({ user, onSignedOut }: Props) {
+export function ProfileScreen({ user, colors, onDarkModeChange, onSignedOut }: Props) {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [smsNumber, setSmsNumber] = useState('');
+  const [sendingSms, setSendingSms] = useState(false);
   const [profile, setProfile] = useState<UserProfile>({
     username: user.username,
     email: user.email,
@@ -30,13 +42,17 @@ export function ProfileScreen({ user, onSignedOut }: Props) {
     preferred_lang: 'en',
     email_alerts: true,
     sms_alerts: true,
+    dark_mode: false,
   });
 
   useEffect(() => {
     let active = true;
     loadProfile(user)
       .then((p) => {
-        if (active) setProfile(p);
+        if (active) {
+          setProfile(p);
+          onDarkModeChange(Boolean(p.dark_mode));
+        }
       })
       .finally(() => {
         if (active) setLoading(false);
@@ -44,20 +60,33 @@ export function ProfileScreen({ user, onSignedOut }: Props) {
     return () => {
       active = false;
     };
-  }, [user]);
+  }, [user, onDarkModeChange]);
+
+  const t = PROFILE_TRANSLATIONS[profile.preferred_lang] || PROFILE_TRANSLATIONS.en;
 
   const handleSave = async () => {
     setSaving(true);
     try {
       const ok = await saveProfile(user, profile);
       Alert.alert(
-        ok ? 'Profile Saved' : 'Saved Locally',
+        ok ? t.updated : 'Saved Locally',
         ok
-          ? 'Your PhytoPharm profile has synced across your devices.'
+          ? 'Your profile, language & theme settings synced across your devices.'
           : 'Updated offline cache; cloud sync will retry later.'
       );
     } finally {
       setSaving(false);
+    }
+  };
+
+  const handleReminder = async () => {
+    if (!smsNumber.trim()) return;
+    setSendingSms(true);
+    try {
+      const msg = await sendSmsReminder(profile.email, smsNumber.trim(), profile.username);
+      Alert.alert(t.smsReminder, msg);
+    } finally {
+      setSendingSms(false);
     }
   };
 
@@ -67,40 +96,44 @@ export function ProfileScreen({ user, onSignedOut }: Props) {
   };
 
   return (
-    <ScrollView style={styles.root} contentContainerStyle={styles.content}>
-      <Text style={styles.heading}>Account Profile</Text>
-      <Text style={styles.subheading}>{`Signed in as ${user.email} (${user.provider})`}</Text>
+    <ScrollView style={{ flex: 1, backgroundColor: colors.bg }} contentContainerStyle={styles.content}>
+      <Text style={[styles.heading, { color: colors.text }]}>{t.title}</Text>
+      <Text style={[styles.sub, { color: colors.muted }]}>{`${t.subtitle} (${user.email})`}</Text>
 
       {loading ? (
-        <ActivityIndicator color={COLORS.primary} style={{ marginVertical: 24 }} />
+        <ActivityIndicator color={colors.primary} style={{ marginVertical: 24 }} />
       ) : (
         <View>
-          <View style={sharedStyles.card}>
-            <Text style={sharedStyles.label}>Username</Text>
+          <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
+            <Text style={[styles.sectionTitle, { color: colors.text }]}>{t.identity}</Text>
+
+            <Text style={[styles.label, { color: colors.muted }]}>{t.username}</Text>
             <TextInput
-              style={sharedStyles.input}
+              style={[styles.input, { backgroundColor: colors.inputBg, borderColor: colors.border, color: colors.text }]}
               value={profile.username}
               onChangeText={(v) => setProfile({ ...profile, username: v })}
             />
 
-            <Text style={sharedStyles.label}>Contact Phone</Text>
+            <Text style={[styles.label, { color: colors.muted }]}>{t.contact}</Text>
             <TextInput
-              style={sharedStyles.input}
+              style={[styles.input, { backgroundColor: colors.inputBg, borderColor: colors.border, color: colors.text }]}
               value={profile.contact}
               onChangeText={(v) => setProfile({ ...profile, contact: v })}
               placeholder="+91 9876543210"
+              placeholderTextColor={colors.muted}
               keyboardType="phone-pad"
             />
 
-            <Text style={sharedStyles.label}>Address</Text>
+            <Text style={[styles.label, { color: colors.muted }]}>{t.address}</Text>
             <TextInput
-              style={sharedStyles.input}
+              style={[styles.input, { backgroundColor: colors.inputBg, borderColor: colors.border, color: colors.text }]}
               value={profile.address}
               onChangeText={(v) => setProfile({ ...profile, address: v })}
               placeholder="City, State"
+              placeholderTextColor={colors.muted}
             />
 
-            <Text style={sharedStyles.label}>Preferred Language</Text>
+            <Text style={[styles.label, { color: colors.muted }]}>{t.language}</Text>
             <View style={styles.langRow}>
               {[
                 ['en', 'English'],
@@ -108,14 +141,18 @@ export function ProfileScreen({ user, onSignedOut }: Props) {
               ].map(([code, label]) => (
                 <TouchableOpacity
                   key={code}
-                  style={[styles.langBtn, profile.preferred_lang === code && styles.langBtnActive]}
+                  style={[
+                    styles.langBtn,
+                    { backgroundColor: profile.preferred_lang === code ? colors.primaryDark : colors.inputBg },
+                  ]}
                   onPress={() => setProfile({ ...profile, preferred_lang: code })}
                 >
                   <Text
-                    style={[
-                      styles.langText,
-                      profile.preferred_lang === code && styles.langTextActive,
-                    ]}
+                    style={{
+                      fontSize: 13,
+                      fontWeight: '700',
+                      color: profile.preferred_lang === code ? '#FFFFFF' : colors.muted,
+                    }}
                   >
                     {label}
                   </Text>
@@ -123,34 +160,75 @@ export function ProfileScreen({ user, onSignedOut }: Props) {
               ))}
             </View>
 
-            <View style={styles.switchRow}>
-              <Text style={styles.switchLabel}>Email Alerts</Text>
+            <View style={[styles.switchRow, { borderColor: colors.border }]}>
+              <Text style={[styles.switchLabel, { color: colors.text }]}>{t.darkMode}</Text>
+              <Switch
+                value={profile.dark_mode}
+                onValueChange={(v) => {
+                  setProfile({ ...profile, dark_mode: v });
+                  onDarkModeChange(v);
+                }}
+                trackColor={{ true: colors.primary }}
+              />
+            </View>
+
+            <View style={[styles.switchRow, { borderColor: colors.border }]}>
+              <Text style={[styles.switchLabel, { color: colors.text }]}>{t.emailAlerts}</Text>
               <Switch
                 value={profile.email_alerts}
                 onValueChange={(v) => setProfile({ ...profile, email_alerts: v })}
-                trackColor={{ true: COLORS.primary }}
+                trackColor={{ true: colors.primary }}
               />
             </View>
-            <View style={styles.switchRow}>
-              <Text style={styles.switchLabel}>SMS Alerts</Text>
+
+            <View style={[styles.switchRow, { borderColor: colors.border }]}>
+              <Text style={[styles.switchLabel, { color: colors.text }]}>{t.smsAlerts}</Text>
               <Switch
                 value={profile.sms_alerts}
                 onValueChange={(v) => setProfile({ ...profile, sms_alerts: v })}
-                trackColor={{ true: COLORS.primary }}
+                trackColor={{ true: colors.primary }}
               />
             </View>
 
-            <TouchableOpacity style={sharedStyles.primaryBtn} onPress={handleSave} disabled={saving}>
+            <TouchableOpacity style={[styles.btn, { backgroundColor: colors.primary }]} onPress={() => void handleSave()} disabled={saving}>
               <Ionicons name="save" size={18} color="#FFFFFF" />
-              <Text style={sharedStyles.primaryBtnText}>
-                {saving ? 'Saving...' : 'Save Profile'}
-              </Text>
+              <Text style={styles.btnText}>{saving ? t.saving : t.save}</Text>
             </TouchableOpacity>
           </View>
 
-          <TouchableOpacity style={styles.logoutBtn} onPress={handleLogout}>
-            <Ionicons name="log-out-outline" size={18} color={COLORS.danger} />
-            <Text style={styles.logoutText}>Sign Out</Text>
+          <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
+            <Text style={[styles.sectionTitle, { color: colors.text }]}>{t.records}</Text>
+            <Text style={{ color: colors.primaryDark, fontWeight: '800', fontSize: 14 }}>
+              {`CONS-1 • ${t.consultation} (Current Month)`}
+            </Text>
+          </View>
+
+          <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
+            <Text style={[styles.sectionTitle, { color: colors.text }]}>{t.smsReminder}</Text>
+            <TextInput
+              style={[styles.input, { backgroundColor: colors.inputBg, borderColor: colors.border, color: colors.text }]}
+              placeholder={t.reminderPlaceholder}
+              placeholderTextColor={colors.muted}
+              value={smsNumber}
+              onChangeText={setSmsNumber}
+              keyboardType="phone-pad"
+            />
+            <TouchableOpacity
+              style={[styles.btn, { backgroundColor: '#0F172A' }]}
+              onPress={() => void handleReminder()}
+              disabled={sendingSms}
+            >
+              <Ionicons name="send" size={16} color="#FFFFFF" />
+              <Text style={styles.btnText}>{sendingSms ? 'Sending...' : t.sendReminder}</Text>
+            </TouchableOpacity>
+          </View>
+
+          <TouchableOpacity
+            style={[styles.logoutBtn, { backgroundColor: colors.dangerSoft, borderColor: '#FECACA' }]}
+            onPress={() => void handleLogout()}
+          >
+            <Ionicons name="log-out-outline" size={18} color={colors.danger} />
+            <Text style={{ color: colors.danger, fontSize: 15, fontWeight: '800' }}>{t.logout}</Text>
           </TouchableOpacity>
         </View>
       )}
@@ -159,34 +237,18 @@ export function ProfileScreen({ user, onSignedOut }: Props) {
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1, backgroundColor: COLORS.bg },
   content: { padding: 16, paddingBottom: 32 },
-  heading: { fontSize: 26, fontWeight: '900', color: COLORS.text },
-  subheading: { fontSize: 13, color: COLORS.muted, marginTop: 4, marginBottom: 16 },
-  langRow: { flexDirection: 'row', gap: 8, marginBottom: 14 },
-  langBtn: { flex: 1, paddingVertical: 10, borderRadius: 10, backgroundColor: '#F1F5F9', alignItems: 'center' },
-  langBtnActive: { backgroundColor: COLORS.primaryDark },
-  langText: { fontSize: 13, fontWeight: '700', color: COLORS.muted },
-  langTextActive: { color: '#FFFFFF' },
-  switchRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    paddingVertical: 10,
-    borderTopWidth: 1,
-    borderColor: '#F1F5F9',
-  },
-  switchLabel: { fontSize: 14, fontWeight: '600', color: COLORS.text },
-  logoutBtn: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 8,
-    paddingVertical: 14,
-    borderRadius: 14,
-    backgroundColor: COLORS.dangerSoft,
-    borderWidth: 1,
-    borderColor: '#FECACA',
-  },
-  logoutText: { color: COLORS.danger, fontSize: 15, fontWeight: '800' },
+  heading: { fontSize: 24, fontWeight: '900' },
+  sub: { fontSize: 13, marginTop: 4, marginBottom: 14 },
+  card: { borderRadius: 18, padding: 16, borderWidth: 1, marginBottom: 14 },
+  sectionTitle: { fontSize: 16, fontWeight: '800', marginBottom: 10 },
+  label: { fontSize: 11, fontWeight: '800', textTransform: 'uppercase', letterSpacing: 0.6, marginBottom: 6 },
+  input: { borderRadius: 12, borderWidth: 1, paddingHorizontal: 14, paddingVertical: 11, fontSize: 15, marginBottom: 12 },
+  langRow: { flexDirection: 'row', gap: 8, marginBottom: 12 },
+  langBtn: { flex: 1, paddingVertical: 10, borderRadius: 10, alignItems: 'center' },
+  switchRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingVertical: 10, borderTopWidth: 1 },
+  switchLabel: { fontSize: 14, fontWeight: '600' },
+  btn: { marginTop: 8, borderRadius: 14, paddingVertical: 14, alignItems: 'center', justifyContent: 'center', flexDirection: 'row', gap: 8 },
+  btnText: { color: '#FFFFFF', fontSize: 15, fontWeight: '800' },
+  logoutBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, paddingVertical: 14, borderRadius: 14, borderWidth: 1 },
 });

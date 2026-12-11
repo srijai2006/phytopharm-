@@ -11,7 +11,13 @@ import {
   View,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { isSupabaseConfigured, registerUser, SessionUser, signInUser } from '../lib/supabase';
+import {
+  enterGuestPreview,
+  isSupabaseConfigured,
+  registerUser,
+  SessionUser,
+  signInUser,
+} from '../lib/supabase';
 import { COLORS, sharedStyles } from '../theme';
 
 type Props = {
@@ -55,7 +61,7 @@ export function AuthScreen({ onAuthenticated }: Props) {
         if (res.needsConfirmation) {
           setNotice({
             type: 'success',
-            text: 'Account created! Check your inbox to confirm, or sign in once confirmed.',
+            text: 'Account created! Check your inbox to confirm, or explore via Enter Platform below.',
           });
           return;
         }
@@ -64,6 +70,11 @@ export function AuthScreen({ onAuthenticated }: Props) {
     } finally {
       setLoading(false);
     }
+  };
+
+  const handleEnterPlatform = async () => {
+    const guest = await enterGuestPreview();
+    onAuthenticated(guest);
   };
 
   return (
@@ -175,9 +186,13 @@ export function AuthScreen({ onAuthenticated }: Props) {
             )}
           </TouchableOpacity>
 
+          <TouchableOpacity style={styles.guestBtn} onPress={handleEnterPlatform}>
+            <Text style={styles.guestBtnText}>Enter Platform (Explore All Modules)</Text>
+          </TouchableOpacity>
+
           <Text style={styles.syncHint}>
             {isSupabaseConfigured
-              ? 'Supabase Cloud Sync Active — Same account works on Web & Android.'
+              ? 'Supabase Cloud Sync Active — Same account works on Web & Mobile.'
               : 'Offline Storage Mode — Set EXPO_PUBLIC_SUPABASE_URL to enable cloud sync.'}
           </Text>
         </View>
@@ -213,5 +228,14 @@ const styles = StyleSheet.create({
   segText: { fontSize: 14, fontWeight: '700', color: COLORS.muted },
   segTextActive: { color: COLORS.primaryDark },
   noticeBox: { padding: 12, borderRadius: 12, borderWidth: 1, marginBottom: 12 },
+  guestBtn: {
+    marginTop: 10,
+    paddingVertical: 12,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    alignItems: 'center',
+  },
+  guestBtnText: { fontSize: 13, fontWeight: '800', color: COLORS.primaryDark },
   syncHint: { fontSize: 11, color: COLORS.muted, textAlign: 'center', marginTop: 14 },
 });

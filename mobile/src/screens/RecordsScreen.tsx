@@ -2,7 +2,9 @@ import React, { useCallback, useEffect, useState } from 'react';
 import {
   ActivityIndicator,
   Alert,
+  Linking,
   ScrollView,
+  Share,
   StyleSheet,
   Text,
   TextInput,
@@ -10,6 +12,7 @@ import {
   View,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { SPECIALISTS_LIST } from '../data/siddhaData';
 import {
   bookConsultation,
   ConsultationRecord,
@@ -20,25 +23,32 @@ import {
   PrescriptionRecord,
   SessionUser,
 } from '../lib/supabase';
-import { COLORS, sharedStyles } from '../theme';
+import { ThemeColors } from '../theme';
+
+export type CareTab = 'rx' | 'consults' | 'specialists';
 
 type Props = {
   user: SessionUser;
+  colors: ThemeColors;
+  initialTab?: CareTab;
 };
 
-export function RecordsScreen({ user }: Props) {
-  const [section, setSection] = useState<'rx' | 'consults'>('rx');
+export function RecordsScreen({ user, colors, initialTab = 'rx' }: Props) {
+  const [section, setSection] = useState<CareTab>(initialTab);
+
+  useEffect(() => {
+    setSection(initialTab);
+  }, [initialTab]);
+
   const [loading, setLoading] = useState(true);
   const [prescriptions, setPrescriptions] = useState<PrescriptionRecord[]>([]);
   const [consultations, setConsultations] = useState<ConsultationRecord[]>([]);
 
-  // New Rx form
   const [condition, setCondition] = useState('');
   const [doctor, setDoctor] = useState('Dr. A. Rajkumar, BSMS');
   const [medName, setMedName] = useState('');
   const [siddhaAlt, setSiddhaAlt] = useState('');
 
-  // New Consultation form
   const [consultType, setConsultType] = useState<'Appointment' | 'Chat' | 'Video'>('Video');
   const [specialist, setSpecialist] = useState('Dr. A. Rajkumar, BSMS');
   const [dateStr, setDateStr] = useState('2026-12-15 10:30 AM');
@@ -79,6 +89,16 @@ export function RecordsScreen({ user }: Props) {
     setPrescriptions((prev) => prev.filter((p) => p.id !== rxId));
   };
 
+  const handleShareRx = async (rx: PrescriptionRecord) => {
+    const meds = rx.medicines
+      .map((m) => `- ${m.name} -> Siddha: ${m.siddhaAlternative} (${m.frequency})`)
+      .join('\n');
+    await Share.share({
+      title: `PhytoPharm Prescription ${rx.id}`,
+      message: `PhytoPharm Prescription ${rx.id}\nDate: ${rx.date}\nDoctor: ${rx.doctor}\nCondition: ${rx.condition}\n${meds}`,
+    });
+  };
+
   const handleBook = async () => {
     const booked = await bookConsultation(user, specialist, consultType, dateStr, notes);
     setConsultations((prev) => [booked, ...prev]);
@@ -87,147 +107,203 @@ export function RecordsScreen({ user }: Props) {
   };
 
   return (
-    <ScrollView style={styles.root} contentContainerStyle={styles.content}>
+    <ScrollView style={{ flex: 1, backgroundColor: colors.bg }} contentContainerStyle={styles.content}>
       <View style={styles.headerRow}>
         <View>
-          <Text style={styles.heading}>Patient Records</Text>
-          <Text style={styles.subheading}>Synced across Web & Android via Supabase</Text>
+          <Text style={[styles.heading, { color: colors.text }]}>Patient Care & Records</Text>
+          <Text style={[styles.sub, { color: colors.muted }]}>
+            Prescriptions, consultations & verified Siddha specialists
+          </Text>
         </View>
-        <TouchableOpacity onPress={refresh} style={styles.refreshBtn}>
-          <Ionicons name="refresh" size={18} color={COLORS.primaryDark} />
+        <TouchableOpacity
+          onPress={refresh}
+          style={[styles.refreshBtn, { backgroundColor: colors.primarySoft }]}
+        >
+          <Ionicons name="refresh" size={18} color={colors.primaryDark} />
         </TouchableOpacity>
       </View>
 
       <View style={styles.pillRow}>
-        <TouchableOpacity
-          style={[styles.pill, section === 'rx' && styles.pillActive]}
-          onPress={() => setSection('rx')}
-        >
-          <Text style={[styles.pillText, section === 'rx' && styles.pillTextActive]}>
-            Prescriptions ({prescriptions.length})
-          </Text>
-        </TouchableOpacity>
-        <TouchableOpacity
-          style={[styles.pill, section === 'consults' && styles.pillActive]}
-          onPress={() => setSection('consults')}
-        >
-          <Text style={[styles.pillText, section === 'consults' && styles.pillTextActive]}>
-            Consultations ({consultations.length})
-          </Text>
-        </TouchableOpacity>
+        {(
+          [
+            ['rx', `Rx (${prescriptions.length})`],
+            ['consults', `Consults (${consultations.length})`],
+            ['specialists', 'Specialists (5)'],
+          ] as [CareTab, string][]
+        ).map(([k, lbl]) => (
+          <TouchableOpacity
+            key={k}
+            style={[styles.pill, { backgroundColor: section === k ? colors.primaryDark : colors.inputBg }]}
+            onPress={() => setSection(k)}
+          >
+            <Text style={[styles.pillText, { color: section === k ? '#FFFFFF' : colors.muted }]}>
+              {lbl}
+            </Text>
+          </TouchableOpacity>
+        ))}
       </View>
 
       {loading ? (
-        <ActivityIndicator color={COLORS.primary} style={{ marginVertical: 24 }} />
+        <ActivityIndicator color={colors.primary} style={{ marginVertical: 24 }} />
       ) : section === 'rx' ? (
         <View>
-          <View style={sharedStyles.card}>
-            <Text style={styles.cardTitle}>Save New Prescription</Text>
+          <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
+            <Text style={[styles.cardTitle, { color: colors.text }]}>Save New Prescription</Text>
             <TextInput
-              style={sharedStyles.input}
+              style={[styles.input, { backgroundColor: colors.inputBg, borderColor: colors.border, color: colors.text }]}
               placeholder="Condition (e.g. Type 2 Diabetes)"
+              placeholderTextColor={colors.muted}
               value={condition}
               onChangeText={setCondition}
             />
             <TextInput
-              style={sharedStyles.input}
+              style={[styles.input, { backgroundColor: colors.inputBg, borderColor: colors.border, color: colors.text }]}
               placeholder="Doctor Name"
+              placeholderTextColor={colors.muted}
               value={doctor}
               onChangeText={setDoctor}
             />
             <TextInput
-              style={sharedStyles.input}
+              style={[styles.input, { backgroundColor: colors.inputBg, borderColor: colors.border, color: colors.text }]}
               placeholder="Allopathy Medicine (e.g. Metformin 500mg)"
+              placeholderTextColor={colors.muted}
               value={medName}
               onChangeText={setMedName}
             />
             <TextInput
-              style={sharedStyles.input}
+              style={[styles.input, { backgroundColor: colors.inputBg, borderColor: colors.border, color: colors.text }]}
               placeholder="Siddha Alternative (e.g. Sirukurinjan)"
+              placeholderTextColor={colors.muted}
               value={siddhaAlt}
               onChangeText={setSiddhaAlt}
             />
-            <TouchableOpacity style={sharedStyles.primaryBtn} onPress={handleAddRx}>
+            <TouchableOpacity style={[styles.btn, { backgroundColor: colors.primary }]} onPress={handleAddRx}>
               <Ionicons name="add-circle" size={18} color="#FFFFFF" />
-              <Text style={sharedStyles.primaryBtnText}>Save Prescription</Text>
+              <Text style={styles.btnText}>Save Prescription</Text>
             </TouchableOpacity>
           </View>
 
           {prescriptions.map((rx) => (
-            <View key={rx.id} style={sharedStyles.card}>
+            <View key={rx.id} style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
               <View style={styles.rxHeader}>
                 <View style={{ flex: 1 }}>
-                  <Text style={styles.rxCode}>{`${rx.id} • ${rx.date}`}</Text>
-                  <Text style={styles.cardTitle}>{rx.condition}</Text>
-                  <Text style={styles.meta}>{rx.doctor}</Text>
+                  <Text style={{ fontSize: 11, fontWeight: '800', color: colors.primaryDark }}>
+                    {`${rx.id} • ${rx.date} • ${rx.status}`}
+                  </Text>
+                  <Text style={[styles.cardTitle, { color: colors.text }]}>{rx.condition}</Text>
+                  <Text style={{ fontSize: 13, color: colors.muted }}>{rx.doctor}</Text>
                 </View>
-                <TouchableOpacity onPress={() => handleDeleteRx(rx.id)} style={{ padding: 6 }}>
-                  <Ionicons name="trash-outline" size={20} color={COLORS.danger} />
+                <TouchableOpacity onPress={() => void handleShareRx(rx)} style={{ padding: 6 }}>
+                  <Ionicons name="share-outline" size={20} color={colors.primary} />
+                </TouchableOpacity>
+                <TouchableOpacity onPress={() => void handleDeleteRx(rx.id)} style={{ padding: 6 }}>
+                  <Ionicons name="trash-outline" size={20} color={colors.danger} />
                 </TouchableOpacity>
               </View>
               {rx.medicines.map((m, idx) => (
-                <Text key={`${rx.id}-${idx}`} style={styles.medRow}>
+                <Text key={`${rx.id}-${idx}`} style={{ fontSize: 13, color: colors.text, marginTop: 4, fontWeight: '600' }}>
                   {`• ${m.name} -> ${m.siddhaAlternative} (${m.frequency})`}
                 </Text>
               ))}
             </View>
           ))}
         </View>
-      ) : (
+      ) : section === 'consults' ? (
         <View>
-          <View style={sharedStyles.card}>
-            <Text style={styles.cardTitle}>Book Specialist Consultation</Text>
+          <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
+            <Text style={[styles.cardTitle, { color: colors.text }]}>Book Specialist Consultation</Text>
             <View style={styles.pillRow}>
               {(['Appointment', 'Chat', 'Video'] as const).map((t) => (
                 <TouchableOpacity
                   key={t}
-                  style={[styles.pill, consultType === t && styles.pillActive]}
+                  style={[
+                    styles.pill,
+                    { backgroundColor: consultType === t ? colors.primaryDark : colors.inputBg },
+                  ]}
                   onPress={() => setConsultType(t)}
                 >
-                  <Text style={[styles.pillText, consultType === t && styles.pillTextActive]}>
+                  <Text style={[styles.pillText, { color: consultType === t ? '#FFFFFF' : colors.muted }]}>
                     {t}
                   </Text>
                 </TouchableOpacity>
               ))}
             </View>
             <TextInput
-              style={sharedStyles.input}
+              style={[styles.input, { backgroundColor: colors.inputBg, borderColor: colors.border, color: colors.text }]}
               placeholder="Specialist Name"
+              placeholderTextColor={colors.muted}
               value={specialist}
               onChangeText={setSpecialist}
             />
             <TextInput
-              style={sharedStyles.input}
+              style={[styles.input, { backgroundColor: colors.inputBg, borderColor: colors.border, color: colors.text }]}
               placeholder="Preferred Date & Time"
+              placeholderTextColor={colors.muted}
               value={dateStr}
               onChangeText={setDateStr}
             />
             <TextInput
-              style={sharedStyles.input}
+              style={[styles.input, { backgroundColor: colors.inputBg, borderColor: colors.border, color: colors.text }]}
               placeholder="Symptoms or notes"
+              placeholderTextColor={colors.muted}
               value={notes}
               onChangeText={setNotes}
             />
-            <TouchableOpacity style={sharedStyles.primaryBtn} onPress={handleBook}>
+            <TouchableOpacity style={[styles.btn, { backgroundColor: colors.primary }]} onPress={() => void handleBook()}>
               <Ionicons name="calendar" size={18} color="#FFFFFF" />
-              <Text style={sharedStyles.primaryBtnText}>Schedule Consultation</Text>
+              <Text style={styles.btnText}>Schedule Consultation</Text>
             </TouchableOpacity>
           </View>
 
           {consultations.length === 0 ? (
-            <View style={sharedStyles.card}>
-              <Text style={styles.meta}>No consultations booked yet.</Text>
+            <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
+              <Text style={{ color: colors.muted }}>No consultations booked yet.</Text>
             </View>
           ) : (
             consultations.map((c) => (
-              <View key={c.id} style={sharedStyles.card}>
-                <Text style={styles.rxCode}>{`${c.consultation_type} • ${c.status}`}</Text>
-                <Text style={styles.cardTitle}>{c.specialist_name}</Text>
-                <Text style={styles.meta}>{c.scheduled_date}</Text>
-                {c.notes ? <Text style={styles.medRow}>{c.notes}</Text> : null}
+              <View key={c.id} style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
+                <Text style={{ fontSize: 11, fontWeight: '800', color: colors.primaryDark }}>
+                  {`${c.consultation_type} • ${c.status}`}
+                </Text>
+                <Text style={[styles.cardTitle, { color: colors.text }]}>{c.specialist_name}</Text>
+                <Text style={{ color: colors.muted, fontSize: 13 }}>{c.scheduled_date}</Text>
+                {c.notes ? <Text style={{ color: colors.text, marginTop: 4 }}>{c.notes}</Text> : null}
               </View>
             ))
           )}
+        </View>
+      ) : (
+        <View>
+          {SPECIALISTS_LIST.map((doc) => (
+            <View key={doc.email} style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
+              <Text style={{ fontSize: 11, fontWeight: '800', color: colors.primaryDark }}>{doc.specialty}</Text>
+              <Text style={[styles.cardTitle, { color: colors.text, marginTop: 2 }]}>{doc.name}</Text>
+              <Text style={{ fontSize: 13, color: colors.muted, marginBottom: 4 }}>{doc.address}</Text>
+              <Text style={{ fontSize: 12, color: colors.text, marginBottom: 4 }}>{`Hours: ${doc.hours}`}</Text>
+              <Text style={{ fontSize: 12, color: colors.primaryDark, fontWeight: '700', marginBottom: 10 }}>
+                {`${doc.phone} • ${doc.email}`}
+              </Text>
+              <View style={{ flexDirection: 'row', gap: 8 }}>
+                <TouchableOpacity
+                  style={[styles.smallBtn, { backgroundColor: colors.primarySoft }]}
+                  onPress={() => void Linking.openURL(`tel:${doc.phone.replace(/\s+/g, '')}`)}
+                >
+                  <Ionicons name="call" size={14} color={colors.primaryDark} />
+                  <Text style={{ color: colors.primaryDark, fontWeight: '800', fontSize: 12 }}>Call</Text>
+                </TouchableOpacity>
+                <TouchableOpacity
+                  style={[styles.smallBtn, { backgroundColor: colors.primary }]}
+                  onPress={() => {
+                    setSpecialist(doc.name);
+                    setSection('consults');
+                  }}
+                >
+                  <Ionicons name="calendar" size={14} color="#FFFFFF" />
+                  <Text style={{ color: '#FFFFFF', fontWeight: '800', fontSize: 12 }}>Book Visit</Text>
+                </TouchableOpacity>
+              </View>
+            </View>
+          ))}
         </View>
       )}
     </ScrollView>
@@ -235,20 +311,19 @@ export function RecordsScreen({ user }: Props) {
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1, backgroundColor: COLORS.bg },
   content: { padding: 16, paddingBottom: 32 },
   headerRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 },
-  heading: { fontSize: 26, fontWeight: '900', color: COLORS.text },
-  subheading: { fontSize: 12, color: COLORS.muted, marginTop: 2 },
-  refreshBtn: { backgroundColor: COLORS.primarySoft, padding: 10, borderRadius: 12 },
+  heading: { fontSize: 24, fontWeight: '900' },
+  sub: { fontSize: 12, marginTop: 2 },
+  refreshBtn: { padding: 10, borderRadius: 12 },
   pillRow: { flexDirection: 'row', gap: 8, marginBottom: 14 },
-  pill: { flex: 1, paddingVertical: 10, borderRadius: 12, backgroundColor: '#E2E8F0', alignItems: 'center' },
-  pillActive: { backgroundColor: COLORS.primaryDark },
-  pillText: { fontSize: 13, fontWeight: '700', color: COLORS.muted },
-  pillTextActive: { color: '#FFFFFF' },
-  cardTitle: { fontSize: 16, fontWeight: '800', color: COLORS.text, marginBottom: 6 },
+  pill: { flex: 1, paddingVertical: 10, borderRadius: 12, alignItems: 'center' },
+  pillText: { fontSize: 12, fontWeight: '700' },
+  card: { borderRadius: 18, padding: 16, borderWidth: 1, marginBottom: 14 },
+  cardTitle: { fontSize: 16, fontWeight: '800', marginBottom: 6 },
   rxHeader: { flexDirection: 'row', alignItems: 'flex-start', marginBottom: 6 },
-  rxCode: { fontSize: 11, fontWeight: '800', color: COLORS.primaryDark, marginBottom: 2 },
-  meta: { fontSize: 13, color: COLORS.muted },
-  medRow: { fontSize: 13, color: COLORS.text, marginTop: 4, fontWeight: '600' },
+  input: { borderRadius: 12, borderWidth: 1, paddingHorizontal: 14, paddingVertical: 11, fontSize: 15, marginBottom: 12 },
+  btn: { borderRadius: 14, paddingVertical: 14, alignItems: 'center', justifyContent: 'center', flexDirection: 'row', gap: 8 },
+  btnText: { color: '#FFFFFF', fontSize: 15, fontWeight: '800' },
+  smallBtn: { flex: 1, paddingVertical: 10, borderRadius: 10, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6 },
 });

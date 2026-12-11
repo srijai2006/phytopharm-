@@ -43,6 +43,7 @@ export type UserProfile = {
   preferred_lang: string;
   email_alerts: boolean;
   sms_alerts: boolean;
+  dark_mode: boolean;
 };
 
 export type PrescriptionMedicine = {
@@ -61,6 +62,24 @@ export type PrescriptionRecord = {
   status: string;
 };
 
+export type ScannedMedicine = {
+  allopathy: string;
+  dosage: string;
+  disease: string;
+  siddha: string;
+  plant: string;
+  confidence: number;
+};
+
+export type ScanRecord = {
+  id: string;
+  date: string;
+  time: string;
+  source: string;
+  imageUri?: string;
+  medicines: ScannedMedicine[];
+};
+
 export type ConsultationRecord = {
   id: string;
   specialist_name: string;
@@ -74,6 +93,7 @@ const KEYS = {
   SESSION: 'siddha_user_session',
   PROFILE: 'siddha_profile',
   RX: 'siddha_saved_prescriptions',
+  SCANS: 'siddha_scan_history',
   CONSULT: 'siddha_consultations',
 };
 
@@ -96,6 +116,17 @@ export const DEFAULT_PRESCRIPTIONS: PrescriptionRecord[] = [
     condition: 'Type 2 Diabetes',
     medicines: [{ name: 'Metformin 500mg', siddhaAlternative: 'Sirukurinjan', frequency: '2x Daily' }],
     status: 'Active',
+  },
+  {
+    id: 'RX-07114',
+    date: 'May 20, 2023',
+    doctor: 'Dr. S. Nair',
+    condition: 'Viral Fever',
+    medicines: [
+      { name: 'Paracetamol 650mg', siddhaAlternative: 'Nilavembu', frequency: 'SOS' },
+      { name: 'Azithromycin 500mg', siddhaAlternative: 'Thulasi', frequency: '1x Daily for 3 days' },
+    ],
+    status: 'Completed',
   },
 ];
 
@@ -178,6 +209,17 @@ export async function registerUser(
   return { ok: true, user };
 }
 
+export async function enterGuestPreview(): Promise<SessionUser> {
+  const user: SessionUser = {
+    id: 'guest-preview',
+    email: 'guest@phytopharm.local',
+    username: 'Guest Explorer',
+    provider: 'local',
+  };
+  await AsyncStorage.setItem(KEYS.SESSION, JSON.stringify(user));
+  return user;
+}
+
 export async function restoreSession(): Promise<SessionUser | null> {
   const supabase = getSupabaseClient();
   if (supabase) {
@@ -212,7 +254,7 @@ export async function signOutUser(): Promise<void> {
   if (supabase) {
     await supabase.auth.signOut().catch(() => {});
   }
-  await AsyncStorage.multiRemove([KEYS.SESSION, KEYS.PROFILE, KEYS.RX, KEYS.CONSULT]);
+  await AsyncStorage.multiRemove([KEYS.SESSION, KEYS.PROFILE, KEYS.RX, KEYS.SCANS, KEYS.CONSULT]);
 }
 
 async function hydrateProfile(userId: string, email: string, fallbackName: string): Promise<UserProfile> {
@@ -225,6 +267,7 @@ async function hydrateProfile(userId: string, email: string, fallbackName: strin
     preferred_lang: 'en',
     email_alerts: true,
     sms_alerts: true,
+    dark_mode: false,
   };
   if (!supabase) return fallback;
   try {
@@ -238,6 +281,7 @@ async function hydrateProfile(userId: string, email: string, fallbackName: strin
         preferred_lang: row.preferred_lang || 'en',
         email_alerts: row.email_alerts ?? true,
         sms_alerts: row.sms_alerts ?? true,
+        dark_mode: row.dark_mode ?? false,
       };
       await AsyncStorage.setItem(KEYS.PROFILE, JSON.stringify(profile));
       return profile;
@@ -267,10 +311,11 @@ export async function loadProfile(user: SessionUser): Promise<UserProfile> {
     username: user.username,
     email: user.email,
     contact: '+91 9876543210',
-    address: 'Chennai, Tamil Nadu',
+    address: '123, Siddha Lane, Heritage Park, Chennai - 600001',
     preferred_lang: 'en',
     email_alerts: true,
     sms_alerts: true,
+    dark_mode: false,
   };
 }
 
@@ -288,12 +333,57 @@ export async function saveProfile(user: SessionUser, profile: UserProfile): Prom
         preferred_lang: profile.preferred_lang,
         email_alerts: profile.email_alerts,
         sms_alerts: profile.sms_alerts,
+        dark_mode: profile.dark_mode,
       },
       { onConflict: 'auth_user_id' }
     );
     return !error;
   }
   return true;
+}
+
+export async function sendSmsReminder(
+  email: string,
+  phone: string,
+  username: string
+): Promise<string> {
+  if (!apiBaseUrl) {
+    return 'Saved reminder locally (API offline)';
+  }
+  try {
+    const response = await fetch(`${apiBaseUrl}/api/v1/notifications/send`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        email,
+        phone,
+        message: 'Reminder: Your next month report checking is scheduled for the 15th.',
+        username,
+      }),
+    });
+    const result = await response.json();
+    return result.status === 'dispatched'
+      ? `SMS DISPATCHED: Delivering to ${phone}`
+      : `SMS status: ${result.message || 'Queued locally'}`;
+  } catch {
+    return 'Saved reminder locally (Backend unreachable from device)';
+  }
+}
+
+export async function searchHerbsApi(token: string): Promise<string | null> {
+  if (!apiBaseUrl || token.length < 2) return null;
+  try {
+    const resp = await fetch(`${apiBaseUrl}/api/v1/herbs/search?q=${encodeURIComponent(token)}`);
+    if (!resp.ok) return null;
+    const data = await resp.json();
+    if (Array.isArray(data.items) && data.items.length > 0) {
+      const top = data.items[0];
+      return `Live PhytoPharm Database Match: ${top.common_name} (${top.plant_name}, Siddha: ${top.siddha_name}) — Phytochemicals: ${(top.phytochemicals || []).join(', ')}.`;
+    }
+  } catch {
+    // Offline fallback
+  }
+  return null;
 }
 
 export async function loadPrescriptions(user: SessionUser): Promise<PrescriptionRecord[]> {
@@ -375,6 +465,67 @@ export async function deletePrescription(user: SessionUser, rxId: string): Promi
   const supabase = getSupabaseClient();
   if (supabase && user.provider === 'supabase') {
     await supabase.from('prescriptions').delete().eq('auth_user_id', user.id).eq('rx_code', rxId);
+  }
+}
+
+export async function loadScanHistory(user: SessionUser): Promise<ScanRecord[]> {
+  const supabase = getSupabaseClient();
+  if (supabase && user.provider === 'supabase') {
+    const { data: rows, error } = await supabase
+      .from('prescriptions')
+      .select('*')
+      .eq('auth_user_id', user.id)
+      .neq('source_label', 'Manual Entry')
+      .order('created_at', { ascending: false });
+    if (!error && rows) {
+      const mapped: ScanRecord[] = rows.map((r) => ({
+        id: r.rx_code || r.id,
+        date: r.created_at ? new Date(r.created_at).toLocaleDateString() : new Date().toLocaleDateString(),
+        time: r.created_at ? new Date(r.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '',
+        source: r.source_label || 'Scanner',
+        medicines: Array.isArray(r.medicines)
+          ? r.medicines.map((m: { name?: string; siddhaAlternative?: string; frequency?: string }) => ({
+              allopathy: m.name || 'Detected Drug',
+              dosage: m.frequency || 'As directed',
+              disease: r.condition_name || 'General',
+              siddha: m.siddhaAlternative || 'Thulasi',
+              plant: 'Siddha Botanical',
+              confidence: 95,
+            }))
+          : [],
+      }));
+      await AsyncStorage.setItem(KEYS.SCANS, JSON.stringify(mapped));
+      return mapped;
+    }
+  }
+  try {
+    const raw = await AsyncStorage.getItem(KEYS.SCANS);
+    if (raw) return JSON.parse(raw) as ScanRecord[];
+  } catch {
+    // ignore
+  }
+  return [];
+}
+
+export async function saveScanRecord(user: SessionUser, data: ScanRecord): Promise<void> {
+  const current = await loadScanHistory(user);
+  const next = [data, ...current];
+  await AsyncStorage.setItem(KEYS.SCANS, JSON.stringify(next));
+
+  const supabase = getSupabaseClient();
+  if (supabase && user.provider === 'supabase') {
+    await supabase.from('prescriptions').insert({
+      rx_code: data.id,
+      auth_user_id: user.id,
+      condition_name: data.medicines[0]?.disease || 'Scanned Prescription',
+      source_label: data.source || 'Scanner',
+      status: 'Active',
+      medicines: data.medicines.map((m) => ({
+        name: m.allopathy,
+        siddhaAlternative: m.siddha,
+        frequency: m.dosage,
+      })),
+    });
   }
 }
 

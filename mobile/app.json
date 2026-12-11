@@ -24,6 +24,15 @@
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "plugins": [
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "PhytoPharm needs photo access to scan saved prescriptions.",
+          "cameraPermission": "PhytoPharm needs camera access to capture prescription images."
+        }
+      ]
+    ]
   }
 }

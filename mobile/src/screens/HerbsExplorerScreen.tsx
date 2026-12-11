@@ -1,8 +1,22 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { buildSiddhaAssistantReply, HERB_DATABASE, HerbEntry } from '../data/siddhaData';
-import { COLORS, sharedStyles } from '../theme';
+import {
+  buildDynamicHerbEntry,
+  buildSiddhaAssistantReply,
+  HERB_DATABASE,
+  HerbEntry,
+  RESEARCH_TOPICS,
+} from '../data/siddhaData';
+import { searchHerbsApi } from '../lib/supabase';
+import { ThemeColors } from '../theme';
+
+export type HerbsTab = 'herbs' | 'assistant' | 'research';
+
+type Props = {
+  colors: ThemeColors;
+  initialTab?: HerbsTab;
+};
 
 type ChatItem = {
   id: string;
@@ -10,8 +24,14 @@ type ChatItem = {
   text: string;
 };
 
-export function HerbsExplorerScreen() {
-  const [mode, setMode] = useState<'herbs' | 'assistant'>('herbs');
+export function HerbsExplorerScreen({ colors, initialTab = 'herbs' }: Props) {
+  const [mode, setMode] = useState<HerbsTab>(initialTab);
+
+  useEffect(() => {
+    setMode(initialTab);
+  }, [initialTab]);
+
+  const [herbs, setHerbs] = useState<HerbEntry[]>(HERB_DATABASE);
   const [search, setSearch] = useState('');
   const [selected, setSelected] = useState<HerbEntry>(HERB_DATABASE[0]);
 
@@ -20,63 +40,85 @@ export function HerbsExplorerScreen() {
     {
       id: 'welcome',
       role: 'ai',
-      text: 'Ask about Metformin alternatives, respiratory herbs (Adathodai/Tulsi), turmeric interactions, or Siddha pathyam diet guidelines.',
+      text: 'Hello! I am your PhytoPharm AI Assistant. Ask me about Siddha herbs (Tulsi, Turmeric, Ashwagandha, Neem, Keezhanelli), drug alternatives (Metformin, Aspirin, Paracetamol), or Siddha Mukkutram principles.',
     },
   ]);
 
-  const filtered = HERB_DATABASE.filter(
+  const filtered = herbs.filter(
     (h) =>
       h.name.toLowerCase().includes(search.toLowerCase()) ||
       h.scientific.toLowerCase().includes(search.toLowerCase()) ||
       h.compounds.some((c) => c.toLowerCase().includes(search.toLowerCase()))
   );
 
-  const sendQuestion = (preset?: string) => {
+  const handleGlobalAnalyze = () => {
+    if (!search.trim()) return;
+    const generated = buildDynamicHerbEntry(search);
+    setHerbs((prev) => [generated, ...prev]);
+    setSelected(generated);
+  };
+
+  const sendQuestion = async (preset?: string) => {
     const q = (preset ?? prompt).trim();
     if (!q) return;
-    const reply = buildSiddhaAssistantReply(q);
-    setMessages((prev) => [
-      ...prev,
-      { id: `u-${Date.now()}`, role: 'user', text: q },
-      { id: `a-${Date.now() + 1}`, role: 'ai', text: reply },
-    ]);
+    const userId = `u-${Date.now()}`;
+    setMessages((prev) => [...prev, { id: userId, role: 'user', text: q }]);
     if (!preset) setPrompt('');
+
+    let reply = buildSiddhaAssistantReply(q);
+    if (!preset) {
+      const token = q.split(/\s+/)[0].replace(/[^A-Za-z0-9-]/g, '');
+      const liveMatch = await searchHerbsApi(token);
+      if (liveMatch) {
+        reply += `\n\n${liveMatch}`;
+      }
+    }
+    setMessages((prev) => [...prev, { id: `a-${Date.now() + 1}`, role: 'ai', text: reply }]);
   };
 
   return (
-    <ScrollView style={styles.root} contentContainerStyle={styles.content}>
-      <Text style={styles.heading}>Herbs & AI Assistant</Text>
-      <Text style={styles.subheading}>
-        Phytochemical directory, molecular markers, and interactive Siddha assistant.
+    <ScrollView style={{ flex: 1, backgroundColor: colors.bg }} contentContainerStyle={styles.content}>
+      <Text style={[styles.heading, { color: colors.text }]}>Phyto DB, AI & Research</Text>
+      <Text style={[styles.sub, { color: colors.muted }]}>
+        Phytochemical archives, Siddha AI assistant, and research insights.
       </Text>
 
       <View style={styles.pillRow}>
-        <TouchableOpacity
-          style={[styles.pill, mode === 'herbs' && styles.pillActive]}
-          onPress={() => setMode('herbs')}
-        >
-          <Text style={[styles.pillText, mode === 'herbs' && styles.pillTextActive]}>
-            Herb Database ({HERB_DATABASE.length})
-          </Text>
-        </TouchableOpacity>
-        <TouchableOpacity
-          style={[styles.pill, mode === 'assistant' && styles.pillActive]}
-          onPress={() => setMode('assistant')}
-        >
-          <Text style={[styles.pillText, mode === 'assistant' && styles.pillTextActive]}>
-            AI Assistant
-          </Text>
-        </TouchableOpacity>
+        {(
+          [
+            ['herbs', `Herbs (${herbs.length})`],
+            ['assistant', 'AI Assistant'],
+            ['research', 'Research'],
+          ] as [HerbsTab, string][]
+        ).map(([k, lbl]) => (
+          <TouchableOpacity
+            key={k}
+            style={[styles.pill, { backgroundColor: mode === k ? colors.primaryDark : colors.inputBg }]}
+            onPress={() => setMode(k)}
+          >
+            <Text style={[styles.pillText, { color: mode === k ? '#FFFFFF' : colors.muted }]}>{lbl}</Text>
+          </TouchableOpacity>
+        ))}
       </View>
 
-      {mode === 'herbs' ? (
+      {mode === 'herbs' && (
         <View>
           <TextInput
-            style={sharedStyles.input}
-            placeholder="Search herb, botanical name, or compound (e.g. Curcumin)"
+            style={[styles.input, { backgroundColor: colors.inputBg, borderColor: colors.border, color: colors.text }]}
+            placeholder="Search herb or type any plant to analyze..."
+            placeholderTextColor={colors.muted}
             value={search}
             onChangeText={setSearch}
           />
+          {filtered.length === 0 && search.trim().length > 0 && (
+            <TouchableOpacity
+              style={[styles.btn, { backgroundColor: colors.primary, marginBottom: 12 }]}
+              onPress={handleGlobalAnalyze}
+            >
+              <Ionicons name="sparkles" size={16} color="#FFFFFF" />
+              <Text style={styles.btnText}>{`Analyze "${search.trim()}" Phytochemicals`}</Text>
+            </TouchableOpacity>
+          )}
           <View style={styles.chipWrap}>
             {filtered.map((herb) => {
               const active = selected.id === herb.id;
@@ -84,12 +126,12 @@ export function HerbsExplorerScreen() {
                 <TouchableOpacity
                   key={herb.id}
                   style={[
-                    sharedStyles.chip,
-                    active && { backgroundColor: COLORS.primaryDark },
+                    styles.chip,
+                    { backgroundColor: active ? colors.primaryDark : colors.primarySoft },
                   ]}
                   onPress={() => setSelected(herb)}
                 >
-                  <Text style={[sharedStyles.chipText, active && { color: '#FFFFFF' }]}>
+                  <Text style={[styles.chipText, { color: active ? '#FFFFFF' : colors.primaryDark }]}>
                     {herb.name}
                   </Text>
                 </TouchableOpacity>
@@ -97,38 +139,52 @@ export function HerbsExplorerScreen() {
             })}
           </View>
 
-          <View style={sharedStyles.card}>
-            <Text style={styles.title}>{selected.name}</Text>
-            <Text style={styles.scientific}>{selected.scientific}</Text>
-            <Text style={styles.body}>{selected.description}</Text>
+          <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
+            <Text style={[styles.title, { color: colors.text }]}>{selected.name}</Text>
+            <Text style={[styles.scientific, { color: colors.primaryDark }]}>{selected.scientific}</Text>
+            <Text style={[styles.body, { color: colors.text }]}>{selected.description}</Text>
 
-            <View style={styles.formulaBox}>
-              <Text style={sharedStyles.label}>Primary Marker Compound</Text>
-              <Text style={styles.formulaText}>{`${selected.structureName} (${selected.structureFormula})`}</Text>
+            <View style={[styles.formulaBox, { backgroundColor: colors.inputBg }]}>
+              <Text style={[styles.label, { color: colors.muted }]}>Primary Marker Compound</Text>
+              <Text style={[styles.formulaText, { color: colors.text }]}>
+                {`${selected.structureName} (${selected.structureFormula})`}
+              </Text>
             </View>
 
-            <Text style={[sharedStyles.label, { marginTop: 10 }]}>Active Phytochemicals</Text>
-            <Text style={styles.body}>{selected.compounds.join(' • ')}</Text>
+            <Text style={[styles.label, { color: colors.muted, marginTop: 10 }]}>Active Phytochemicals</Text>
+            <Text style={[styles.body, { color: colors.text }]}>{selected.compounds.join(' • ')}</Text>
 
-            <Text style={[sharedStyles.label, { marginTop: 10 }]}>Pathyam Guidance ({selected.timing})</Text>
+            <Text style={[styles.label, { color: colors.muted, marginTop: 10 }]}>
+              {`Pathyam Guidance (${selected.timing})`}
+            </Text>
             {selected.recommend.map((item) => (
-              <Text key={item} style={{ color: COLORS.primaryDark, fontWeight: '600', marginBottom: 3 }}>
+              <Text key={item} style={{ color: colors.primaryDark, fontWeight: '600', marginBottom: 3 }}>
                 {`✓ ${item}`}
               </Text>
             ))}
             {selected.avoid.map((item) => (
-              <Text key={item} style={{ color: COLORS.danger, fontWeight: '600', marginBottom: 3 }}>
+              <Text key={item} style={{ color: colors.danger, fontWeight: '600', marginBottom: 3 }}>
                 {`✕ Avoid: ${item}`}
               </Text>
             ))}
           </View>
         </View>
-      ) : (
+      )}
+
+      {mode === 'assistant' && (
         <View>
           <View style={styles.chipWrap}>
-            {['Metformin herb bridge', 'Fever & Nilavembu', 'Aspirin + Ginger safety'].map((q) => (
-              <TouchableOpacity key={q} style={sharedStyles.chip} onPress={() => sendQuestion(q)}>
-                <Text style={sharedStyles.chipText}>{q}</Text>
+            {[
+              ['Cold & Cough Herbs', 'Can you suggest herbal treatments for common cold and cough?'],
+              ['Siddha Principles', 'Can you explain the basic principles of Siddha medicine and mukkutram?'],
+              ['Ashwagandha Benefits', 'What are the therapeutic benefits of Ashwagandha?'],
+            ].map(([label, q]) => (
+              <TouchableOpacity
+                key={label}
+                style={[styles.chip, { backgroundColor: colors.primarySoft }]}
+                onPress={() => void sendQuestion(q)}
+              >
+                <Text style={[styles.chipText, { color: colors.primaryDark }]}>{label}</Text>
               </TouchableOpacity>
             ))}
           </View>
@@ -137,30 +193,50 @@ export function HerbsExplorerScreen() {
             <View
               key={msg.id}
               style={[
-                sharedStyles.card,
-                msg.role === 'user'
-                  ? { backgroundColor: COLORS.primarySoft, borderColor: '#A7F3D0' }
-                  : { backgroundColor: '#FFFFFF' },
+                styles.card,
+                {
+                  backgroundColor: msg.role === 'user' ? colors.primarySoft : colors.card,
+                  borderColor: msg.role === 'user' ? colors.primary : colors.border,
+                },
               ]}
             >
-              <Text style={sharedStyles.label}>{msg.role === 'user' ? 'You' : 'Siddha AI'}</Text>
-              <Text style={styles.body}>{msg.text}</Text>
+              <Text style={[styles.label, { color: colors.muted }]}>
+                {msg.role === 'user' ? 'You' : 'Siddha AI'}
+              </Text>
+              <Text style={[styles.body, { color: colors.text }]}>{msg.text}</Text>
             </View>
           ))}
 
-          <View style={sharedStyles.card}>
+          <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
             <TextInput
-              style={sharedStyles.input}
-              placeholder="Ask about an herb or drug..."
+              style={[styles.input, { backgroundColor: colors.inputBg, borderColor: colors.border, color: colors.text }]}
+              placeholder="Ask about an herb, drug, or Mukkutram..."
+              placeholderTextColor={colors.muted}
               value={prompt}
               onChangeText={setPrompt}
               multiline
             />
-            <TouchableOpacity style={sharedStyles.primaryBtn} onPress={() => sendQuestion()}>
+            <TouchableOpacity style={[styles.btn, { backgroundColor: colors.primary }]} onPress={() => void sendQuestion()}>
               <Ionicons name="send" size={16} color="#FFFFFF" />
-              <Text style={sharedStyles.primaryBtnText}>Ask Siddha Engine</Text>
+              <Text style={styles.btnText}>Ask Siddha Engine</Text>
             </TouchableOpacity>
           </View>
+        </View>
+      )}
+
+      {mode === 'research' && (
+        <View>
+          {RESEARCH_TOPICS.map((item) => (
+            <View
+              key={item.title}
+              style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}
+            >
+              <Text style={[styles.title, { fontSize: 17, color: colors.text, marginBottom: 6 }]}>
+                {item.title}
+              </Text>
+              <Text style={[styles.body, { color: colors.muted }]}>{item.detail}</Text>
+            </View>
+          ))}
         </View>
       )}
     </ScrollView>
@@ -168,19 +244,23 @@ export function HerbsExplorerScreen() {
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1, backgroundColor: COLORS.bg },
   content: { padding: 16, paddingBottom: 32 },
-  heading: { fontSize: 26, fontWeight: '900', color: COLORS.text },
-  subheading: { fontSize: 13, color: COLORS.muted, marginTop: 4, marginBottom: 14 },
-  pillRow: { flexDirection: 'row', gap: 8, marginBottom: 16 },
-  pill: { flex: 1, paddingVertical: 10, borderRadius: 12, backgroundColor: '#E2E8F0', alignItems: 'center' },
-  pillActive: { backgroundColor: COLORS.primaryDark },
-  pillText: { fontSize: 13, fontWeight: '700', color: COLORS.muted },
-  pillTextActive: { color: '#FFFFFF' },
+  heading: { fontSize: 24, fontWeight: '900' },
+  sub: { fontSize: 13, marginTop: 4, marginBottom: 14 },
+  pillRow: { flexDirection: 'row', gap: 8, marginBottom: 14 },
+  pill: { flex: 1, paddingVertical: 10, borderRadius: 12, alignItems: 'center' },
+  pillText: { fontSize: 13, fontWeight: '700' },
   chipWrap: { flexDirection: 'row', flexWrap: 'wrap', marginBottom: 8 },
-  title: { fontSize: 20, fontWeight: '900', color: COLORS.text },
-  scientific: { fontSize: 13, fontStyle: 'italic', color: COLORS.primaryDark, marginBottom: 8 },
-  body: { fontSize: 14, color: COLORS.text, lineHeight: 20 },
-  formulaBox: { marginTop: 12, backgroundColor: '#F1F5F9', padding: 12, borderRadius: 12 },
-  formulaText: { fontSize: 15, fontWeight: '800', color: COLORS.text },
+  chip: { paddingHorizontal: 12, paddingVertical: 7, borderRadius: 999, marginRight: 8, marginBottom: 8 },
+  chipText: { fontSize: 12, fontWeight: '700' },
+  input: { borderRadius: 12, borderWidth: 1, paddingHorizontal: 14, paddingVertical: 11, fontSize: 15, marginBottom: 12 },
+  btn: { borderRadius: 14, paddingVertical: 13, alignItems: 'center', justifyContent: 'center', flexDirection: 'row', gap: 8 },
+  btnText: { color: '#FFFFFF', fontSize: 14, fontWeight: '800' },
+  card: { borderRadius: 18, padding: 16, borderWidth: 1, marginBottom: 14 },
+  label: { fontSize: 11, fontWeight: '800', textTransform: 'uppercase', letterSpacing: 0.6, marginBottom: 6 },
+  title: { fontSize: 20, fontWeight: '900' },
+  scientific: { fontSize: 13, fontStyle: 'italic', marginBottom: 8 },
+  body: { fontSize: 14, lineHeight: 20 },
+  formulaBox: { marginTop: 12, padding: 12, borderRadius: 12 },
+  formulaText: { fontSize: 15, fontWeight: '800' },
 });
