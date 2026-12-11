@@ -30,31 +30,63 @@ function checkServerReady(port) {
   });
 }
 
-function printTerminalQr(url) {
-  const { printQRCode } = require(
-    path.join(__dirname, '..', 'node_modules', 'expo', 'node_modules', '@expo', 'cli', 'build', 'src', 'utils', 'qr')
-  );
-  console.log(`\nMetro waiting on ${url}`);
-  console.log('Scan the QR code below with Expo Go (Android) or Camera (iOS):\n');
-  printQRCode(url).print();
+const expoCli = require.resolve('expo/bin/cli');
+
+function renderCleanQr(url) {
+  const toqrPath = require.resolve('toqr', {
+    paths: [path.dirname(expoCli), path.join(__dirname, '..')],
+  });
+  const { toQR } = require(toqrPath);
+  const data = toQR(url);
+  const extent = Math.sqrt(data.byteLength) | 0;
+  const pad = 2;
+  const size = extent + pad * 2;
+  const cell = (r, c) => {
+    const rr = r - pad;
+    const cc = c - pad;
+    if (rr < 0 || cc < 0 || rr >= extent || cc >= extent) return 0; // light quiet zone
+    return data[rr * extent + cc]; // 0 = light, 1 = dark
+  };
+
+  let out = '';
+  for (let r = 0; r < size; r += 2) {
+    let line = '';
+    for (let c = 0; c < size; c++) {
+      const top = cell(r, c);
+      const bot = r + 1 < size ? cell(r + 1, c) : 0;
+      if (top === 0 && bot === 0) line += '\u2588';
+      else if (top === 0 && bot === 1) line += '\u2580';
+      else if (top === 1 && bot === 0) line += '\u2584';
+      else line += ' ';
+    }
+    out += line + '\n';
+  }
+  return out;
 }
 
-const args = ['expo', 'start', ...process.argv.slice(2)];
-const child = spawn(process.platform === 'win32' ? 'npx.cmd' : 'npx', args, {
+const args = [expoCli, 'start', ...process.argv.slice(2)];
+const child = spawn(process.execPath, args, {
   cwd: path.join(__dirname, '..'),
   stdio: 'inherit',
-  shell: process.platform === 'win32',
   env: { ...process.env, EXPO_NO_TELEMETRY: '1' },
 });
 
-if (!process.stdout.isTTY) {
-  const timer = setInterval(async () => {
-    if (await checkServerReady(8081)) {
-      clearInterval(timer);
-      const ip = getLanIp();
-      printTerminalQr(`exp://${ip}:8081`);
-    }
-  }, 1500);
-}
+let printed = false;
+const timer = setInterval(async () => {
+  if (printed) return;
+  if (await checkServerReady(8081)) {
+    printed = true;
+    clearInterval(timer);
+    setTimeout(() => {
+      const url = `exp://${getLanIp()}:8081`;
+      console.log(`\n\n>>> PhytoPharm Expo Go QR (${url}) <<<\n`);
+      process.stdout.write(renderCleanQr(url));
+      console.log(`\nScan with Expo Go or enter URL: ${url}\n`);
+    }, 900);
+  }
+}, 1200);
 
-child.on('exit', (code) => process.exit(code ?? 0));
+child.on('exit', (code) => {
+  clearInterval(timer);
+  process.exit(code ?? 0);
+});
