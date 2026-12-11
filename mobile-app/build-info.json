@@ -2,8 +2,8 @@
   "app_name": "PhytoPharm Bridge",
   "package": "com.phytopharm.mobile",
   "version": "1.0.0",
-  "build_number": "1",
-  "commit": "943677c8dc57670760adb044345c3a8438fe7e18",
-  "built_at": "2026-12-11T06:50:45Z",
+  "build_number": "2",
+  "commit": "9b87e64ddda33516b0954680870dbd1ef644f411",
+  "built_at": "2026-12-11T07:31:59Z",
   "apk_size_bytes": 70819593
 }
