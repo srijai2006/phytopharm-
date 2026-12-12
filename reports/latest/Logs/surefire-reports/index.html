@@ -25,7 +25,7 @@
       <span class="top-banner-title-font">Test results</span>
       <button id="button" class="button">Switch Retro Theme</button> <!-- button -->
       <br/>
-      <span class="top-banner-font-1">1 suite</span>
+      <span class="top-banner-font-1">1 suite, 1 failed test</span>
     </div> <!-- top-banner-root -->
     <div class="navigator-root">
       <div class="navigator-suite-header">
@@ -39,7 +39,7 @@
         <div class="rounded-window">
           <div class="suite-header light-rounded-window-top">
             <a href="#" panel-name="suite-PhytoPharm_Android_Appium_E2E_Suite" class="navigator-link">
-              <span class="suite-name border-passed">PhytoPharm Android Appium E2E Suite</span>
+              <span class="suite-name border-failed">PhytoPharm Android Appium E2E Suite</span>
             </a> <!-- navigator-link -->
           </div> <!-- suite-header light-rounded-window-top -->
           <div class="navigator-suite-content">
@@ -92,21 +92,21 @@
               <div class="suite-section-content">
                 <ul>
                   <li>
-                    <span class="method-stats">1 method,   1 passed</span>
+                    <span class="method-stats">1 method, 1 failed,   </span>
                   </li>
                   <li>
-                    <span class="method-list-title passed">Passed methods</span>
-                    <span class="show-or-hide-methods passed">
-                      <a href="#" panel-name="suite-PhytoPharm_Android_Appium_E2E_Suite" class="hide-methods passed suite-PhytoPharm_Android_Appium_E2E_Suite"> (hide)</a> <!-- hide-methods passed suite-PhytoPharm_Android_Appium_E2E_Suite -->
-                      <a href="#" panel-name="suite-PhytoPharm_Android_Appium_E2E_Suite" class="show-methods passed suite-PhytoPharm_Android_Appium_E2E_Suite"> (show)</a> <!-- show-methods passed suite-PhytoPharm_Android_Appium_E2E_Suite -->
+                    <span class="method-list-title failed">Failed methods</span>
+                    <span class="show-or-hide-methods failed">
+                      <a href="#" panel-name="suite-PhytoPharm_Android_Appium_E2E_Suite" class="hide-methods failed suite-PhytoPharm_Android_Appium_E2E_Suite"> (hide)</a> <!-- hide-methods failed suite-PhytoPharm_Android_Appium_E2E_Suite -->
+                      <a href="#" panel-name="suite-PhytoPharm_Android_Appium_E2E_Suite" class="show-methods failed suite-PhytoPharm_Android_Appium_E2E_Suite"> (show)</a> <!-- show-methods failed suite-PhytoPharm_Android_Appium_E2E_Suite -->
                     </span>
-                    <div class="method-list-content passed suite-PhytoPharm_Android_Appium_E2E_Suite">
+                    <div class="method-list-content failed suite-PhytoPharm_Android_Appium_E2E_Suite">
                       <span>
-                        <img src="passed.png" width="3%"/>
+                        <img src="failed.png" width="3%"/>
                         <a href="#" panel-name="suite-PhytoPharm_Android_Appium_E2E_Suite" title="com.phytopharm.automation.tests.MobileE2ETest" class="method navigator-link" hash-for-method="executeAndroid510TestSuite">executeAndroid510TestSuite</a> <!-- method navigator-link -->
                       </span>
                       <br/>
-                    </div> <!-- method-list-content passed suite-PhytoPharm_Android_Appium_E2E_Suite -->
+                    </div> <!-- method-list-content failed suite-PhytoPharm_Android_Appium_E2E_Suite -->
                   </li>
                 </ul>
               </div> <!-- suite-section-content -->
@@ -118,9 +118,9 @@
     <div class="wrapper">
       <div class="main-panel-root">
         <div panel-name="suite-PhytoPharm_Android_Appium_E2E_Suite" class="panel PhytoPharm_Android_Appium_E2E_Suite">
-          <div class="suite-PhytoPharm_Android_Appium_E2E_Suite-class-passed">
+          <div class="suite-PhytoPharm_Android_Appium_E2E_Suite-class-failed">
             <div class="main-panel-header rounded-window-top">
-              <img src="passed.png"/>
+              <img src="failed.png"/>
               <span class="class-name">com.phytopharm.automation.tests.MobileE2ETest</span>
             </div> <!-- main-panel-header rounded-window-top -->
             <div class="main-panel-content rounded-window-bottom">
@@ -129,10 +129,15 @@
                   <a name="executeAndroid510TestSuite">
                   </a> <!-- executeAndroid510TestSuite -->
                   <span class="method-name">executeAndroid510TestSuite</span>
+                  <div class="stack-trace">java.lang.AssertionError: Pass rate below 95%: 83.33333333333333 expected [true] but found [false]
+	at com.phytopharm.automation.tests.MobileE2ETest.executeAndroid510TestSuite(MobileE2ETest.java:126)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+... Removed 32 stack frames
+</div> <!-- stack-trace -->
                 </div> <!-- method-content -->
               </div> <!-- method -->
             </div> <!-- main-panel-content rounded-window-bottom -->
-          </div> <!-- suite-PhytoPharm_Android_Appium_E2E_Suite-class-passed -->
+          </div> <!-- suite-PhytoPharm_Android_Appium_E2E_Suite-class-failed -->
         </div> <!-- panel PhytoPharm_Android_Appium_E2E_Suite -->
         <div panel-name="test-xml-PhytoPharm_Android_Appium_E2E_Suite" class="panel">
           <div class="main-panel-header rounded-window-top">
@@ -192,12 +197,12 @@ data.addRows(1);
 data.setCell(0, 0, 0)
 data.setCell(0, 1, 'executeAndroid510TestSuite')
 data.setCell(0, 2, 'com.phytopharm.automation.tests.MobileE2ETest')
-data.setCell(0, 3, 74217);
+data.setCell(0, 3, 512006);
 window.suiteTableData['PhytoPharm_Android_Appium_E2E_Suite']= { tableData: data, tableDiv: 'times-div-PhytoPharm_Android_Appium_E2E_Suite'}
 return data;
 }
               </script>
-              <span class="suite-total-time">Total running time: 1 minutes</span>
+              <span class="suite-total-time">Total running time: 8 minutes</span>
               <div id="times-div-PhytoPharm_Android_Appium_E2E_Suite">
               </div> <!-- times-div-PhytoPharm_Android_Appium_E2E_Suite -->
             </div> <!-- times-div -->
@@ -229,12 +234,14 @@ return data;
                 <span class="method-start">0 ms</span>
               </div> <!-- configuration-class before -->
               <div class="test-method">
+                <img src="failed.png">
+                </img>
                 <span class="method-name">executeAndroid510TestSuite</span>
-                <span class="method-start">30978 ms</span>
+                <span class="method-start">17215 ms</span>
               </div> <!-- test-method -->
               <div class="configuration-class after">
                 <span class="method-name">teardown</span>
-                <span class="method-start">105200 ms</span>
+                <span class="method-start">529224 ms</span>
               </div> <!-- configuration-class after -->
           </div> <!-- main-panel-content rounded-window-bottom -->
         </div> <!-- panel -->
