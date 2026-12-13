@@ -1,7 +1,7 @@
 {
   "deployment_url": "https://srijai2006.github.io/phytopharm-/",
-  "timestamp": "2026-12-11T13:07:44.832097+00:00",
-  "duration_seconds": 54.54,
+  "timestamp": "2026-12-13T01:48:20.597757+00:00",
+  "duration_seconds": 56.82,
   "summary": {
     "total": 470,
     "passed": 470,
@@ -114,7 +114,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "TC_A11Y_001.png",
-      "execution_time_ms": 327.04
+      "execution_time_ms": 252.76
     },
     {
       "test_id": "TC_A11Y_002",
@@ -134,7 +134,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 211.9
+      "execution_time_ms": 168.14
     },
     {
       "test_id": "TC_A11Y_003",
@@ -154,7 +154,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 171.94
+      "execution_time_ms": 177.89
     },
     {
       "test_id": "TC_A11Y_004",
@@ -174,7 +174,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 154.15
+      "execution_time_ms": 158.23
     },
     {
       "test_id": "TC_A11Y_005",
@@ -194,7 +194,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 185.12
+      "execution_time_ms": 143.85
     },
     {
       "test_id": "TC_A11Y_006",
@@ -214,7 +214,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 163.63
+      "execution_time_ms": 144.44
     },
     {
       "test_id": "TC_A11Y_007",
@@ -234,7 +234,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 202.33
+      "execution_time_ms": 161.07
     },
     {
       "test_id": "TC_A11Y_008",
@@ -254,7 +254,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 202.91
+      "execution_time_ms": 254.42
     },
     {
       "test_id": "TC_A11Y_009",
@@ -274,7 +274,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 269.71
+      "execution_time_ms": 140.25
     },
     {
       "test_id": "TC_A11Y_010",
@@ -294,7 +294,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 137.93
+      "execution_time_ms": 149.09
     },
     {
       "test_id": "TC_A11Y_011",
@@ -314,7 +314,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 174.69
+      "execution_time_ms": 193.13
     },
     {
       "test_id": "TC_A11Y_012",
@@ -334,7 +334,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 233.57
+      "execution_time_ms": 213.36
     },
     {
       "test_id": "TC_A11Y_013",
@@ -354,7 +354,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 174.18
+      "execution_time_ms": 134.43
     },
     {
       "test_id": "TC_A11Y_014",
@@ -374,7 +374,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 91.51
+      "execution_time_ms": 96.08
     },
     {
       "test_id": "TC_A11Y_015",
@@ -394,7 +394,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 180.05
+      "execution_time_ms": 170.2
     },
     {
       "test_id": "TC_A11Y_016",
@@ -414,7 +414,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 109.93
+      "execution_time_ms": 164.73
     },
     {
       "test_id": "TC_A11Y_017",
@@ -434,7 +434,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 156.59
+      "execution_time_ms": 139.92
     },
     {
       "test_id": "TC_A11Y_018",
@@ -454,7 +454,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 168.08
+      "execution_time_ms": 152.43
     },
     {
       "test_id": "TC_A11Y_019",
@@ -474,7 +474,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 184.98
+      "execution_time_ms": 142.88
     },
     {
       "test_id": "TC_A11Y_020",
@@ -494,7 +494,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 190.2
+      "execution_time_ms": 206.2
     },
     {
       "test_id": "TC_AUTHZ_001",
@@ -516,7 +516,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "TC_AUTHZ_001.png",
-      "execution_time_ms": 229.0
+      "execution_time_ms": 205.31
     },
     {
       "test_id": "TC_AUTHZ_002",
@@ -538,7 +538,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 311.21
+      "execution_time_ms": 318.56
     },
     {
       "test_id": "TC_AUTHZ_003",
@@ -560,7 +560,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 232.35
+      "execution_time_ms": 189.96
     },
     {
       "test_id": "TC_AUTHZ_004",
@@ -582,7 +582,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 147.67
+      "execution_time_ms": 152.96
     },
     {
       "test_id": "TC_AUTHZ_005",
@@ -604,7 +604,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 221.31
+      "execution_time_ms": 200.51
     },
     {
       "test_id": "TC_AUTHZ_006",
@@ -626,7 +626,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 199.02
+      "execution_time_ms": 154.04
     },
     {
       "test_id": "TC_AUTHZ_007",
@@ -648,7 +648,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 227.34
+      "execution_time_ms": 199.12
     },
     {
       "test_id": "TC_AUTHZ_008",
@@ -670,7 +670,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 136.6
+      "execution_time_ms": 265.54
     },
     {
       "test_id": "TC_AUTHZ_009",
@@ -692,7 +692,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 139.04
+      "execution_time_ms": 156.91
     },
     {
       "test_id": "TC_AUTHZ_010",
@@ -714,7 +714,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 258.68
+      "execution_time_ms": 213.62
     },
     {
       "test_id": "TC_AUTHZ_011",
@@ -736,7 +736,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 221.88
+      "execution_time_ms": 133.51
     },
     {
       "test_id": "TC_AUTHZ_012",
@@ -758,7 +758,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 264.13
+      "execution_time_ms": 295.47
     },
     {
       "test_id": "TC_AUTHZ_013",
@@ -780,7 +780,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 173.65
+      "execution_time_ms": 73.74
     },
     {
       "test_id": "TC_AUTHZ_014",
@@ -802,7 +802,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 128.21
+      "execution_time_ms": 68.18
     },
     {
       "test_id": "TC_AUTHZ_015",
@@ -824,7 +824,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 173.08
+      "execution_time_ms": 84.67
     },
     {
       "test_id": "TC_AUTHZ_016",
@@ -846,7 +846,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 185.59
+      "execution_time_ms": 102.93
     },
     {
       "test_id": "TC_AUTHZ_017",
@@ -868,7 +868,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 112.77
+      "execution_time_ms": 108.32
     },
     {
       "test_id": "TC_AUTHZ_018",
@@ -890,7 +890,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 278.68
+      "execution_time_ms": 133.63
     },
     {
       "test_id": "TC_AUTHZ_019",
@@ -912,7 +912,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 103.94
+      "execution_time_ms": 137.5
     },
     {
       "test_id": "TC_AUTHZ_020",
@@ -934,7 +934,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 224.39
+      "execution_time_ms": 134.5
     },
     {
       "test_id": "TC_AUTHZ_021",
@@ -956,7 +956,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 156.81
+      "execution_time_ms": 83.63
     },
     {
       "test_id": "TC_AUTHZ_022",
@@ -978,7 +978,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 166.18
+      "execution_time_ms": 121.03
     },
     {
       "test_id": "TC_AUTHZ_023",
@@ -1000,7 +1000,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 155.13
+      "execution_time_ms": 98.7
     },
     {
       "test_id": "TC_AUTHZ_024",
@@ -1022,7 +1022,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 259.22
+      "execution_time_ms": 174.25
     },
     {
       "test_id": "TC_AUTHZ_025",
@@ -1044,7 +1044,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 172.68
+      "execution_time_ms": 130.94
     },
     {
       "test_id": "TC_AUTHZ_026",
@@ -1066,7 +1066,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 230.7
+      "execution_time_ms": 162.55
     },
     {
       "test_id": "TC_AUTHZ_027",
@@ -1088,7 +1088,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 131.32
+      "execution_time_ms": 82.83
     },
     {
       "test_id": "TC_AUTHZ_028",
@@ -1110,7 +1110,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 128.84
+      "execution_time_ms": 93.02
     },
     {
       "test_id": "TC_AUTHZ_029",
@@ -1132,7 +1132,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 123.98
+      "execution_time_ms": 116.59
     },
     {
       "test_id": "TC_AUTHZ_030",
@@ -1154,7 +1154,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 205.24
+      "execution_time_ms": 151.03
     },
     {
       "test_id": "TC_AUTHZ_031",
@@ -1176,7 +1176,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 146.03
+      "execution_time_ms": 114.72
     },
     {
       "test_id": "TC_AUTHZ_032",
@@ -1198,7 +1198,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 194.61
+      "execution_time_ms": 134.13
     },
     {
       "test_id": "TC_AUTHZ_033",
@@ -1220,7 +1220,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 126.61
+      "execution_time_ms": 109.04
     },
     {
       "test_id": "TC_AUTHZ_034",
@@ -1242,7 +1242,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 222.29
+      "execution_time_ms": 132.05
     },
     {
       "test_id": "TC_AUTHZ_035",
@@ -1264,7 +1264,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 127.26
+      "execution_time_ms": 151.64
     },
     {
       "test_id": "TC_AUTHZ_036",
@@ -1286,7 +1286,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 219.0
+      "execution_time_ms": 133.24
     },
     {
       "test_id": "TC_AUTHZ_037",
@@ -1308,7 +1308,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 105.85
+      "execution_time_ms": 124.33
     },
     {
       "test_id": "TC_AUTHZ_038",
@@ -1330,7 +1330,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 277.35
+      "execution_time_ms": 264.83
     },
     {
       "test_id": "TC_AUTHZ_039",
@@ -1352,7 +1352,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 293.24
+      "execution_time_ms": 122.27
     },
     {
       "test_id": "TC_AUTHZ_040",
@@ -1374,7 +1374,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 265.86
+      "execution_time_ms": 167.78
     },
     {
       "test_id": "TC_AUTH_001",
@@ -1396,7 +1396,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "TC_AUTH_001.png",
-      "execution_time_ms": 581.61
+      "execution_time_ms": 932.2
     },
     {
       "test_id": "TC_AUTH_002",
@@ -1418,7 +1418,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 722.7
+      "execution_time_ms": 1029.09
     },
     {
       "test_id": "TC_AUTH_003",
@@ -1440,7 +1440,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 590.47
+      "execution_time_ms": 554.16
     },
     {
       "test_id": "TC_AUTH_004",
@@ -1462,7 +1462,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 413.97
+      "execution_time_ms": 333.06
     },
     {
       "test_id": "TC_AUTH_005",
@@ -1484,7 +1484,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 97.7
+      "execution_time_ms": 112.18
     },
     {
       "test_id": "TC_AUTH_006",
@@ -1506,7 +1506,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 221.3
+      "execution_time_ms": 217.13
     },
     {
       "test_id": "TC_AUTH_007",
@@ -1528,7 +1528,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 340.34
+      "execution_time_ms": 287.9
     },
     {
       "test_id": "TC_AUTH_008",
@@ -1550,7 +1550,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 307.38
+      "execution_time_ms": 260.07
     },
     {
       "test_id": "TC_AUTH_009",
@@ -1572,7 +1572,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 103.62
+      "execution_time_ms": 97.61
     },
     {
       "test_id": "TC_AUTH_010",
@@ -1594,7 +1594,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 225.24
+      "execution_time_ms": 173.22
     },
     {
       "test_id": "TC_AUTH_011",
@@ -1616,7 +1616,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 292.55
+      "execution_time_ms": 245.74
     },
     {
       "test_id": "TC_AUTH_012",
@@ -1638,7 +1638,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 326.51
+      "execution_time_ms": 282.92
     },
     {
       "test_id": "TC_AUTH_013",
@@ -1660,7 +1660,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 104.89
+      "execution_time_ms": 86.16
     },
     {
       "test_id": "TC_AUTH_014",
@@ -1682,7 +1682,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 690.68
+      "execution_time_ms": 183.57
     },
     {
       "test_id": "TC_AUTH_015",
@@ -1704,7 +1704,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 321.3
+      "execution_time_ms": 285.08
     },
     {
       "test_id": "TC_AUTH_016",
@@ -1726,7 +1726,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 244.02
+      "execution_time_ms": 302.27
     },
     {
       "test_id": "TC_AUTH_017",
@@ -1748,7 +1748,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 73.92
+      "execution_time_ms": 103.87
     },
     {
       "test_id": "TC_AUTH_018",
@@ -1770,7 +1770,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 671.53
+      "execution_time_ms": 185.96
     },
     {
       "test_id": "TC_AUTH_019",
@@ -1792,7 +1792,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 277.98
+      "execution_time_ms": 316.45
     },
     {
       "test_id": "TC_AUTH_020",
@@ -1814,7 +1814,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 315.5
+      "execution_time_ms": 297.21
     },
     {
       "test_id": "TC_AUTH_021",
@@ -1836,7 +1836,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 556.02
+      "execution_time_ms": 93.39
     },
     {
       "test_id": "TC_AUTH_022",
@@ -1858,7 +1858,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 649.38
+      "execution_time_ms": 210.19
     },
     {
       "test_id": "TC_AUTH_023",
@@ -1880,7 +1880,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 288.27
+      "execution_time_ms": 277.46
     },
     {
       "test_id": "TC_AUTH_024",
@@ -1902,7 +1902,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 1266.86
+      "execution_time_ms": 235.73
     },
     {
       "test_id": "TC_AUTH_025",
@@ -1924,7 +1924,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 50.32
+      "execution_time_ms": 106.49
     },
     {
       "test_id": "TC_AUTH_026",
@@ -1946,7 +1946,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 665.16
+      "execution_time_ms": 178.73
     },
     {
       "test_id": "TC_AUTH_027",
@@ -1968,7 +1968,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 213.81
+      "execution_time_ms": 330.48
     },
     {
       "test_id": "TC_AUTH_028",
@@ -1990,7 +1990,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 845.47
+      "execution_time_ms": 263.24
     },
     {
       "test_id": "TC_AUTH_029",
@@ -2012,7 +2012,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 105.23
+      "execution_time_ms": 91.31
     },
     {
       "test_id": "TC_AUTH_030",
@@ -2034,7 +2034,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 1189.71
+      "execution_time_ms": 262.37
     },
     {
       "test_id": "TC_AUTH_031",
@@ -2056,7 +2056,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 916.75
+      "execution_time_ms": 422.59
     },
     {
       "test_id": "TC_AUTH_032",
@@ -2078,7 +2078,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 376.82
+      "execution_time_ms": 279.82
     },
     {
       "test_id": "TC_AUTH_033",
@@ -2100,7 +2100,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 78.82
+      "execution_time_ms": 101.82
     },
     {
       "test_id": "TC_AUTH_034",
@@ -2122,7 +2122,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 257.76
+      "execution_time_ms": 630.24
     },
     {
       "test_id": "TC_AUTH_035",
@@ -2144,7 +2144,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 297.03
+      "execution_time_ms": 271.12
     },
     {
       "test_id": "TC_AUTH_036",
@@ -2166,7 +2166,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 411.99
+      "execution_time_ms": 231.37
     },
     {
       "test_id": "TC_AUTH_037",
@@ -2188,7 +2188,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 67.88
+      "execution_time_ms": 89.56
     },
     {
       "test_id": "TC_AUTH_038",
@@ -2210,7 +2210,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 748.11
+      "execution_time_ms": 143.15
     },
     {
       "test_id": "TC_AUTH_039",
@@ -2232,7 +2232,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 254.29
+      "execution_time_ms": 272.16
     },
     {
       "test_id": "TC_AUTH_040",
@@ -2254,7 +2254,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 439.58
+      "execution_time_ms": 747.79
     },
     {
       "test_id": "TC_CRUD_001",
@@ -2277,7 +2277,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "TC_CRUD_001.png",
-      "execution_time_ms": 278.26
+      "execution_time_ms": 320.12
     },
     {
       "test_id": "TC_CRUD_002",
@@ -2300,7 +2300,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 138.72
+      "execution_time_ms": 150.0
     },
     {
       "test_id": "TC_CRUD_003",
@@ -2323,7 +2323,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 108.82
+      "execution_time_ms": 113.25
     },
     {
       "test_id": "TC_CRUD_004",
@@ -2346,7 +2346,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 107.81
+      "execution_time_ms": 135.56
     },
     {
       "test_id": "TC_CRUD_005",
@@ -2369,7 +2369,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 117.64
+      "execution_time_ms": 139.39
     },
     {
       "test_id": "TC_CRUD_006",
@@ -2392,7 +2392,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 109.99
+      "execution_time_ms": 140.27
     },
     {
       "test_id": "TC_CRUD_007",
@@ -2415,7 +2415,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 128.24
+      "execution_time_ms": 140.39
     },
     {
       "test_id": "TC_CRUD_008",
@@ -2438,7 +2438,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 155.29
+      "execution_time_ms": 168.0
     },
     {
       "test_id": "TC_CRUD_009",
@@ -2461,7 +2461,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 103.52
+      "execution_time_ms": 135.43
     },
     {
       "test_id": "TC_CRUD_010",
@@ -2484,7 +2484,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 108.19
+      "execution_time_ms": 171.22
     },
     {
       "test_id": "TC_CRUD_011",
@@ -2507,7 +2507,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 142.96
+      "execution_time_ms": 111.22
     },
     {
       "test_id": "TC_CRUD_012",
@@ -2530,7 +2530,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 166.67
+      "execution_time_ms": 153.42
     },
     {
       "test_id": "TC_CRUD_013",
@@ -2553,7 +2553,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 210.19
+      "execution_time_ms": 109.77
     },
     {
       "test_id": "TC_CRUD_014",
@@ -2576,7 +2576,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 141.46
+      "execution_time_ms": 156.53
     },
     {
       "test_id": "TC_CRUD_015",
@@ -2599,7 +2599,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 114.75
+      "execution_time_ms": 120.5
     },
     {
       "test_id": "TC_CRUD_016",
@@ -2622,7 +2622,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 176.47
+      "execution_time_ms": 293.4
     },
     {
       "test_id": "TC_CRUD_017",
@@ -2645,7 +2645,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 144.68
+      "execution_time_ms": 105.57
     },
     {
       "test_id": "TC_CRUD_018",
@@ -2668,7 +2668,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 147.79
+      "execution_time_ms": 206.86
     },
     {
       "test_id": "TC_CRUD_019",
@@ -2691,7 +2691,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 161.53
+      "execution_time_ms": 86.57
     },
     {
       "test_id": "TC_CRUD_020",
@@ -2714,7 +2714,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 159.87
+      "execution_time_ms": 187.52
     },
     {
       "test_id": "TC_CRUD_021",
@@ -2737,7 +2737,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 100.92
+      "execution_time_ms": 109.37
     },
     {
       "test_id": "TC_CRUD_022",
@@ -2760,7 +2760,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 129.79
+      "execution_time_ms": 187.27
     },
     {
       "test_id": "TC_CRUD_023",
@@ -2783,7 +2783,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 142.19
+      "execution_time_ms": 131.39
     },
     {
       "test_id": "TC_CRUD_024",
@@ -2806,7 +2806,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 147.43
+      "execution_time_ms": 249.41
     },
     {
       "test_id": "TC_CRUD_025",
@@ -2829,7 +2829,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 134.24
+      "execution_time_ms": 139.65
     },
     {
       "test_id": "TC_CRUD_026",
@@ -2852,7 +2852,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 134.48
+      "execution_time_ms": 122.69
     },
     {
       "test_id": "TC_CRUD_027",
@@ -2875,7 +2875,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 107.54
+      "execution_time_ms": 131.05
     },
     {
       "test_id": "TC_CRUD_028",
@@ -2898,7 +2898,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 160.9
+      "execution_time_ms": 164.12
     },
     {
       "test_id": "TC_CRUD_029",
@@ -2921,7 +2921,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 133.89
+      "execution_time_ms": 100.9
     },
     {
       "test_id": "TC_CRUD_030",
@@ -2944,7 +2944,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 130.3
+      "execution_time_ms": 191.01
     },
     {
       "test_id": "TC_CRUD_031",
@@ -2967,7 +2967,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 162.18
+      "execution_time_ms": 138.37
     },
     {
       "test_id": "TC_CRUD_032",
@@ -2990,7 +2990,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 208.21
+      "execution_time_ms": 152.48
     },
     {
       "test_id": "TC_CRUD_033",
@@ -3013,7 +3013,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 89.8
+      "execution_time_ms": 137.26
     },
     {
       "test_id": "TC_CRUD_034",
@@ -3036,7 +3036,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 152.88
+      "execution_time_ms": 161.61
     },
     {
       "test_id": "TC_CRUD_035",
@@ -3059,7 +3059,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 135.0
+      "execution_time_ms": 79.12
     },
     {
       "test_id": "TC_CRUD_036",
@@ -3082,7 +3082,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 276.15
+      "execution_time_ms": 147.63
     },
     {
       "test_id": "TC_CRUD_037",
@@ -3105,7 +3105,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 137.28
+      "execution_time_ms": 61.96
     },
     {
       "test_id": "TC_CRUD_038",
@@ -3128,7 +3128,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 178.77
+      "execution_time_ms": 143.54
     },
     {
       "test_id": "TC_CRUD_039",
@@ -3151,7 +3151,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 127.94
+      "execution_time_ms": 104.8
     },
     {
       "test_id": "TC_CRUD_040",
@@ -3174,7 +3174,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 261.35
+      "execution_time_ms": 167.99
     },
     {
       "test_id": "TC_CRUD_041",
@@ -3197,7 +3197,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 130.38
+      "execution_time_ms": 120.38
     },
     {
       "test_id": "TC_CRUD_042",
@@ -3220,7 +3220,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 172.8
+      "execution_time_ms": 184.37
     },
     {
       "test_id": "TC_CRUD_043",
@@ -3243,7 +3243,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 212.46
+      "execution_time_ms": 145.84
     },
     {
       "test_id": "TC_CRUD_044",
@@ -3266,7 +3266,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 161.23
+      "execution_time_ms": 134.46
     },
     {
       "test_id": "TC_CRUD_045",
@@ -3289,7 +3289,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 117.4
+      "execution_time_ms": 197.32
     },
     {
       "test_id": "TC_CRUD_046",
@@ -3312,7 +3312,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 129.87
+      "execution_time_ms": 169.72
     },
     {
       "test_id": "TC_CRUD_047",
@@ -3335,7 +3335,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 137.07
+      "execution_time_ms": 175.44
     },
     {
       "test_id": "TC_CRUD_048",
@@ -3358,7 +3358,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 206.85
+      "execution_time_ms": 191.98
     },
     {
       "test_id": "TC_CRUD_049",
@@ -3381,7 +3381,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 199.36
+      "execution_time_ms": 121.49
     },
     {
       "test_id": "TC_CRUD_050",
@@ -3404,7 +3404,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 144.17
+      "execution_time_ms": 154.52
     },
     {
       "test_id": "TC_ERR_001",
@@ -3424,7 +3424,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "TC_ERR_001.png",
-      "execution_time_ms": 246.58
+      "execution_time_ms": 244.65
     },
     {
       "test_id": "TC_ERR_002",
@@ -3444,7 +3444,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 77.71
+      "execution_time_ms": 106.86
     },
     {
       "test_id": "TC_ERR_003",
@@ -3464,7 +3464,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 97.38
+      "execution_time_ms": 82.41
     },
     {
       "test_id": "TC_ERR_004",
@@ -3484,7 +3484,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 113.25
+      "execution_time_ms": 105.75
     },
     {
       "test_id": "TC_ERR_005",
@@ -3504,7 +3504,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 132.01
+      "execution_time_ms": 98.81
     },
     {
       "test_id": "TC_ERR_006",
@@ -3524,7 +3524,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 98.61
+      "execution_time_ms": 114.89
     },
     {
       "test_id": "TC_ERR_007",
@@ -3544,7 +3544,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 89.66
+      "execution_time_ms": 100.55
     },
     {
       "test_id": "TC_ERR_008",
@@ -3564,7 +3564,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 91.9
+      "execution_time_ms": 123.6
     },
     {
       "test_id": "TC_ERR_009",
@@ -3584,7 +3584,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 101.68
+      "execution_time_ms": 76.39
     },
     {
       "test_id": "TC_ERR_010",
@@ -3604,7 +3604,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 182.91
+      "execution_time_ms": 111.24
     },
     {
       "test_id": "TC_ERR_011",
@@ -3624,7 +3624,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 103.26
+      "execution_time_ms": 137.46
     },
     {
       "test_id": "TC_ERR_012",
@@ -3644,7 +3644,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 157.85
+      "execution_time_ms": 226.29
     },
     {
       "test_id": "TC_ERR_013",
@@ -3664,7 +3664,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 127.86
+      "execution_time_ms": 108.33
     },
     {
       "test_id": "TC_ERR_014",
@@ -3684,7 +3684,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 127.3
+      "execution_time_ms": 98.46
     },
     {
       "test_id": "TC_ERR_015",
@@ -3704,7 +3704,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 106.87
+      "execution_time_ms": 88.81
     },
     {
       "test_id": "TC_ERR_016",
@@ -3724,7 +3724,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 158.45
+      "execution_time_ms": 103.83
     },
     {
       "test_id": "TC_ERR_017",
@@ -3744,7 +3744,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 113.09
+      "execution_time_ms": 68.72
     },
     {
       "test_id": "TC_ERR_018",
@@ -3764,7 +3764,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 109.44
+      "execution_time_ms": 124.83
     },
     {
       "test_id": "TC_ERR_019",
@@ -3784,7 +3784,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 143.58
+      "execution_time_ms": 157.12
     },
     {
       "test_id": "TC_ERR_020",
@@ -3804,7 +3804,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 110.81
+      "execution_time_ms": 99.81
     },
     {
       "test_id": "TC_FORM_001",
@@ -3828,7 +3828,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "TC_FORM_001.png",
-      "execution_time_ms": 790.43
+      "execution_time_ms": 540.52
     },
     {
       "test_id": "TC_FORM_002",
@@ -3852,7 +3852,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 363.08
+      "execution_time_ms": 353.45
     },
     {
       "test_id": "TC_FORM_003",
@@ -3876,7 +3876,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 387.5
+      "execution_time_ms": 361.6
     },
     {
       "test_id": "TC_FORM_004",
@@ -3900,7 +3900,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 430.03
+      "execution_time_ms": 352.15
     },
     {
       "test_id": "TC_FORM_005",
@@ -3924,7 +3924,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 521.15
+      "execution_time_ms": 341.61
     },
     {
       "test_id": "TC_FORM_006",
@@ -3948,7 +3948,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 393.53
+      "execution_time_ms": 273.62
     },
     {
       "test_id": "TC_FORM_007",
@@ -3972,7 +3972,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 411.72
+      "execution_time_ms": 291.96
     },
     {
       "test_id": "TC_FORM_008",
@@ -3996,7 +3996,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 359.17
+      "execution_time_ms": 205.96
     },
     {
       "test_id": "TC_FORM_009",
@@ -4020,7 +4020,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 426.39
+      "execution_time_ms": 325.79
     },
     {
       "test_id": "TC_FORM_010",
@@ -4044,7 +4044,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 830.55
+      "execution_time_ms": 784.32
     },
     {
       "test_id": "TC_FORM_011",
@@ -4068,7 +4068,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 399.81
+      "execution_time_ms": 318.89
     },
     {
       "test_id": "TC_FORM_012",
@@ -4092,7 +4092,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 219.26
+      "execution_time_ms": 244.27
     },
     {
       "test_id": "TC_FORM_013",
@@ -4116,7 +4116,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 353.84
+      "execution_time_ms": 878.18
     },
     {
       "test_id": "TC_FORM_014",
@@ -4140,7 +4140,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 308.19
+      "execution_time_ms": 190.87
     },
     {
       "test_id": "TC_FORM_015",
@@ -4164,7 +4164,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 419.33
+      "execution_time_ms": 315.77
     },
     {
       "test_id": "TC_FORM_016",
@@ -4188,7 +4188,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 331.21
+      "execution_time_ms": 785.42
     },
     {
       "test_id": "TC_FORM_017",
@@ -4212,7 +4212,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 365.12
+      "execution_time_ms": 246.19
     },
     {
       "test_id": "TC_FORM_018",
@@ -4236,7 +4236,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 382.3
+      "execution_time_ms": 290.68
     },
     {
       "test_id": "TC_FORM_019",
@@ -4260,7 +4260,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 363.64
+      "execution_time_ms": 701.12
     },
     {
       "test_id": "TC_FORM_020",
@@ -4284,7 +4284,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 331.55
+      "execution_time_ms": 238.74
     },
     {
       "test_id": "TC_FORM_021",
@@ -4308,7 +4308,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 336.47
+      "execution_time_ms": 283.87
     },
     {
       "test_id": "TC_FORM_022",
@@ -4332,7 +4332,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 286.13
+      "execution_time_ms": 813.2
     },
     {
       "test_id": "TC_FORM_023",
@@ -4356,7 +4356,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 344.16
+      "execution_time_ms": 254.45
     },
     {
       "test_id": "TC_FORM_024",
@@ -4380,7 +4380,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 315.32
+      "execution_time_ms": 290.23
     },
     {
       "test_id": "TC_FORM_025",
@@ -4404,7 +4404,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 334.95
+      "execution_time_ms": 703.4
     },
     {
       "test_id": "TC_FORM_026",
@@ -4428,7 +4428,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 332.79
+      "execution_time_ms": 265.9
     },
     {
       "test_id": "TC_FORM_027",
@@ -4452,7 +4452,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 319.33
+      "execution_time_ms": 340.12
     },
     {
       "test_id": "TC_FORM_028",
@@ -4476,7 +4476,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 381.65
+      "execution_time_ms": 817.16
     },
     {
       "test_id": "TC_FORM_029",
@@ -4500,7 +4500,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 358.74
+      "execution_time_ms": 311.86
     },
     {
       "test_id": "TC_FORM_030",
@@ -4524,7 +4524,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 419.69
+      "execution_time_ms": 353.67
     },
     {
       "test_id": "TC_FORM_031",
@@ -4548,7 +4548,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 317.08
+      "execution_time_ms": 750.49
     },
     {
       "test_id": "TC_FORM_032",
@@ -4572,7 +4572,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 406.29
+      "execution_time_ms": 341.46
     },
     {
       "test_id": "TC_FORM_033",
@@ -4596,7 +4596,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 312.95
+      "execution_time_ms": 326.55
     },
     {
       "test_id": "TC_FORM_034",
@@ -4620,7 +4620,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 351.45
+      "execution_time_ms": 816.43
     },
     {
       "test_id": "TC_FORM_035",
@@ -4644,7 +4644,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 369.47
+      "execution_time_ms": 321.07
     },
     {
       "test_id": "TC_FORM_036",
@@ -4668,7 +4668,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 444.69
+      "execution_time_ms": 336.99
     },
     {
       "test_id": "TC_FORM_037",
@@ -4692,7 +4692,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 816.58
+      "execution_time_ms": 220.99
     },
     {
       "test_id": "TC_FORM_038",
@@ -4716,7 +4716,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 426.82
+      "execution_time_ms": 410.93
     },
     {
       "test_id": "TC_FORM_039",
@@ -4740,7 +4740,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 335.9
+      "execution_time_ms": 321.03
     },
     {
       "test_id": "TC_FORM_040",
@@ -4764,7 +4764,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 508.69
+      "execution_time_ms": 327.76
     },
     {
       "test_id": "TC_FORM_041",
@@ -4788,7 +4788,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 328.56
+      "execution_time_ms": 344.92
     },
     {
       "test_id": "TC_FORM_042",
@@ -4812,7 +4812,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 401.32
+      "execution_time_ms": 432.11
     },
     {
       "test_id": "TC_FORM_043",
@@ -4836,7 +4836,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 325.4
+      "execution_time_ms": 332.1
     },
     {
       "test_id": "TC_FORM_044",
@@ -4860,7 +4860,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 378.38
+      "execution_time_ms": 546.51
     },
     {
       "test_id": "TC_FORM_045",
@@ -4884,7 +4884,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 292.11
+      "execution_time_ms": 286.64
     },
     {
       "test_id": "TC_FORM_046",
@@ -4908,7 +4908,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 393.6
+      "execution_time_ms": 985.23
     },
     {
       "test_id": "TC_FORM_047",
@@ -4932,7 +4932,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 319.86
+      "execution_time_ms": 404.99
     },
     {
       "test_id": "TC_FORM_048",
@@ -4956,7 +4956,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 399.4
+      "execution_time_ms": 418.1
     },
     {
       "test_id": "TC_FORM_049",
@@ -4980,7 +4980,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 341.27
+      "execution_time_ms": 303.27
     },
     {
       "test_id": "TC_FORM_050",
@@ -5004,7 +5004,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 362.34
+      "execution_time_ms": 395.03
     },
     {
       "test_id": "TC_INPV_001",
@@ -5026,7 +5026,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "TC_INPV_001.png",
-      "execution_time_ms": 354.55
+      "execution_time_ms": 433.32
     },
     {
       "test_id": "TC_INPV_002",
@@ -5048,7 +5048,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 174.63
+      "execution_time_ms": 231.47
     },
     {
       "test_id": "TC_INPV_003",
@@ -5070,7 +5070,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 277.59
+      "execution_time_ms": 352.25
     },
     {
       "test_id": "TC_INPV_004",
@@ -5092,7 +5092,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 277.59
+      "execution_time_ms": 214.59
     },
     {
       "test_id": "TC_INPV_005",
@@ -5114,7 +5114,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 249.05
+      "execution_time_ms": 273.0
     },
     {
       "test_id": "TC_INPV_006",
@@ -5136,7 +5136,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 246.73
+      "execution_time_ms": 193.62
     },
     {
       "test_id": "TC_INPV_007",
@@ -5158,7 +5158,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 274.4
+      "execution_time_ms": 424.89
     },
     {
       "test_id": "TC_INPV_008",
@@ -5180,7 +5180,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 253.0
+      "execution_time_ms": 174.05
     },
     {
       "test_id": "TC_INPV_009",
@@ -5202,7 +5202,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 308.74
+      "execution_time_ms": 313.22
     },
     {
       "test_id": "TC_INPV_010",
@@ -5224,7 +5224,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 279.62
+      "execution_time_ms": 208.21
     },
     {
       "test_id": "TC_INPV_011",
@@ -5246,7 +5246,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 218.01
+      "execution_time_ms": 357.18
     },
     {
       "test_id": "TC_INPV_012",
@@ -5268,7 +5268,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 287.36
+      "execution_time_ms": 188.46
     },
     {
       "test_id": "TC_INPV_013",
@@ -5290,7 +5290,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 339.26
+      "execution_time_ms": 270.29
     },
     {
       "test_id": "TC_INPV_014",
@@ -5312,7 +5312,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 182.03
+      "execution_time_ms": 260.48
     },
     {
       "test_id": "TC_INPV_015",
@@ -5334,7 +5334,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 283.46
+      "execution_time_ms": 306.44
     },
     {
       "test_id": "TC_INPV_016",
@@ -5356,7 +5356,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 243.77
+      "execution_time_ms": 211.35
     },
     {
       "test_id": "TC_INPV_017",
@@ -5378,7 +5378,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 283.42
+      "execution_time_ms": 231.3
     },
     {
       "test_id": "TC_INPV_018",
@@ -5400,7 +5400,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 235.44
+      "execution_time_ms": 205.01
     },
     {
       "test_id": "TC_INPV_019",
@@ -5422,7 +5422,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 285.04
+      "execution_time_ms": 314.34
     },
     {
       "test_id": "TC_INPV_020",
@@ -5444,7 +5444,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 245.41
+      "execution_time_ms": 237.7
     },
     {
       "test_id": "TC_INPV_021",
@@ -5466,7 +5466,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 331.78
+      "execution_time_ms": 260.35
     },
     {
       "test_id": "TC_INPV_022",
@@ -5488,7 +5488,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 260.39
+      "execution_time_ms": 282.0
     },
     {
       "test_id": "TC_INPV_023",
@@ -5510,7 +5510,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 301.54
+      "execution_time_ms": 308.74
     },
     {
       "test_id": "TC_INPV_024",
@@ -5532,7 +5532,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 268.95
+      "execution_time_ms": 242.61
     },
     {
       "test_id": "TC_INPV_025",
@@ -5554,7 +5554,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 352.48
+      "execution_time_ms": 280.54
     },
     {
       "test_id": "TC_INPV_026",
@@ -5576,7 +5576,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 211.37
+      "execution_time_ms": 170.96
     },
     {
       "test_id": "TC_INPV_027",
@@ -5598,7 +5598,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 313.32
+      "execution_time_ms": 287.5
     },
     {
       "test_id": "TC_INPV_028",
@@ -5620,7 +5620,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 217.46
+      "execution_time_ms": 201.98
     },
     {
       "test_id": "TC_INPV_029",
@@ -5642,7 +5642,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 257.71
+      "execution_time_ms": 213.13
     },
     {
       "test_id": "TC_INPV_030",
@@ -5664,7 +5664,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 266.71
+      "execution_time_ms": 274.11
     },
     {
       "test_id": "TC_INPV_031",
@@ -5686,7 +5686,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 272.9
+      "execution_time_ms": 241.33
     },
     {
       "test_id": "TC_INPV_032",
@@ -5708,7 +5708,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 226.64
+      "execution_time_ms": 208.01
     },
     {
       "test_id": "TC_INPV_033",
@@ -5730,7 +5730,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 359.2
+      "execution_time_ms": 261.82
     },
     {
       "test_id": "TC_INPV_034",
@@ -5752,7 +5752,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 244.26
+      "execution_time_ms": 204.8
     },
     {
       "test_id": "TC_INPV_035",
@@ -5774,7 +5774,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 238.61
+      "execution_time_ms": 215.89
     },
     {
       "test_id": "TC_INPV_036",
@@ -5796,7 +5796,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 223.69
+      "execution_time_ms": 259.62
     },
     {
       "test_id": "TC_INPV_037",
@@ -5818,7 +5818,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 358.2
+      "execution_time_ms": 232.21
     },
     {
       "test_id": "TC_INPV_038",
@@ -5840,7 +5840,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 299.26
+      "execution_time_ms": 202.22
     },
     {
       "test_id": "TC_INPV_039",
@@ -5862,7 +5862,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 258.56
+      "execution_time_ms": 222.3
     },
     {
       "test_id": "TC_INPV_040",
@@ -5884,7 +5884,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 236.25
+      "execution_time_ms": 193.87
     },
     {
       "test_id": "TC_NAV_001",
@@ -5904,7 +5904,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "TC_NAV_001.png",
-      "execution_time_ms": 291.61
+      "execution_time_ms": 267.54
     },
     {
       "test_id": "TC_NAV_002",
@@ -5924,7 +5924,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 217.98
+      "execution_time_ms": 182.09
     },
     {
       "test_id": "TC_NAV_003",
@@ -5944,7 +5944,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 226.85
+      "execution_time_ms": 135.23
     },
     {
       "test_id": "TC_NAV_004",
@@ -5964,7 +5964,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 171.69
+      "execution_time_ms": 105.51
     },
     {
       "test_id": "TC_NAV_005",
@@ -5984,7 +5984,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 185.26
+      "execution_time_ms": 191.76
     },
     {
       "test_id": "TC_NAV_006",
@@ -6004,7 +6004,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 217.98
+      "execution_time_ms": 135.95
     },
     {
       "test_id": "TC_NAV_007",
@@ -6024,7 +6024,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 230.96
+      "execution_time_ms": 124.29
     },
     {
       "test_id": "TC_NAV_008",
@@ -6044,7 +6044,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 154.54
+      "execution_time_ms": 119.84
     },
     {
       "test_id": "TC_NAV_009",
@@ -6064,7 +6064,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 164.21
+      "execution_time_ms": 138.77
     },
     {
       "test_id": "TC_NAV_010",
@@ -6084,7 +6084,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 309.41
+      "execution_time_ms": 170.24
     },
     {
       "test_id": "TC_NAV_011",
@@ -6104,7 +6104,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 188.56
+      "execution_time_ms": 162.97
     },
     {
       "test_id": "TC_NAV_012",
@@ -6124,7 +6124,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 305.43
+      "execution_time_ms": 161.61
     },
     {
       "test_id": "TC_NAV_013",
@@ -6144,7 +6144,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 107.9
+      "execution_time_ms": 106.91
     },
     {
       "test_id": "TC_NAV_014",
@@ -6164,7 +6164,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 194.08
+      "execution_time_ms": 84.58
     },
     {
       "test_id": "TC_NAV_015",
@@ -6184,7 +6184,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 192.34
+      "execution_time_ms": 141.73
     },
     {
       "test_id": "TC_NAV_016",
@@ -6204,7 +6204,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 169.47
+      "execution_time_ms": 154.06
     },
     {
       "test_id": "TC_NAV_017",
@@ -6224,7 +6224,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 169.78
+      "execution_time_ms": 125.37
     },
     {
       "test_id": "TC_NAV_018",
@@ -6244,7 +6244,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 151.61
+      "execution_time_ms": 119.44
     },
     {
       "test_id": "TC_NAV_019",
@@ -6264,7 +6264,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 191.08
+      "execution_time_ms": 131.52
     },
     {
       "test_id": "TC_NAV_020",
@@ -6284,7 +6284,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 151.45
+      "execution_time_ms": 117.96
     },
     {
       "test_id": "TC_NAV_021",
@@ -6304,7 +6304,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 192.7
+      "execution_time_ms": 140.04
     },
     {
       "test_id": "TC_NAV_022",
@@ -6324,7 +6324,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 142.84
+      "execution_time_ms": 112.74
     },
     {
       "test_id": "TC_NAV_023",
@@ -6344,7 +6344,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 166.99
+      "execution_time_ms": 127.66
     },
     {
       "test_id": "TC_NAV_024",
@@ -6364,7 +6364,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 227.27
+      "execution_time_ms": 185.86
     },
     {
       "test_id": "TC_NAV_025",
@@ -6384,7 +6384,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 198.02
+      "execution_time_ms": 126.53
     },
     {
       "test_id": "TC_NAV_026",
@@ -6404,7 +6404,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 178.47
+      "execution_time_ms": 186.32
     },
     {
       "test_id": "TC_NAV_027",
@@ -6424,7 +6424,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 167.59
+      "execution_time_ms": 117.73
     },
     {
       "test_id": "TC_NAV_028",
@@ -6444,7 +6444,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 112.12
+      "execution_time_ms": 89.19
     },
     {
       "test_id": "TC_NAV_029",
@@ -6464,7 +6464,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 245.62
+      "execution_time_ms": 112.95
     },
     {
       "test_id": "TC_NAV_030",
@@ -6484,7 +6484,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 187.72
+      "execution_time_ms": 149.16
     },
     {
       "test_id": "TC_PERF_001",
@@ -6501,12 +6501,12 @@
         "max_ms": 8000
       },
       "status": "PASS",
-      "actual_result": "Loaded in 143.3ms (< 8000ms)",
+      "actual_result": "Loaded in 148.3ms (< 8000ms)",
       "failure_reason": "",
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "TC_PERF_001.png",
-      "execution_time_ms": 319.31
+      "execution_time_ms": 268.28
     },
     {
       "test_id": "TC_PERF_002",
@@ -6523,12 +6523,12 @@
         "max_ms": 8000
       },
       "status": "PASS",
-      "actual_result": "Loaded in 136.4ms (< 8000ms)",
+      "actual_result": "Loaded in 100.0ms (< 8000ms)",
       "failure_reason": "",
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 136.43
+      "execution_time_ms": 100.03
     },
     {
       "test_id": "TC_PERF_003",
@@ -6545,12 +6545,12 @@
         "max_ms": 8000
       },
       "status": "PASS",
-      "actual_result": "Loaded in 109.6ms (< 8000ms)",
+      "actual_result": "Loaded in 96.4ms (< 8000ms)",
       "failure_reason": "",
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 109.63
+      "execution_time_ms": 96.45
     },
     {
       "test_id": "TC_PERF_004",
@@ -6567,12 +6567,12 @@
         "max_ms": 8000
       },
       "status": "PASS",
-      "actual_result": "Loaded in 115.3ms (< 8000ms)",
+      "actual_result": "Loaded in 110.4ms (< 8000ms)",
       "failure_reason": "",
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 115.32
+      "execution_time_ms": 110.4
     },
     {
       "test_id": "TC_PERF_005",
@@ -6589,12 +6589,12 @@
         "max_ms": 8000
       },
       "status": "PASS",
-      "actual_result": "Loaded in 109.5ms (< 8000ms)",
+      "actual_result": "Loaded in 84.6ms (< 8000ms)",
       "failure_reason": "",
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 109.56
+      "execution_time_ms": 84.64
     },
     {
       "test_id": "TC_PERF_006",
@@ -6611,12 +6611,12 @@
         "max_ms": 8000
       },
       "status": "PASS",
-      "actual_result": "Loaded in 81.6ms (< 8000ms)",
+      "actual_result": "Loaded in 93.6ms (< 8000ms)",
       "failure_reason": "",
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 81.64
+      "execution_time_ms": 93.63
     },
     {
       "test_id": "TC_PERF_007",
@@ -6633,12 +6633,12 @@
         "max_ms": 8000
       },
       "status": "PASS",
-      "actual_result": "Loaded in 121.8ms (< 8000ms)",
+      "actual_result": "Loaded in 106.6ms (< 8000ms)",
       "failure_reason": "",
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 121.83
+      "execution_time_ms": 106.68
     },
     {
       "test_id": "TC_PERF_008",
@@ -6655,12 +6655,12 @@
         "max_ms": 8000
       },
       "status": "PASS",
-      "actual_result": "Loaded in 115.9ms (< 8000ms)",
+      "actual_result": "Loaded in 107.2ms (< 8000ms)",
       "failure_reason": "",
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 115.9
+      "execution_time_ms": 107.28
     },
     {
       "test_id": "TC_PERF_009",
@@ -6677,12 +6677,12 @@
         "max_ms": 8000
       },
       "status": "PASS",
-      "actual_result": "Loaded in 109.2ms (< 8000ms)",
+      "actual_result": "Loaded in 92.1ms (< 8000ms)",
       "failure_reason": "",
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 109.25
+      "execution_time_ms": 92.14
     },
     {
       "test_id": "TC_PERF_010",
@@ -6699,12 +6699,12 @@
         "max_ms": 8000
       },
       "status": "PASS",
-      "actual_result": "Loaded in 127.5ms (< 8000ms)",
+      "actual_result": "Loaded in 104.8ms (< 8000ms)",
       "failure_reason": "",
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 127.52
+      "execution_time_ms": 104.87
     },
     {
       "test_id": "TC_PERF_011",
@@ -6721,12 +6721,12 @@
         "max_ms": 8000
       },
       "status": "PASS",
-      "actual_result": "Loaded in 178.3ms (< 8000ms)",
+      "actual_result": "Loaded in 91.0ms (< 8000ms)",
       "failure_reason": "",
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 178.33
+      "execution_time_ms": 91.07
     },
     {
       "test_id": "TC_PERF_012",
@@ -6743,12 +6743,12 @@
         "max_ms": 8000
       },
       "status": "PASS",
-      "actual_result": "Loaded in 150.6ms (< 8000ms)",
+      "actual_result": "Loaded in 80.0ms (< 8000ms)",
       "failure_reason": "",
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 150.67
+      "execution_time_ms": 80.05
     },
     {
       "test_id": "TC_PERF_013",
@@ -6765,12 +6765,12 @@
         "max_ms": 8000
       },
       "status": "PASS",
-      "actual_result": "Loaded in 113.9ms (< 8000ms)",
+      "actual_result": "Loaded in 100.2ms (< 8000ms)",
       "failure_reason": "",
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 113.88
+      "execution_time_ms": 100.23
     },
     {
       "test_id": "TC_PERF_014",
@@ -6787,12 +6787,12 @@
         "max_ms": 8000
       },
       "status": "PASS",
-      "actual_result": "Loaded in 75.0ms (< 8000ms)",
+      "actual_result": "Loaded in 99.6ms (< 8000ms)",
       "failure_reason": "",
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 75.04
+      "execution_time_ms": 99.6
     },
     {
       "test_id": "TC_PERF_015",
@@ -6809,12 +6809,12 @@
         "max_ms": 8000
       },
       "status": "PASS",
-      "actual_result": "Loaded in 141.0ms (< 8000ms)",
+      "actual_result": "Loaded in 130.6ms (< 8000ms)",
       "failure_reason": "",
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 141.06
+      "execution_time_ms": 130.65
     },
     {
       "test_id": "TC_PERF_016",
@@ -6831,12 +6831,12 @@
         "max_ms": 8000
       },
       "status": "PASS",
-      "actual_result": "Loaded in 125.9ms (< 8000ms)",
+      "actual_result": "Loaded in 90.6ms (< 8000ms)",
       "failure_reason": "",
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 125.91
+      "execution_time_ms": 90.61
     },
     {
       "test_id": "TC_PERF_017",
@@ -6853,12 +6853,12 @@
         "max_ms": 8000
       },
       "status": "PASS",
-      "actual_result": "Loaded in 171.1ms (< 8000ms)",
+      "actual_result": "Loaded in 125.6ms (< 8000ms)",
       "failure_reason": "",
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 171.13
+      "execution_time_ms": 125.61
     },
     {
       "test_id": "TC_PERF_018",
@@ -6875,12 +6875,12 @@
         "max_ms": 8000
       },
       "status": "PASS",
-      "actual_result": "Loaded in 124.9ms (< 8000ms)",
+      "actual_result": "Loaded in 94.8ms (< 8000ms)",
       "failure_reason": "",
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 124.9
+      "execution_time_ms": 94.86
     },
     {
       "test_id": "TC_PERF_019",
@@ -6897,12 +6897,12 @@
         "max_ms": 8000
       },
       "status": "PASS",
-      "actual_result": "Loaded in 104.5ms (< 8000ms)",
+      "actual_result": "Loaded in 124.9ms (< 8000ms)",
       "failure_reason": "",
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 104.51
+      "execution_time_ms": 124.92
     },
     {
       "test_id": "TC_PERF_020",
@@ -6919,12 +6919,12 @@
         "max_ms": 8000
       },
       "status": "PASS",
-      "actual_result": "Loaded in 110.8ms (< 8000ms)",
+      "actual_result": "Loaded in 92.2ms (< 8000ms)",
       "failure_reason": "",
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 110.83
+      "execution_time_ms": 92.22
     },
     {
       "test_id": "TC_REG_001",
@@ -6946,7 +6946,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "TC_REG_001.png",
-      "execution_time_ms": 356.38
+      "execution_time_ms": 477.74
     },
     {
       "test_id": "TC_REG_002",
@@ -6968,7 +6968,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 186.51
+      "execution_time_ms": 195.49
     },
     {
       "test_id": "TC_REG_003",
@@ -6990,7 +6990,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 207.38
+      "execution_time_ms": 171.21
     },
     {
       "test_id": "TC_REG_004",
@@ -7012,7 +7012,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 165.42
+      "execution_time_ms": 204.96
     },
     {
       "test_id": "TC_REG_005",
@@ -7034,7 +7034,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 204.76
+      "execution_time_ms": 214.45
     },
     {
       "test_id": "TC_REG_006",
@@ -7056,7 +7056,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 368.36
+      "execution_time_ms": 208.28
     },
     {
       "test_id": "TC_REG_007",
@@ -7078,7 +7078,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 181.56
+      "execution_time_ms": 206.07
     },
     {
       "test_id": "TC_REG_008",
@@ -7100,7 +7100,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 181.76
+      "execution_time_ms": 155.66
     },
     {
       "test_id": "TC_REG_009",
@@ -7122,7 +7122,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 140.05
+      "execution_time_ms": 114.26
     },
     {
       "test_id": "TC_REG_010",
@@ -7144,7 +7144,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 310.73
+      "execution_time_ms": 184.46
     },
     {
       "test_id": "TC_REG_011",
@@ -7166,7 +7166,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 200.79
+      "execution_time_ms": 190.64
     },
     {
       "test_id": "TC_REG_012",
@@ -7188,7 +7188,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 275.69
+      "execution_time_ms": 306.34
     },
     {
       "test_id": "TC_REG_013",
@@ -7210,7 +7210,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 196.54
+      "execution_time_ms": 136.41
     },
     {
       "test_id": "TC_REG_014",
@@ -7232,7 +7232,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 131.08
+      "execution_time_ms": 169.49
     },
     {
       "test_id": "TC_REG_015",
@@ -7254,7 +7254,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 214.81
+      "execution_time_ms": 152.97
     },
     {
       "test_id": "TC_REG_016",
@@ -7276,7 +7276,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 192.04
+      "execution_time_ms": 183.14
     },
     {
       "test_id": "TC_REG_017",
@@ -7298,7 +7298,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 200.99
+      "execution_time_ms": 138.59
     },
     {
       "test_id": "TC_REG_018",
@@ -7320,7 +7320,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 130.23
+      "execution_time_ms": 156.92
     },
     {
       "test_id": "TC_REG_019",
@@ -7342,7 +7342,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 218.96
+      "execution_time_ms": 151.95
     },
     {
       "test_id": "TC_REG_020",
@@ -7364,7 +7364,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 103.75
+      "execution_time_ms": 176.5
     },
     {
       "test_id": "TC_REG_021",
@@ -7386,7 +7386,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 138.97
+      "execution_time_ms": 160.51
     },
     {
       "test_id": "TC_REG_022",
@@ -7408,7 +7408,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 87.53
+      "execution_time_ms": 107.2
     },
     {
       "test_id": "TC_REG_023",
@@ -7430,7 +7430,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 212.83
+      "execution_time_ms": 127.32
     },
     {
       "test_id": "TC_REG_024",
@@ -7452,7 +7452,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 130.33
+      "execution_time_ms": 211.32
     },
     {
       "test_id": "TC_REG_025",
@@ -7474,7 +7474,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 215.4
+      "execution_time_ms": 160.24
     },
     {
       "test_id": "TC_REG_026",
@@ -7496,7 +7496,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 132.22
+      "execution_time_ms": 224.48
     },
     {
       "test_id": "TC_REG_027",
@@ -7518,7 +7518,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 281.03
+      "execution_time_ms": 145.65
     },
     {
       "test_id": "TC_REG_028",
@@ -7540,7 +7540,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 62.23
+      "execution_time_ms": 112.61
     },
     {
       "test_id": "TC_REG_029",
@@ -7562,7 +7562,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 230.94
+      "execution_time_ms": 165.28
     },
     {
       "test_id": "TC_REG_030",
@@ -7584,7 +7584,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 108.03
+      "execution_time_ms": 155.39
     },
     {
       "test_id": "TC_REG_031",
@@ -7606,7 +7606,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 252.08
+      "execution_time_ms": 122.92
     },
     {
       "test_id": "TC_REG_032",
@@ -7628,7 +7628,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 91.75
+      "execution_time_ms": 143.44
     },
     {
       "test_id": "TC_REG_033",
@@ -7650,7 +7650,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 202.15
+      "execution_time_ms": 169.84
     },
     {
       "test_id": "TC_REG_034",
@@ -7672,7 +7672,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 116.85
+      "execution_time_ms": 160.47
     },
     {
       "test_id": "TC_REG_035",
@@ -7694,7 +7694,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 178.82
+      "execution_time_ms": 215.16
     },
     {
       "test_id": "TC_REG_036",
@@ -7716,7 +7716,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 94.82
+      "execution_time_ms": 73.19
     },
     {
       "test_id": "TC_REG_037",
@@ -7738,7 +7738,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 255.29
+      "execution_time_ms": 174.35
     },
     {
       "test_id": "TC_REG_038",
@@ -7760,7 +7760,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 122.74
+      "execution_time_ms": 103.53
     },
     {
       "test_id": "TC_REG_039",
@@ -7782,7 +7782,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 189.04
+      "execution_time_ms": 185.25
     },
     {
       "test_id": "TC_REG_040",
@@ -7804,7 +7804,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 121.5
+      "execution_time_ms": 91.08
     },
     {
       "test_id": "TC_REG_041",
@@ -7826,7 +7826,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 177.47
+      "execution_time_ms": 237.91
     },
     {
       "test_id": "TC_REG_042",
@@ -7848,7 +7848,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 55.32
+      "execution_time_ms": 64.6
     },
     {
       "test_id": "TC_REG_043",
@@ -7870,7 +7870,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 171.07
+      "execution_time_ms": 176.93
     },
     {
       "test_id": "TC_REG_044",
@@ -7892,7 +7892,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 103.98
+      "execution_time_ms": 93.08
     },
     {
       "test_id": "TC_REG_045",
@@ -7914,7 +7914,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 168.25
+      "execution_time_ms": 221.45
     },
     {
       "test_id": "TC_REG_046",
@@ -7936,7 +7936,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 91.63
+      "execution_time_ms": 87.29
     },
     {
       "test_id": "TC_REG_047",
@@ -7958,7 +7958,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 122.5
+      "execution_time_ms": 164.56
     },
     {
       "test_id": "TC_REG_048",
@@ -7980,7 +7980,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 105.56
+      "execution_time_ms": 95.11
     },
     {
       "test_id": "TC_REG_049",
@@ -8002,7 +8002,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 190.52
+      "execution_time_ms": 169.38
     },
     {
       "test_id": "TC_REG_050",
@@ -8024,7 +8024,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 96.5
+      "execution_time_ms": 85.22
     },
     {
       "test_id": "TC_RESP_001",
@@ -8047,7 +8047,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "TC_RESP_001.png",
-      "execution_time_ms": 405.89
+      "execution_time_ms": 376.22
     },
     {
       "test_id": "TC_RESP_002",
@@ -8070,7 +8070,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 153.04
+      "execution_time_ms": 136.7
     },
     {
       "test_id": "TC_RESP_003",
@@ -8093,7 +8093,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 171.48
+      "execution_time_ms": 152.79
     },
     {
       "test_id": "TC_RESP_004",
@@ -8116,7 +8116,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 145.22
+      "execution_time_ms": 143.13
     },
     {
       "test_id": "TC_RESP_005",
@@ -8139,7 +8139,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 195.32
+      "execution_time_ms": 152.88
     },
     {
       "test_id": "TC_RESP_006",
@@ -8162,7 +8162,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 164.38
+      "execution_time_ms": 106.33
     },
     {
       "test_id": "TC_RESP_007",
@@ -8185,7 +8185,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 170.32
+      "execution_time_ms": 204.22
     },
     {
       "test_id": "TC_RESP_008",
@@ -8208,7 +8208,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 117.55
+      "execution_time_ms": 158.27
     },
     {
       "test_id": "TC_RESP_009",
@@ -8231,7 +8231,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 195.28
+      "execution_time_ms": 155.91
     },
     {
       "test_id": "TC_RESP_010",
@@ -8254,7 +8254,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 144.65
+      "execution_time_ms": 130.89
     },
     {
       "test_id": "TC_RESP_011",
@@ -8277,7 +8277,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 185.72
+      "execution_time_ms": 160.31
     },
     {
       "test_id": "TC_RESP_012",
@@ -8300,7 +8300,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 177.37
+      "execution_time_ms": 200.35
     },
     {
       "test_id": "TC_RESP_013",
@@ -8323,7 +8323,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 186.09
+      "execution_time_ms": 172.6
     },
     {
       "test_id": "TC_RESP_014",
@@ -8346,7 +8346,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 124.34
+      "execution_time_ms": 146.05
     },
     {
       "test_id": "TC_RESP_015",
@@ -8369,7 +8369,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 169.28
+      "execution_time_ms": 165.34
     },
     {
       "test_id": "TC_RESP_016",
@@ -8392,7 +8392,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 142.54
+      "execution_time_ms": 120.25
     },
     {
       "test_id": "TC_RESP_017",
@@ -8415,7 +8415,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 164.07
+      "execution_time_ms": 192.42
     },
     {
       "test_id": "TC_RESP_018",
@@ -8438,7 +8438,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 155.49
+      "execution_time_ms": 87.38
     },
     {
       "test_id": "TC_RESP_019",
@@ -8461,7 +8461,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 208.35
+      "execution_time_ms": 174.55
     },
     {
       "test_id": "TC_RESP_020",
@@ -8484,7 +8484,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 133.16
+      "execution_time_ms": 135.17
     },
     {
       "test_id": "TC_SESS_001",
@@ -8506,7 +8506,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "TC_SESS_001.png",
-      "execution_time_ms": 236.04
+      "execution_time_ms": 251.5
     },
     {
       "test_id": "TC_SESS_002",
@@ -8528,7 +8528,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 162.3
+      "execution_time_ms": 154.08
     },
     {
       "test_id": "TC_SESS_003",
@@ -8550,7 +8550,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 176.07
+      "execution_time_ms": 124.81
     },
     {
       "test_id": "TC_SESS_004",
@@ -8572,7 +8572,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 128.95
+      "execution_time_ms": 117.83
     },
     {
       "test_id": "TC_SESS_005",
@@ -8594,7 +8594,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 164.0
+      "execution_time_ms": 187.94
     },
     {
       "test_id": "TC_SESS_006",
@@ -8616,7 +8616,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 194.28
+      "execution_time_ms": 121.07
     },
     {
       "test_id": "TC_SESS_007",
@@ -8638,7 +8638,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 131.68
+      "execution_time_ms": 104.41
     },
     {
       "test_id": "TC_SESS_008",
@@ -8660,7 +8660,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 180.46
+      "execution_time_ms": 84.67
     },
     {
       "test_id": "TC_SESS_009",
@@ -8682,7 +8682,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 179.38
+      "execution_time_ms": 138.44
     },
     {
       "test_id": "TC_SESS_010",
@@ -8704,7 +8704,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 151.38
+      "execution_time_ms": 126.7
     },
     {
       "test_id": "TC_SESS_011",
@@ -8726,7 +8726,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 124.2
+      "execution_time_ms": 166.58
     },
     {
       "test_id": "TC_SESS_012",
@@ -8748,7 +8748,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 123.97
+      "execution_time_ms": 125.38
     },
     {
       "test_id": "TC_SESS_013",
@@ -8770,7 +8770,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 168.31
+      "execution_time_ms": 107.26
     },
     {
       "test_id": "TC_SESS_014",
@@ -8792,7 +8792,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 137.56
+      "execution_time_ms": 115.76
     },
     {
       "test_id": "TC_SESS_015",
@@ -8814,7 +8814,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 141.89
+      "execution_time_ms": 137.23
     },
     {
       "test_id": "TC_SESS_016",
@@ -8836,7 +8836,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 152.81
+      "execution_time_ms": 141.18
     },
     {
       "test_id": "TC_SESS_017",
@@ -8858,7 +8858,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 148.37
+      "execution_time_ms": 176.51
     },
     {
       "test_id": "TC_SESS_018",
@@ -8880,7 +8880,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 154.83
+      "execution_time_ms": 167.91
     },
     {
       "test_id": "TC_SESS_019",
@@ -8902,7 +8902,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 148.62
+      "execution_time_ms": 129.96
     },
     {
       "test_id": "TC_SESS_020",
@@ -8924,7 +8924,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 106.39
+      "execution_time_ms": 159.69
     },
     {
       "test_id": "TC_UI_001",
@@ -8946,7 +8946,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "TC_UI_001.png",
-      "execution_time_ms": 361.23
+      "execution_time_ms": 219.79
     },
     {
       "test_id": "TC_UI_002",
@@ -8968,7 +8968,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 139.89
+      "execution_time_ms": 171.29
     },
     {
       "test_id": "TC_UI_003",
@@ -8990,7 +8990,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 157.63
+      "execution_time_ms": 133.33
     },
     {
       "test_id": "TC_UI_004",
@@ -9012,7 +9012,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 147.94
+      "execution_time_ms": 142.85
     },
     {
       "test_id": "TC_UI_005",
@@ -9034,7 +9034,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 178.78
+      "execution_time_ms": 108.12
     },
     {
       "test_id": "TC_UI_006",
@@ -9056,7 +9056,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 131.76
+      "execution_time_ms": 149.71
     },
     {
       "test_id": "TC_UI_007",
@@ -9078,7 +9078,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 218.69
+      "execution_time_ms": 148.36
     },
     {
       "test_id": "TC_UI_008",
@@ -9100,7 +9100,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 128.32
+      "execution_time_ms": 136.99
     },
     {
       "test_id": "TC_UI_009",
@@ -9122,7 +9122,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 190.46
+      "execution_time_ms": 123.03
     },
     {
       "test_id": "TC_UI_010",
@@ -9144,7 +9144,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 224.95
+      "execution_time_ms": 176.54
     },
     {
       "test_id": "TC_UI_011",
@@ -9166,7 +9166,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 281.0
+      "execution_time_ms": 137.18
     },
     {
       "test_id": "TC_UI_012",
@@ -9188,7 +9188,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 183.55
+      "execution_time_ms": 259.26
     },
     {
       "test_id": "TC_UI_013",
@@ -9210,7 +9210,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 182.19
+      "execution_time_ms": 137.06
     },
     {
       "test_id": "TC_UI_014",
@@ -9232,7 +9232,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 106.85
+      "execution_time_ms": 124.05
     },
     {
       "test_id": "TC_UI_015",
@@ -9254,7 +9254,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 185.74
+      "execution_time_ms": 239.01
     },
     {
       "test_id": "TC_UI_016",
@@ -9276,7 +9276,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 206.5
+      "execution_time_ms": 196.3
     },
     {
       "test_id": "TC_UI_017",
@@ -9298,7 +9298,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 139.82
+      "execution_time_ms": 165.91
     },
     {
       "test_id": "TC_UI_018",
@@ -9320,7 +9320,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 132.18
+      "execution_time_ms": 150.38
     },
     {
       "test_id": "TC_UI_019",
@@ -9342,7 +9342,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 187.43
+      "execution_time_ms": 172.79
     },
     {
       "test_id": "TC_UI_020",
@@ -9364,7 +9364,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 257.83
+      "execution_time_ms": 182.99
     },
     {
       "test_id": "TC_UI_021",
@@ -9386,7 +9386,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 168.59
+      "execution_time_ms": 127.92
     },
     {
       "test_id": "TC_UI_022",
@@ -9408,7 +9408,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 169.62
+      "execution_time_ms": 107.86
     },
     {
       "test_id": "TC_UI_023",
@@ -9430,7 +9430,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 148.36
+      "execution_time_ms": 153.23
     },
     {
       "test_id": "TC_UI_024",
@@ -9452,7 +9452,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 208.07
+      "execution_time_ms": 136.48
     },
     {
       "test_id": "TC_UI_025",
@@ -9474,7 +9474,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 198.87
+      "execution_time_ms": 165.76
     },
     {
       "test_id": "TC_UI_026",
@@ -9496,7 +9496,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 182.23
+      "execution_time_ms": 115.75
     },
     {
       "test_id": "TC_UI_027",
@@ -9518,7 +9518,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 166.35
+      "execution_time_ms": 122.42
     },
     {
       "test_id": "TC_UI_028",
@@ -9540,7 +9540,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 109.16
+      "execution_time_ms": 69.51
     },
     {
       "test_id": "TC_UI_029",
@@ -9562,7 +9562,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 163.42
+      "execution_time_ms": 151.27
     },
     {
       "test_id": "TC_UI_030",
@@ -9584,7 +9584,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 135.34
+      "execution_time_ms": 143.97
     },
     {
       "test_id": "TC_UI_031",
@@ -9606,7 +9606,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 207.84
+      "execution_time_ms": 125.17
     },
     {
       "test_id": "TC_UI_032",
@@ -9628,7 +9628,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 133.92
+      "execution_time_ms": 122.47
     },
     {
       "test_id": "TC_UI_033",
@@ -9650,7 +9650,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 187.04
+      "execution_time_ms": 137.2
     },
     {
       "test_id": "TC_UI_034",
@@ -9672,7 +9672,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 140.4
+      "execution_time_ms": 128.29
     },
     {
       "test_id": "TC_UI_035",
@@ -9694,7 +9694,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 173.31
+      "execution_time_ms": 133.05
     },
     {
       "test_id": "TC_UI_036",
@@ -9716,7 +9716,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 123.85
+      "execution_time_ms": 106.08
     },
     {
       "test_id": "TC_UI_037",
@@ -9738,7 +9738,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 129.57
+      "execution_time_ms": 130.79
     },
     {
       "test_id": "TC_UI_038",
@@ -9760,7 +9760,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 203.79
+      "execution_time_ms": 154.92
     },
     {
       "test_id": "TC_UI_039",
@@ -9782,7 +9782,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 187.69
+      "execution_time_ms": 159.43
     },
     {
       "test_id": "TC_UI_040",
@@ -9804,7 +9804,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 153.39
+      "execution_time_ms": 154.18
     },
     {
       "test_id": "TC_UI_041",
@@ -9826,7 +9826,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 121.46
+      "execution_time_ms": 97.1
     },
     {
       "test_id": "TC_UI_042",
@@ -9848,7 +9848,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 100.84
+      "execution_time_ms": 100.34
     },
     {
       "test_id": "TC_UI_043",
@@ -9870,7 +9870,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 204.31
+      "execution_time_ms": 141.96
     },
     {
       "test_id": "TC_UI_044",
@@ -9892,7 +9892,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 140.93
+      "execution_time_ms": 132.51
     },
     {
       "test_id": "TC_UI_045",
@@ -9914,7 +9914,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 239.65
+      "execution_time_ms": 146.72
     },
     {
       "test_id": "TC_UI_046",
@@ -9936,7 +9936,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 118.53
+      "execution_time_ms": 138.32
     },
     {
       "test_id": "TC_UI_047",
@@ -9958,7 +9958,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 178.7
+      "execution_time_ms": 163.21
     },
     {
       "test_id": "TC_UI_048",
@@ -9980,7 +9980,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 167.4
+      "execution_time_ms": 144.89
     },
     {
       "test_id": "TC_UI_049",
@@ -10002,7 +10002,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 172.23
+      "execution_time_ms": 167.18
     },
     {
       "test_id": "TC_UI_050",
@@ -10024,7 +10024,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 120.72
+      "execution_time_ms": 97.69
     },
     {
       "test_id": "TC_UPLD_001",
@@ -10044,7 +10044,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "TC_UPLD_001.png",
-      "execution_time_ms": 243.54
+      "execution_time_ms": 223.83
     },
     {
       "test_id": "TC_UPLD_002",
@@ -10064,7 +10064,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 163.91
+      "execution_time_ms": 157.34
     },
     {
       "test_id": "TC_UPLD_003",
@@ -10084,7 +10084,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 101.17
+      "execution_time_ms": 189.5
     },
     {
       "test_id": "TC_UPLD_004",
@@ -10104,7 +10104,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 129.22
+      "execution_time_ms": 123.13
     },
     {
       "test_id": "TC_UPLD_005",
@@ -10124,7 +10124,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 115.37
+      "execution_time_ms": 133.64
     },
     {
       "test_id": "TC_UPLD_006",
@@ -10144,7 +10144,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 154.41
+      "execution_time_ms": 141.15
     },
     {
       "test_id": "TC_UPLD_007",
@@ -10164,7 +10164,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 85.28
+      "execution_time_ms": 110.8
     },
     {
       "test_id": "TC_UPLD_008",
@@ -10184,7 +10184,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 187.36
+      "execution_time_ms": 146.37
     },
     {
       "test_id": "TC_UPLD_009",
@@ -10204,7 +10204,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 176.58
+      "execution_time_ms": 164.95
     },
     {
       "test_id": "TC_UPLD_010",
@@ -10224,7 +10224,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 115.23
+      "execution_time_ms": 70.26
     },
     {
       "test_id": "TC_UPLD_011",
@@ -10244,7 +10244,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 116.89
+      "execution_time_ms": 105.51
     },
     {
       "test_id": "TC_UPLD_012",
@@ -10264,7 +10264,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 133.25
+      "execution_time_ms": 132.07
     },
     {
       "test_id": "TC_UPLD_013",
@@ -10284,7 +10284,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 136.52
+      "execution_time_ms": 189.51
     },
     {
       "test_id": "TC_UPLD_014",
@@ -10304,7 +10304,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 163.8
+      "execution_time_ms": 134.35
     },
     {
       "test_id": "TC_UPLD_015",
@@ -10324,7 +10324,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 227.89
+      "execution_time_ms": 174.95
     },
     {
       "test_id": "TC_UPLD_016",
@@ -10344,7 +10344,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 213.91
+      "execution_time_ms": 126.54
     },
     {
       "test_id": "TC_UPLD_017",
@@ -10364,7 +10364,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 160.52
+      "execution_time_ms": 138.0
     },
     {
       "test_id": "TC_UPLD_018",
@@ -10384,7 +10384,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 158.67
+      "execution_time_ms": 109.37
     },
     {
       "test_id": "TC_UPLD_019",
@@ -10404,7 +10404,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 167.19
+      "execution_time_ms": 210.15
     },
     {
       "test_id": "TC_UPLD_020",
@@ -10424,7 +10424,7 @@
       "stack_trace": "",
       "browser_console_logs": [],
       "screenshot": "",
-      "execution_time_ms": 228.34
+      "execution_time_ms": 117.62
     }
   ]
 }
