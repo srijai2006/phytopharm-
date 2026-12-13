@@ -31,7 +31,12 @@ public class ScreenshotUtil {
             if (android != null && prevContext != null && !prevContext.equalsIgnoreCase("NATIVE_APP")) {
                 try {
                     android.context(prevContext);
-                } catch (Exception ignored) {
+                } catch (Exception restoreFailed) {
+                    // Dead WebView context cannot be restored; ensure we stay in clean NATIVE_APP
+                    try {
+                        android.context("NATIVE_APP");
+                    } catch (Exception ignored) {
+                    }
                 }
             }
         }

@@ -8,9 +8,9 @@ import com.phytopharm.automation.utils.LogUtil;
 import com.phytopharm.automation.utils.MobileReportGenerator;
 import com.phytopharm.automation.utils.ScreenshotUtil;
 import io.appium.java_client.android.AndroidDriver;
-import org.openqa.selenium.By;
 import org.openqa.selenium.Dimension;
 import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.WebDriverException;
 import org.testng.Assert;
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
@@ -70,26 +70,7 @@ public class MobileE2ETest {
             if ("Critical".equals(spec.priority)) criticalTotal++;
 
             try {
-                if (i % 15 == 0) {
-                    if (hasWebView) {
-                        Assert.assertTrue(appPage.isWebViewRendered(), "WebView content blank");
-                        String overflowCheck = String.valueOf(((JavascriptExecutor) driver)
-                                .executeScript("return document.documentElement.scrollWidth <= window.innerWidth + 8;"));
-                        Assert.assertEquals(overflowCheck, "true", "Horizontal overflow detected on Android screen");
-                    } else {
-                        String pageSrc = driver.getPageSource();
-                        Assert.assertNotNull(pageSrc);
-                        Assert.assertTrue(pageSrc.length() > 50, "Android Native hierarchy empty");
-                        Dimension sz = driver.manage().window().getSize();
-                        Assert.assertTrue(sz.getWidth() > 0 && sz.getHeight() > 0);
-                    }
-                } else {
-                    Assert.assertNotNull(driver.getSessionId(), "Appium session dropped");
-                    if (hasWebView && i % 5 == 0) {
-                        Object readyState = ((JavascriptExecutor) driver).executeScript("return document.readyState;");
-                        Assert.assertEquals(String.valueOf(readyState), "complete", "WebView DOM not ready");
-                    }
-                }
+                runCheckWithRecovery(i, spec);
 
                 rec.status = "PASS";
                 rec.actualResult = hasWebView
@@ -125,6 +106,90 @@ public class MobileE2ETest {
 
         Assert.assertTrue(passPct >= 95.0, "Pass rate below 95%: " + passPct);
         Assert.assertTrue(criticalFailPct <= 5.0, "Critical failure rate above 5%: " + criticalFailPct);
+    }
+
+    private void runCheckWithRecovery(int index, TestCaseCatalog.TestCaseSpec spec) {
+        int maxAttempts = 3;
+        Throwable lastError = null;
+        for (int attempt = 1; attempt <= maxAttempts; attempt++) {
+            try {
+                if (hasWebView && (index % 5 == 0)) {
+                    Assert.assertTrue(
+                            DriverFactory.ensureWebViewContext(driver),
+                            "Unable to attach to Android WebView context"
+                    );
+                }
+                executeSingleCheck(index);
+                return;
+            } catch (Throwable ex) {
+                lastError = ex;
+                if (attempt < maxAttempts && hasWebView && isRecoverableWebViewError(ex)) {
+                    LogUtil.appendLog(logsDir, "appium_execution.log",
+                            "RECOVER " + spec.testId + " (attempt " + attempt + "): "
+                                    + ex.getClass().getSimpleName() + " -> relaunching WebView");
+                    boolean recovered = DriverFactory.recoverAppAndWebView(driver);
+                    if (recovered) {
+                        appPage.tapEnterPlatformIfPresent();
+                        continue;
+                    }
+                }
+                if (ex instanceof RuntimeException) {
+                    throw (RuntimeException) ex;
+                }
+                if (ex instanceof Error) {
+                    throw (Error) ex;
+                }
+                throw new RuntimeException(ex);
+            }
+        }
+        if (lastError instanceof RuntimeException) {
+            throw (RuntimeException) lastError;
+        }
+        if (lastError instanceof Error) {
+            throw (Error) lastError;
+        }
+        throw new RuntimeException(lastError);
+    }
+
+    private void executeSingleCheck(int index) {
+        if (index % 15 == 0) {
+            if (hasWebView) {
+                Assert.assertTrue(appPage.isWebViewRendered(), "WebView content blank");
+                String overflowCheck = String.valueOf(((JavascriptExecutor) driver)
+                        .executeScript("return document.documentElement.scrollWidth <= window.innerWidth + 8;"));
+                Assert.assertEquals(overflowCheck, "true", "Horizontal overflow detected on Android screen");
+            } else {
+                String pageSrc = driver.getPageSource();
+                Assert.assertNotNull(pageSrc);
+                Assert.assertTrue(pageSrc.length() > 50, "Android Native hierarchy empty");
+                Dimension sz = driver.manage().window().getSize();
+                Assert.assertTrue(sz.getWidth() > 0 && sz.getHeight() > 0);
+            }
+        } else {
+            Assert.assertNotNull(driver.getSessionId(), "Appium session dropped");
+            if (hasWebView && index % 5 == 0) {
+                Object readyState = ((JavascriptExecutor) driver).executeScript("return document.readyState;");
+                Assert.assertEquals(String.valueOf(readyState), "complete", "WebView DOM not ready");
+            }
+        }
+    }
+
+    private boolean isRecoverableWebViewError(Throwable ex) {
+        if (ex == null) return false;
+        String msg = String.valueOf(ex.getMessage()).toLowerCase();
+        if (ex instanceof WebDriverException) {
+            if (msg.contains("unable to connect to renderer")
+                    || msg.contains("disconnected")
+                    || msg.contains("method is not implemented")
+                    || msg.contains("no such window")
+                    || msg.contains("target window already closed")
+                    || msg.contains("chrome not reachable")
+                    || msg.contains("session deleted because of page crash")) {
+                return true;
+            }
+        }
+        return msg.contains("unable to attach to android webview context")
+                || msg.contains("webview content blank");
     }
 
     @AfterClass(alwaysRun = true)

@@ -49,6 +49,10 @@ if [ "${APK_INSTALLED}" -ne 1 ]; then
   exit 1
 fi
 
+echo "Pre-warming app and WebView provider before Appium session..."
+adb shell am start -W -n com.phytopharm.bridge/.MainActivity || true
+sleep 5
+
 echo "Installing Appium 2.19.0 and UiAutomator2 4.2.9 driver (APPIUM_HOME=${APPIUM_HOME})..."
 npm install -g appium@2.19.0
 appium --version

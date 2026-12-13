@@ -3,6 +3,7 @@ package com.phytopharm.automation.drivers;
 import com.phytopharm.automation.config.ConfigReader;
 import io.appium.java_client.android.AndroidDriver;
 import io.appium.java_client.android.options.UiAutomator2Options;
+import io.appium.java_client.appmanagement.ApplicationState;
 
 import java.io.File;
 import java.net.MalformedURLException;
@@ -71,6 +72,68 @@ public class DriverFactory {
             }
         }
         return false;
+    }
+
+    /**
+     * Checks whether the driver is currently inside an active WebView context;
+     * if it fell back to NATIVE_APP (e.g. after Android restarted GMS/FontsProvider),
+     * brings the app to foreground and reattaches the WebView context.
+     */
+    public static boolean ensureWebViewContext(AndroidDriver driver) {
+        if (driver == null) return false;
+        try {
+            String ctx = driver.getContext();
+            if (ctx != null && ctx.toUpperCase().contains("WEBVIEW")) {
+                return true;
+            }
+        } catch (Exception ignored) {
+        }
+        return recoverAppAndWebView(driver);
+    }
+
+    /**
+     * Recovers a dropped Android WebView / renderer session by switching to NATIVE_APP,
+     * foregrounding (or cold-restarting) the target APK if Android killed it mid-suite,
+     * and reattaching Chromedriver to the WebView context.
+     */
+    public static boolean recoverAppAndWebView(AndroidDriver driver) {
+        if (driver == null) return false;
+        String appPackage = ConfigReader.get("app.package", "com.phytopharm.bridge");
+        try {
+            driver.context("NATIVE_APP");
+        } catch (Exception ignored) {
+        }
+
+        try {
+            ApplicationState state = driver.queryAppState(appPackage);
+            if (state != ApplicationState.RUNNING_IN_FOREGROUND) {
+                driver.activateApp(appPackage);
+                Thread.sleep(1500);
+            }
+        } catch (InterruptedException ie) {
+            Thread.currentThread().interrupt();
+            return false;
+        } catch (Exception ignored) {
+        }
+
+        if (switchToWebViewIfAvailable(driver)) {
+            return true;
+        }
+
+        // Fallback: terminate and cold-relaunch app if renderer socket was stale
+        try {
+            driver.context("NATIVE_APP");
+            driver.terminateApp(appPackage);
+            Thread.sleep(500);
+            driver.activateApp(appPackage);
+            Thread.sleep(1500);
+            return switchToWebViewIfAvailable(driver);
+        } catch (InterruptedException ie) {
+            Thread.currentThread().interrupt();
+            return false;
+        } catch (Exception ignored) {
+            return false;
+        }
     }
 
     public static void quitDriver() {
