@@ -1,4 +1,4 @@
-Environment: pwd=/home/runner/work/phytopharm-/phytopharm-, node=v24.22.3, apk=-rw-r--r-- 1 runner runner 5334596 Dec 14 16:40 frontend/android/app/build/outputs/apk/debug/app-debug.apk
+Environment: pwd=/home/runner/work/phytopharm-/phytopharm-, node=v24.22.3, apk=-rw-r--r-- 1 runner runner 5334564 Dec 16 13:02 frontend/android/app/build/outputs/apk/debug/app-debug.apk
 Verifying emulator and package manager readiness...
 Emulator and PackageManager ready!
 List of devices attached
@@ -12,8 +12,8 @@ Starting: Intent { cmp=com.phytopharm.bridge/.MainActivity }
 Status: ok
 LaunchState: COLD
 Activity: com.phytopharm.bridge/.MainActivity
-TotalTime: 3849
-WaitTime: 3906
+TotalTime: 4002
+WaitTime: 4309
 Complete
 Installing Appium 2.19.0 and UiAutomator2 4.2.9 driver (APPIUM_HOME=/home/runner/.appium)...
 npm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.
@@ -22,7 +22,7 @@ npm warn deprecated glob@6.0.4: Old versions of glob are not supported, and cont
 npm warn deprecated lodash.get@4.4.2: This package is deprecated. Use the optional chaining (?.) operator instead.
 npm warn deprecated glob@10.4.5: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
 
-added 399 packages in 14s
+added 399 packages in 9s
 
 64 packages are looking for funding
   run `npm fund` for details
@@ -78,7 +78,7 @@ SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
 [AppiumSuite] Starting: Android E2E 510 Test Cases
 ERROR StatusLogger Log4j2 could not find a logging implementation. Please add log4j-core to the classpath. Using SimpleLogger to log to the console...
 [AppiumSuite] Finished: Android E2E 510 Test Cases
-[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 89.97 s -- in TestSuite
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 92.32 s -- in TestSuite
 [INFO] 
 [INFO] Results:
 [INFO] 
@@ -87,7 +87,7 @@ ERROR StatusLogger Log4j2 could not find a logging implementation. Please add lo
 [INFO] ------------------------------------------------------------------------
 [INFO] BUILD SUCCESS
 [INFO] ------------------------------------------------------------------------
-[INFO] Total time:  01:33 min
-[INFO] Finished at: 2026-12-14T16:45:35Z
+[INFO] Total time:  01:34 min
+[INFO] Finished at: 2026-12-16T13:06:57Z
 [INFO] ------------------------------------------------------------------------
 [run_appium_ci.sh] Exiting with status 0

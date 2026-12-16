@@ -1,2 +1,3 @@
-2026-12-14T16:44:28.731147750Z Initialized driver; WebView active=true
-2026-12-14T16:45:34.049838117Z Completed 510/510 (100.00%) in 61.97s
+2026-12-16T13:05:43.604436362Z Initialized driver; WebView active=true
+2026-12-16T13:06:18.148413670Z RECOVER TC_FORMS_021 (attempt 1): AssertionError -> relaunching WebView
+2026-12-16T13:06:55.839092084Z Completed 510/510 (100.00%) in 69.37s
