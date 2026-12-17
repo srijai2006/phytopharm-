@@ -2,20 +2,20 @@
 <testng-results ignored="0" total="1" passed="1" failed="0" skipped="0">
   <reporter-output>
   </reporter-output>
-  <suite started-at="2026-12-16T13:05:25 UTC" name="PhytoPharm Android Appium E2E Suite" finished-at="2026-12-16T13:06:57 UTC" duration-ms="91920">
+  <suite started-at="2026-12-17T08:01:42 UTC" name="PhytoPharm Android Appium E2E Suite" finished-at="2026-12-17T08:03:11 UTC" duration-ms="89231">
     <groups>
     </groups>
-    <test started-at="2026-12-16T13:05:25 UTC" name="Android E2E 510 Test Cases" finished-at="2026-12-16T13:06:57 UTC" duration-ms="91920">
+    <test started-at="2026-12-17T08:01:42 UTC" name="Android E2E 510 Test Cases" finished-at="2026-12-17T08:03:11 UTC" duration-ms="89231">
       <class name="com.phytopharm.automation.tests.MobileE2ETest">
-        <test-method is-config="true" signature="setup()[pri:0, instance:com.phytopharm.automation.tests.MobileE2ETest@55b7a4e0]" started-at="2026-12-16T13:05:25 UTC" name="setup" finished-at="2026-12-16T13:05:44 UTC" duration-ms="19639" status="PASS">
+        <test-method is-config="true" signature="setup()[pri:0, instance:com.phytopharm.automation.tests.MobileE2ETest@55b7a4e0]" started-at="2026-12-17T08:01:42 UTC" name="setup" finished-at="2026-12-17T08:02:09 UTC" duration-ms="27055" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- setup -->
-        <test-method signature="executeAndroid510TestSuite()[pri:0, instance:com.phytopharm.automation.tests.MobileE2ETest@55b7a4e0]" started-at="2026-12-16T13:05:44 UTC" name="executeAndroid510TestSuite" finished-at="2026-12-16T13:06:55 UTC" duration-ms="70884" status="PASS">
+        <test-method signature="executeAndroid510TestSuite()[pri:0, instance:com.phytopharm.automation.tests.MobileE2ETest@55b7a4e0]" started-at="2026-12-17T08:02:09 UTC" name="executeAndroid510TestSuite" finished-at="2026-12-17T08:03:10 UTC" duration-ms="61057" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- executeAndroid510TestSuite -->
-        <test-method is-config="true" signature="teardown()[pri:0, instance:com.phytopharm.automation.tests.MobileE2ETest@55b7a4e0]" started-at="2026-12-16T13:06:55 UTC" name="teardown" finished-at="2026-12-16T13:06:57 UTC" duration-ms="1372" status="PASS">
+        <test-method is-config="true" signature="teardown()[pri:0, instance:com.phytopharm.automation.tests.MobileE2ETest@55b7a4e0]" started-at="2026-12-17T08:03:10 UTC" name="teardown" finished-at="2026-12-17T08:03:11 UTC" duration-ms="1077" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- teardown -->
